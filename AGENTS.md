@@ -33,6 +33,7 @@ src/forgeai/
   prompts/*.md   # every generation prompt (committed, per the assignment)
 demos/           # two demo briefs + docs; _synthesis/ holds the doc sources, SYNTHESIS_PROMPT.md the prompt
 runs/            # committed artifacts of factory runs (requirements, agent, evalset, logs, report)
+site/            # showcase website (Next.js static export, reads runs/ at build time, GitHub Pages)
 ```
 
 ## Rules

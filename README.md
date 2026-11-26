@@ -13,6 +13,7 @@ Built for the OceanAI Jr. GenAI Engineer assignment ("The Agent That Builds Agen
 
 ## Review the submission
 
+- [Project website](https://jameskevinjones.github.io/forgeai/). Five times the code overruled the model, the seven stages, both runs and every eval case with the agent's real answer, all read from `runs/` at build time (source in `site/`).
 - [Recorded walkthrough, 5 min 27 sec](demo/forgeai-walkthrough.mp4). A captioned terminal replay with synthesised narration, two fresh local chat calls and the recorded iteration scores. Download the MP4 if the repository viewer offers a raw-file link.
 - [Evaluation report (PDF)](docs/evaluation.pdf). Results by split and iteration, all 51 final case decisions, limitations and reproduction instructions.
 - Run `python scripts/verify_submission.py` from the repository root to reconcile the two final definitions, frozen questions, selected iterations and scores offline.

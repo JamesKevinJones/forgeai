@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/*
+  Motion Kit, Kevin's house style (same tokens as the portfolio site): monochrome ink, one
+  neon accent, grain and mesh. Dark only. The neon is reserved for what the CODE decided;
+  what the model claimed stays bone and mute. That split is the whole page's argument.
+*/
+@theme {
+  --color-ink: #0a0a0b;
+  --color-ink-2: #111113;
+  --color-ink-3: #18181b;
+  --color-line: #26262a;
+  --color-bone: #ededea;
+  --color-mute: #8b8b92;
+  --color-neon: #c8ff2e;
+  --color-neon-2: #8a6bff;
+
+  --font-display: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Must match MQ.walkthrough + MQ.motion in lib/animation-constants.ts. */
+@custom-variant walk {
+  @media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto; /* Lenis drives scrolling */
+    scrollbar-color: var(--color-line) var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-display);
+    background:
+      radial-gradient(60vw 40vw at 85% -10%, color-mix(in oklab, var(--color-neon-2) 16%, transparent), transparent 70%),
+      radial-gradient(50vw 40vw at -10% 30%, color-mix(in oklab, var(--color-neon) 7%, transparent), transparent 70%),
+      var(--color-ink);
+    overflow-x: clip;
+    caret-color: var(--color-neon);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  ::selection {
+    background: var(--color-neon);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-neon);
+    outline-offset: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border-radius: 999px;
+    border: 2px solid var(--color-ink);
+  }
+}
+
+@layer components {
+  /* 13px mono caps: data labels only, never an eyebrow over a heading. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* Artifact text quoted from the run files: code and data, so mono is earned. */
+  .artifact {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Static film grain. Painted once, never animated (house style). */
+  .grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 220px 220px;
+  }
+
+  .rule-fade {
+    height: 1px;
+    border: 0;
+    background: linear-gradient(to right, transparent, color-mix(in oklab, var(--color-bone) 22%, transparent) 50%, transparent);
+  }
+
+  .header-scrim {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-ink) 92%, transparent),
+      color-mix(in oklab, var(--color-ink) 88%, transparent) 48px,
+      transparent
+    );
+  }
+
+  /* 48px blueprint mesh: this is a factory, so its stage panels sit on drafting paper. */
+  .mesh {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-bone) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-bone) 6%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Warning tape. The refusal band only, nowhere else, or it stops reading as a warning. */
+  .hazard {
+    background-image: repeating-linear-gradient(45deg, var(--color-neon) 0 10px, var(--color-ink) 10px 20px);
+  }
+
+  @keyframes hazard-drift {
+    to {
+      background-position: 28.284px 0; /* one 20px stripe period along x: 20 x sqrt(2) */
+    }
+  }
+
+  .group\/band:hover .hazard-live {
+    animation: hazard-drift 1.4s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

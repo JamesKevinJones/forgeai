@@ -1,5 +1,24 @@
 # State
 
+## Showcase website, 26 November 2026
+
+Codex's `codex/submission-review` branch was fast-forwarded into `main` (Kevin: "Merge as-is").
+`site/` is a Next.js 16 static export in the Motion Kit look. At build time it reads `runs/`,
+`baselines/` and `runs/hr_regression/`, so every number on it comes from a committed file.
+`.github/workflows/pages.yml` builds it and publishes to https://jameskevinjones.github.io/forgeai/.
+Local: `npm.cmd run dev` in `site/` serves http://localhost:3000/forgeai/.
+
+Checked before the first deploy: the build and lint pass, the static HTML reads with JS off, there is
+no horizontal scroll at 375px, all 632 text nodes pass 4.5:1 contrast, and the pinned walkthrough
+holds at 1440x900. Reduced motion was not emulated: it is handled in code (no pin, no Lenis).
+
+Open items found by hand on 26 Nov: the procurement prompt names a "Logistics Team" that no
+document mentions (the linter checks numbers, not names). The quote routing in `agent.py`
+(`request_prompt`) is narrow and was fitted to one demo question. Neither has a measured fix.
+
+Next: Kevin decides whether to submit Codex's synthesised-narration video or record his own from
+`docs/DEMO_SCRIPT.md`, then fills the form with the repo, video and website links.
+
 ## Local submission review, 26 November 2026
 
 The `submission-review` branch builds on Claude's measured commit `506106d`. The final results audit reproduces HR 20/25 (holdout 5/8) and procurement 19/26 (holdout 6/8). The reviewer package contains `docs/evaluation.pdf`, the captioned 5:27 recording in `demo/forgeai-walkthrough.mp4`, and `scripts/verify_submission.py`.
