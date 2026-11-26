@@ -24,7 +24,7 @@ RUN (ollama serve > /tmp/ollama.log 2>&1 &) \
  && for i in $(seq 1 30); do curl -sf $OLLAMA_HOST/api/version && break; sleep 1; done \
  && ollama pull gemma3:4b && ollama pull nomic-embed-text
 
-COPY --chown=user pyproject.toml uv.lock ./
+COPY --chown=user pyproject.toml uv.lock .python-version ./
 COPY --chown=user src ./src
 RUN uv sync --extra ui --no-dev --frozen
 COPY --chown=user . .
