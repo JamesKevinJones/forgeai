@@ -20,7 +20,16 @@ Video: Kevin chose Codex's 5:27 synthesised-narration walkthrough (`demo/forgeai
 The README embeds it as a GitHub attachment (inline player); the website serves its own copy from
 Pages (`site` prebuild copies it into `public/`, git-ignored there so it isn't committed twice).
 
-Next: Kevin fills the submission form with the repo, the video and the website link.
+## Submitted, 26 November 2026
+
+Kevin submitted the OceanAI assignment form with the repository link
+https://github.com/JamesKevinJones/forgeai (public; its README carries the website, the video and
+the evaluation PDF). Submitted state is commit `7e6b8ca` on `main`. Keep it reviewable until the
+review is done: no history rewrites, no breaking changes to `runs/`, and the Pages site stays up.
+
+Possible follow-ups, none started: make the prompt linter check names as well as numbers (the
+"Logistics Team" contact), test calculator use on explicit subtotals, and replace the narrow quote
+routing in `agent.py` with a measured fix from a fresh factory run.
 
 ## Local submission review, 26 November 2026
 
