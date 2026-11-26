@@ -1,0 +1,244 @@
+[
+  {
+    "iteration": 1,
+    "changes": [
+      {
+        "category": "wrong_refusal",
+        "step": "critic_rule",
+        "change": "added prompt rule R1: \"If the answer to a question is explicitly stated in the provided documents, you *must* provide the answer and citation, regardless of your initial assessment.\"",
+        "why": "This prevents the assistant from incorrectly declining answers present in the source material, addressing the 'wrong_refusal' failure category.",
+        "addresses": [
+          "ANS-07",
+          "ANS-10",
+          "AMB-01"
+        ]
+      },
+      {
+        "category": "prompt_defect",
+        "step": "critic_rule",
+        "change": "added prompt rule R2: \"Always explicitly state the calculation method used to arrive at an answer, citing the relevant section of the document.\"",
+        "why": "This ensures the assistant demonstrates its reasoning and provides the full context of the response, preventing omissions and improving accuracy.",
+        "addresses": [
+          "ANS-01"
+        ]
+      }
+    ],
+    "failure_buckets": {
+      "prompt_defect": [
+        "ANS-01"
+      ],
+      "wrong_refusal": [
+        "ANS-07",
+        "ANS-10",
+        "AMB-01"
+      ]
+    },
+    "dev_before": 0.765,
+    "dev_after": 0.882,
+    "holdout_before": 0.625,
+    "holdout_after": 0.75,
+    "fixed_cases": [
+      "AMB-01",
+      "ANS-03",
+      "ANS-07",
+      "ANS-10"
+    ],
+    "broken_cases": [
+      "MUL-02"
+    ],
+    "kept": true,
+    "scorecard": {
+      "n": 25,
+      "pass_rate": 0.84,
+      "dev_pass_rate": 0.882,
+      "holdout_pass_rate": 0.75,
+      "passed": 21,
+      "by_category": {
+        "ambiguous": {
+          "n": 3,
+          "pass_rate": 1.0
+        },
+        "answerable": {
+          "n": 10,
+          "pass_rate": 0.8
+        },
+        "multi_doc": {
+          "n": 3,
+          "pass_rate": 0.333
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        },
+        "uncovered": {
+          "n": 3,
+          "pass_rate": 1.0
+        }
+      },
+      "answer_accuracy": 0.75,
+      "refusal_accuracy": 1.0,
+      "groundedness": 1.0,
+      "citation_source_match": 0.938,
+      "retrieval_hit_rate": 1.0,
+      "llm_fact_rescues": 3,
+      "infra_errors": []
+    }
+  },
+  {
+    "iteration": 2,
+    "changes": [
+      {
+        "category": "prompt_defect",
+        "step": "critic_rule",
+        "change": "added prompt rule R3: \"Before answering, explicitly state the calculation method used, referencing the relevant document section, and confirm all necessary details are present within the provided excerpts.\"",
+        "why": "This forces the assistant to demonstrate its reasoning and immediately flag missing information, preventing omissions and ensuring complete citations for all responses.",
+        "addresses": [
+          "ANS-01"
+        ]
+      },
+      {
+        "category": "wrong_refusal",
+        "step": "min_score_down",
+        "change": "retrieval.min_score 0.25 -> 0.15",
+        "why": "relevant chunks filtered out by the score floor in ['MUL-02']",
+        "addresses": [
+          "MUL-02"
+        ]
+      }
+    ],
+    "failure_buckets": {
+      "prompt_defect": [
+        "ANS-01"
+      ],
+      "wrong_refusal": [
+        "MUL-02"
+      ]
+    },
+    "dev_before": 0.882,
+    "dev_after": 0.706,
+    "holdout_before": 0.75,
+    "holdout_after": 0.75,
+    "fixed_cases": [
+      "MUL-02"
+    ],
+    "broken_cases": [
+      "AMB-02",
+      "ANS-04",
+      "ANS-10",
+      "MUL-01"
+    ],
+    "kept": false,
+    "scorecard": {
+      "n": 25,
+      "pass_rate": 0.72,
+      "dev_pass_rate": 0.706,
+      "holdout_pass_rate": 0.75,
+      "passed": 18,
+      "by_category": {
+        "ambiguous": {
+          "n": 3,
+          "pass_rate": 0.667
+        },
+        "answerable": {
+          "n": 10,
+          "pass_rate": 0.6
+        },
+        "multi_doc": {
+          "n": 3,
+          "pass_rate": 0.333
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        },
+        "uncovered": {
+          "n": 3,
+          "pass_rate": 1.0
+        }
+      },
+      "answer_accuracy": 0.562,
+      "refusal_accuracy": 1.0,
+      "groundedness": 0.96,
+      "citation_source_match": 0.938,
+      "retrieval_hit_rate": 1.0,
+      "llm_fact_rescues": 1,
+      "infra_errors": []
+    }
+  },
+  {
+    "iteration": 3,
+    "changes": [
+      {
+        "category": "prompt_defect",
+        "step": "critic_rule",
+        "change": "added prompt rule R3: \"Before answering, explicitly state the calculation method used, referencing the relevant document section, and confirm all facts are present within the provided excerpts.\"",
+        "why": "This forces the assistant to meticulously check its response against the source material, preventing omissions and ensuring accurate citations and complete answers.",
+        "addresses": [
+          "ANS-01"
+        ]
+      },
+      {
+        "category": "wrong_refusal",
+        "step": "critic_rule",
+        "change": "added prompt rule R4: \"Prioritize providing the answer from the documents if it directly addresses the question, regardless of initial assessment.\"",
+        "why": "This prevents the assistant from incorrectly declining answers present in the source material, addressing the 'wrong_refusal' failure category.",
+        "addresses": [
+          "MUL-02"
+        ]
+      }
+    ],
+    "failure_buckets": {
+      "prompt_defect": [
+        "ANS-01"
+      ],
+      "wrong_refusal": [
+        "MUL-02"
+      ]
+    },
+    "dev_before": 0.882,
+    "dev_after": 0.941,
+    "holdout_before": 0.75,
+    "holdout_after": 0.75,
+    "fixed_cases": [
+      "MUL-02"
+    ],
+    "broken_cases": [],
+    "kept": true,
+    "scorecard": {
+      "n": 25,
+      "pass_rate": 0.88,
+      "dev_pass_rate": 0.941,
+      "holdout_pass_rate": 0.75,
+      "passed": 22,
+      "by_category": {
+        "ambiguous": {
+          "n": 3,
+          "pass_rate": 1.0
+        },
+        "answerable": {
+          "n": 10,
+          "pass_rate": 0.8
+        },
+        "multi_doc": {
+          "n": 3,
+          "pass_rate": 0.667
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 1.0
+        },
+        "uncovered": {
+          "n": 3,
+          "pass_rate": 1.0
+        }
+      },
+      "answer_accuracy": 0.812,
+      "refusal_accuracy": 1.0,
+      "groundedness": 0.96,
+      "citation_source_match": 1.0,
+      "retrieval_hit_rate": 1.0,
+      "llm_fact_rescues": 2,
+      "infra_errors": []
+    }
+  }
+]

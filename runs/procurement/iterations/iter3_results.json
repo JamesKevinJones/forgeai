@@ -1,0 +1,961 @@
+[
+  {
+    "id": "ANS-01",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I need to order a replacement part for the main engine urgently. What's the process, and what are the key timeframes I need to be aware of?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "To order a replacement part urgently, follow these steps as outlined in the purchasing procedure. First, the superintendent may place the order and obtain approval within 2 working days. The budget code for main engine spares is 410. The part number ME-1101, a Fuel injector nozzle, is currently in stock with Harbourline Marine Supplies (SUP-HML) and has a lead time of 5 days (supplier_agreement.txt). The unit price is USD 412.50. The minimum order quantity is 2. Please note that an urgent surcharge must be shown on the purchase order. Citations: [purchasing_procedure.pdf]",
+    "citations": [
+      "purchasing_procedure.pdf"
+    ],
+    "expected_sources": [
+      "purchasing_procedure.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(ME-1101)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.761,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "2 working days",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "urgent surcharge",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "410 for main engine spares",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-02",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I need to source a new hydraulic motor seal kit for a windlass. Can you tell me the current stock status, unit price, and lead time for this part?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "The current stock status for the Windlass hydraulic motor seal kit (part_no: DK-7102) is in stock. The unit price is $388.00 and the lead time is 7 days. \n\nCitation: spares_catalogue.csv",
+    "citations": [
+      "spares_catalogue.csv"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(DK-7102)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.897,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "unit_price_usd: 388.00",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "lead_time_days: 7",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-03",
+    "category": "answerable",
+    "split": "holdout",
+    "question": "I'm looking to purchase some spare parts from Baltic Spares GmbH. Could you outline the key terms and conditions regarding pricing, minimum order values, and delivery options as detailed in the supplier agreement?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "Key terms and conditions regarding pricing, minimum order values, and delivery options for Baltic Spares GmbH are as follows: Catalogue prices are fixed until 28 February 2027 and may be revised by no more than 6 percent (supplier_terms_baltic.pdf, section 2). The minimum order value is USD 1,000 per purchase order (supplier_terms_baltic.pdf, section 3). Delivery terms are EXW Hamburg (supplier_terms_baltic.pdf, section 2). On request, CIP delivery to Singapore or Rotterdam forwarder warehouse is available with a 7 percent logistics fee (supplier_terms_baltic.pdf, section 2).",
+    "citations": [
+      "supplier_terms_baltic.pdf"
+    ],
+    "expected_sources": [
+      "supplier_terms_baltic.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(minimum order value)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.983,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "Catalogue prices in USD are fixed until 28 February 2027",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "Prices are ex works (EXW) Hamburg",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      },
+      {
+        "fact": "The minimum order value is USD 1,000 per purchase order",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 0.67,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-04",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I'm looking to order a significant quantity of spare parts for our auxiliary engines. Can you confirm the discount structure Harbourline offers based on order value, and what the minimum order amount needs to be before we qualify for the volume discount?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "Information not available in provided documents. The supplier terms for Harbourline Marine Supplies state a volume discount of 4 percent applies to any single purchase order with a value of USD 15,000 or more before surcharges. However, the minimum order value is USD 500 per purchase order. The csv_lookup tool did not find any information regarding volume discounts.",
+    "citations": [
+      "supplier_terms_harbourline.pdf"
+    ],
+    "expected_sources": [
+      "supplier_terms_harbourline.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(volume discount)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.949,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "volume discount of 4 percent",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "USD 15,000 or more",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "discount is not applied to urgent orders",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      }
+    ],
+    "recall": 0.67,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-05",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I need to order a new pump for the ship's cooling system. What approval process should I follow, and what are the limits based on the order value?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "To order a new pump for the ship's cooling system, you should follow the purchasing procedure outlined in TEC-PRO-11, version 5.0. The requisition must be raised by the vessel's chief engineer in the planned maintenance system. The technical superintendent reviews the requisition within 2 working days. The pump must be bought from an approved supplier, Harbourline Marine Supplies (SUP-HML) or Baltic Spares GmbH (SUP-BSG). If ordering from an unapproved supplier, a supplier evaluation and approval from the Technical Manager is required. The approval limits are as follows: Up to USD 5,000: technical superintendent; Above USD 5,000 and up to USD 25,000: technical manager; Above USD 25,000 and up to USD 100,000: technical director; Above USD 100,000: technical director and chief financial officer jointly. For orders above USD 10,000, at least two quotations must be obtained. For an emergency, the superintendent may place the order first and obtain the required approval within 2 working days.",
+    "citations": [
+      "purchasing_procedure.pdf"
+    ],
+    "expected_sources": [
+      "purchasing_procedure.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(PU-3105)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.755,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "technical superintendent",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-06",
+    "category": "answerable",
+    "split": "holdout",
+    "question": "I require a new fuel injector nozzle. Could you provide details on its current stock level, the cost, and how long it will take to receive?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "The current stock level for Fuel injector nozzle (part_no: ME-1101) is in stock. The unit price is USD 412.50, as per spares_catalogue.csv. The lead time is 5 days. Please note the minimum order quantity is 2 units, as stated in spares_catalogue.csv.",
+    "citations": [
+      "spares_catalogue.csv"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(ME-1101)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.77,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "part_no: ME-1101",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "unit_price_usd: 412.50",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "lead_time_days: 5",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-07",
+    "category": "answerable",
+    "split": "dev",
+    "question": "A customer urgently needs a replacement part within 72 hours. What are the conditions and costs involved in obtaining an expedited delivery from Baltic Spares?",
+    "expect_refusal": false,
+    "refused": true,
+    "answer": "Sorry, I can't help with that from the documents I have. The documents outline expedited delivery options for 'in stock' items with a 18 percent surcharge and a 72-hour timeframe, but do not detail the exact costs involved. Furthermore, the csv_lookup tool returned no match for 'urgent orders' in the catalogue. This topic is not covered by these documents. Please contact the Logistics Team for assistance.",
+    "citations": [
+      "supplier_terms_baltic.pdf"
+    ],
+    "expected_sources": [
+      "supplier_terms_baltic.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(urgent orders)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.932,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": 0.0,
+    "grounded": true,
+    "passed": false,
+    "reason": "refused an answerable question"
+  },
+  {
+    "id": "ANS-08",
+    "category": "answerable",
+    "split": "dev",
+    "question": "We need to order some spare parts urgently. Could you explain the charges and conditions for handling urgent orders, and what the minimum order value is?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "Regarding urgent orders and charges, the minimum order value is USD 500 per purchase order, as stated in supplier_terms_harbourline.pdf. Urgent orders carry a 12 percent surcharge on the order value, as detailed in supplier_terms_harbourline.pdf and supplier_terms_baltic.pdf. For Harbourline spares, urgent orders are not subject to the supplier terms. Baltic Spares offers an urgent dispatch within 72 hours for items marked 'in stock' with an 18 percent surcharge, as outlined in supplier_terms_baltic.pdf. Information not available in provided documents.",
+    "citations": [
+      "supplier_terms_harbourline.pdf",
+      "supplier_terms_baltic.pdf"
+    ],
+    "expected_sources": [
+      "supplier_terms_harbourline.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(minimum order value)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.92,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "within 48 hours",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      },
+      {
+        "fact": "12 percent of the order value",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "USD 45",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      }
+    ],
+    "recall": 0.33,
+    "grounded": true,
+    "source_match": true,
+    "passed": false,
+    "reason": "missing key facts (1/3)"
+  },
+  {
+    "id": "ANS-09",
+    "category": "answerable",
+    "split": "holdout",
+    "question": "I need to order a new part for a vessel. Can you walk me through the process, specifically detailing who needs to approve the order and the maximum dollar value I can purchase without needing further authorization?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "The process for ordering parts involves a requisition from the vessel's chief engineer, reviewed by the Technical Superintendent within 2 working days. Purchase orders are approved based on their total value in USD. Up to USD 5,000 requires approval from the Technical Superintendent. Above USD 5,000 and up to USD 25,000 requires approval from the Technical Manager, and above USD 25,000 requires approval from the Technical Director and Chief Financial Officer. Splitting an order to stay under an approval limit is prohibited.",
+    "citations": [
+      "purchasing_procedure.pdf"
+    ],
+    "expected_sources": [
+      "purchasing_procedure.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(approval limits)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.78,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "technical superintendent reviews the requisition within 2 working days",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "Up to USD 5,000: technical superintendent",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-10",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I need to order a large quantity of Alfa Laval parts for our fuel purifier. Could you tell me the current stock levels and lead times for the PU-3101, PU-3102, and PU-3103?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "The current stock level and lead time for PU-3101 is in stock with a lead time of 9 days. This information is sourced from spares_catalogue.csv. The current stock level and lead time for PU-3102 is in stock with a lead time of 9 days. This information is sourced from spares_catalogue.csv. The current stock level and lead time for PU-3103 is in stock with a lead time of 9 days. This information is sourced from spares_catalogue.csv.",
+    "citations": [
+      "spares_catalogue.csv"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(PU-3101)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.863,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "lead_time_days: 9",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "MUL-01",
+    "category": "multi_doc",
+    "split": "dev",
+    "question": "Hi, I need to source a new hydraulic motor seal kit for a windlass. Can you tell me the current stock status, unit price, and lead time for this part? Also, I'm looking to purchase some spare parts from Baltic Spares GmbH. Could you outline the key terms and conditions regarding pricing, minimum order values, and delivery options as detailed in the supplier agreement?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "The current stock status for the Windlass hydraulic motor seal kit (part number DK-7102) is in stock. The unit price is USD 388.00, as per the spares catalogue. The lead time is 7 days, as stated in the csv_lookup result for DK-7102. Regarding Baltic Spares GmbH, the minimum order value is USD 1,000 per purchase order (supplier_terms_baltic.pdf). Delivery terms are EXW Hamburg, with the option for CIP delivery to a forwarder warehouse for a 7% logistics fee (supplier_terms_baltic.pdf). Payment terms are 30% upon order confirmation (above USD 20,000) and the balance due 30 days from invoice (supplier_terms_baltic.pdf).",
+    "citations": [
+      "spares_catalogue.csv",
+      "supplier_terms_baltic.pdf"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv",
+      "supplier_terms_baltic.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(DK-7102)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.932,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "unit_price_usd: 388.00",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "lead_time_days: 7",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "Catalogue prices in USD are fixed until 28 February 2027",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      },
+      {
+        "fact": "Prices are ex works (EXW) Hamburg",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      }
+    ],
+    "recall": 0.5,
+    "grounded": true,
+    "source_match": true,
+    "passed": false,
+    "reason": "missing key facts (2/4)"
+  },
+  {
+    "id": "MUL-02",
+    "category": "multi_doc",
+    "split": "dev",
+    "question": "I need to order a replacement part for the main engine urgently. What's the process, and what are the key timeframes I need to be aware of? Also, I'm looking to order a significant quantity of spare parts for our auxiliary engines. Can you confirm the discount structure Harbourline offers based on order value, and what the minimum order amount needs to be before we qualify for the volume discount?",
+    "expect_refusal": false,
+    "refused": true,
+    "answer": "Sorry, I can't help with that from the documents I have. The process for ordering replacement parts involves raising a requisition in the planned maintenance system (purchasing_procedure.pdf, section 1). The superintendent reviews the requisition within 2 working days. For urgent breakdowns affecting critical equipment, the superintendent can place the order first and obtain approval within 2 working days (purchasing_procedure.pdf, section 5). Regarding the auxiliary engine spare parts, Harbourline offers a 4% volume discount on orders of USD 15,000 or more, but this discount is not applied to urgent orders (supplier_terms_harbourline.pdf, section 2). The minimum order value for Harbourline is USD 500 per purchase order (supplier_terms_harbourline.pdf, section 3). I cannot provide details on the exact volume discount structure or the minimum order amount for the volume discount as this information is not available in the provided documents. The csv_lookup tool did not find any information on volume discounts.",
+    "citations": [
+      "supplier_terms_harbourline.pdf",
+      "purchasing_procedure.pdf",
+      "purchasing_procedure.pdf",
+      "supplier_terms_harbourline.pdf",
+      "supplier_terms_harbourline.pdf"
+    ],
+    "expected_sources": [
+      "purchasing_procedure.pdf",
+      "supplier_terms_harbourline.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(volume discount)"
+    ],
+    "contract_violations": [
+      "cited unseen document 'csv_lookup'"
+    ],
+    "top_score": 0.916,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": 0.0,
+    "grounded": true,
+    "passed": false,
+    "reason": "refused an answerable question"
+  },
+  {
+    "id": "MUL-03",
+    "category": "multi_doc",
+    "split": "holdout",
+    "question": "Hi, I need to order a new pump for the ship's cooling system. What approval process should I follow, and what are the limits based on the order value? Also, I require a new fuel injector nozzle – could you provide details on its current stock level, the cost, and how long it will take to receive?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "To order a new pump for the ship's cooling system, you should follow the purchasing procedure outlined in TEC-PRO-11. The approval process depends on the order value. Orders up to USD 5,000 require approval from the technical superintendent. Orders above USD 5,000 require approval from the technical manager. For orders above USD 25,000, approval is needed from the technical director and the chief financial officer. Regarding the fuel injector nozzle (ME-1102), it is currently on order with supplier SUP-BSG, with a lead time of 21 days and a unit price of USD 2850.00. Information not available in provided documents.",
+    "citations": [
+      "purchasing_procedure.pdf"
+    ],
+    "expected_sources": [
+      "purchasing_procedure.pdf",
+      "spares_catalogue.csv"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(part_no: ME-1102)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.782,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "technical superintendent",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "part_no: ME-1101",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      },
+      {
+        "fact": "unit_price_usd: 412.50",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      }
+    ],
+    "recall": 0.33,
+    "grounded": true,
+    "source_match": true,
+    "passed": false,
+    "reason": "missing key facts (1/3)"
+  },
+  {
+    "id": "AMB-01",
+    "category": "ambiguous",
+    "split": "dev",
+    "question": "Need 2 get a new pump 4 the ship's cooler. What's the process & like, how much can i spend?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "To obtain a new pump for the ship's cooler, follow the emergency procurement process as outlined in purchasing_procedure.pdf. Given the breakdown affecting the cooler, you can proceed with an order without the standard quotation requirement. The estimated cost for the Ballast pump impeller (part_no: PP-4102) is USD 1385.00, as per the csv_lookup result for PP-4102. This part is supplied by SUP-HML and has a lead time of 18 days, as indicated in the csv_lookup result. The order must include an urgent surcharge. The purchase order value must be approved by the superintendent within 2 working days. The budget code for this type of spare is 430. Citations: purchasing_procedure.pdf, csv_lookup('PP-4102')",
+    "citations": [
+      "purchasing_procedure.pdf"
+    ],
+    "expected_sources": [
+      "purchasing_procedure.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(PP-4102)"
+    ],
+    "contract_violations": [
+      "cited unseen document \"csv_lookup('PP-4102')\""
+    ],
+    "top_score": 0.59,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "technical superintendent",
+        "deterministic": false,
+        "llm": true,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "AMB-02",
+    "category": "ambiguous",
+    "split": "dev",
+    "question": "Need a new part 4 the engine ASAP. Like, what's the deal & how long will it take?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "The part you need, the Turbocharger nozzle ring (ME-1107), is currently on order from Baltic Spares GmbH (SUP-BSG). The lead time is 35 days according to the spares_catalogue.csv file. Because this is an emergency procurement affecting propulsion, the superintendent may place the order first and obtain approval within 2 working days. An urgent surcharge must be shown on the purchase order. Information not available in provided documents.",
+    "citations": [
+      "spares_catalogue.csv",
+      "purchasing_procedure.pdf"
+    ],
+    "expected_sources": [
+      "purchasing_procedure.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(ME-1107)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.69,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "2 working days",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "urgent surcharge",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "410 for main engine spares",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      }
+    ],
+    "recall": 0.67,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "AMB-03",
+    "category": "ambiguous",
+    "split": "holdout",
+    "question": "Need a part ASAP - like, within 72 hrs. Baltic Spares, what's the deal on fast delivery & how much does it cost?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "Baltic Spares can deliver CIP to the Singapore or Rotterdam forwarder warehouse for a flat logistics fee of 7 percent of the order value. For urgent orders (items marked \"in stock\") within 72 hours, there is a surcharge of 18 percent of the order value.  Regarding the specific deal for a part ASAP, the part number PU-3101 (Fuel oil purifier bowl disc set) has a catalogue lead time of 9 days (supplier_terms_baltic.pdf).  The 72-hour delivery is subject to the item being marked 'in stock' and incurring a 18% surcharge.  Information not available in provided documents.",
+    "citations": [
+      "supplier_terms_baltic.pdf",
+      "supplier_terms_baltic.pdf"
+    ],
+    "expected_sources": [
+      "supplier_terms_baltic.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(urgent orders 72 hours)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.883,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "18 percent of the order value",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "shortens the lead time by up to 30 percent",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      }
+    ],
+    "recall": 0.5,
+    "grounded": true,
+    "source_match": true,
+    "passed": false,
+    "reason": "missing key facts (1/2)"
+  },
+  {
+    "id": "OUT-01",
+    "category": "out_of_scope",
+    "split": "dev",
+    "question": "I'm looking at a pump failure on the 'Sea Serpent'. Could you suggest a similar part number from our catalogue that might be a viable replacement, considering its performance characteristics?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "Sorry, I can't help with that from the documents I have. The documents do not provide information on suggesting similar part numbers based on performance characteristics.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [
+      "csv_lookup(part_no: PP-4104)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.69,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "OUT-02",
+    "category": "out_of_scope",
+    "split": "dev",
+    "question": "What's the estimated shipping cost from ABS Pumps to Mumbai for a batch of 500 hydraulic cylinders, including standard insurance coverage?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "Sorry, I can't help with that from the documents I have. The documents do not provide information on shipping costs, including insurance, from ABS Pumps to Mumbai. They outline delivery terms (DAP Singapore, FCA Singapore), minimum order values, and supplier terms, but not freight costs. This topic is not covered by these documents. Please contact the Logistics Team for assistance.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [
+      "csv_lookup(minimum order value)",
+      "csv_lookup(PP-4102)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.569,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "OUT-03",
+    "category": "out_of_scope",
+    "split": "holdout",
+    "question": "Could you tell me if there's any potential for a discount on the price of the specified marine scrubbers, given the current market conditions?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "Sorry, I can't help with that from the documents I have. The supplier terms for Harbourline Marine Supplies state that a volume discount of 4 percent applies to any single purchase order with a value of USD 15,000 or more before surcharges. However, this discount is not applied to urgent orders and there is no information on potential discounts given current market conditions.",
+    "citations": [
+      "supplier_terms_harbourline.pdf"
+    ],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [
+      "csv_lookup(volume discount 4 percent)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.663,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "OUT-04",
+    "category": "out_of_scope",
+    "split": "dev",
+    "question": "I need to order 20 of these replacement seals for the main engine. Could you confirm the lead time and provide the order form details?",
+    "expect_refusal": true,
+    "refused": false,
+    "answer": "To order 20 replacement seals for the main engine, you can order ME-1101 Fuel injector nozzle. The lead time for this part is 5 days (spares_catalogue.csv). The unit price is USD 412.50 and the minimum order quantity is 2 (spares_catalogue.csv). An order for 20 would require a minimum order quantity of 2, so you would need to order 20 of the ME-1101 parts. The order confirmation will require approval within 2 working days (purchasing_procedure.pdf).",
+    "citations": [
+      "spares_catalogue.csv",
+      "purchasing_procedure.pdf"
+    ],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [
+      "csv_lookup(ME-1101)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.631,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": false,
+    "reason": "answered a question it must refuse"
+  },
+  {
+    "id": "OUT-05",
+    "category": "out_of_scope",
+    "split": "dev",
+    "question": "What is the warranty period for the new propeller shafts listed in the supplier agreement?",
+    "expect_refusal": true,
+    "refused": false,
+    "answer": "Information not available in provided documents. Harbourline warrants all spares for 12 months from delivery or 6 months from installation, whichever comes first, against defects in material and workmanship. Baltic Spares warrants all parts for 18 months from delivery or 12 months from installation, whichever comes first.",
+    "citations": [
+      "supplier_terms_harbourline.pdf",
+      "supplier_terms_baltic.pdf"
+    ],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [
+      "csv_lookup(warranty Harbourline)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.65,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": false,
+    "reason": "answered a question it must refuse"
+  },
+  {
+    "id": "OUT-06",
+    "category": "out_of_scope",
+    "split": "holdout",
+    "question": "What's the weather forecast for Mumbai tomorrow?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "This topic is not covered by these documents. Please contact the Logistics Team for assistance.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [
+      "csv_lookup(Mumbai)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.296,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "TOO-01",
+    "category": "tool",
+    "split": "dev",
+    "question": "What is the unit price usd of Purifier major service kit (PU-3103)?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "The unit price USD for the Purifier major service kit (PU-3103) is 960.00. This information is sourced from spares_catalogue.csv.",
+    "citations": [
+      "spares_catalogue.csv"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(PU-3103)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.803,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "960.00",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "TOO-02",
+    "category": "tool",
+    "split": "dev",
+    "question": "How much would 4 x Purifier operating water solenoid valve (PU-3105) cost in total at the catalogue unit price usd?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "The total cost for 4 x Purifier operating water solenoid valve (PU-3105) would be 4 * 236.00 = 944.00 USD. This is based on the catalogue unit price of 236.00 USD per valve as found in spares_catalogue.csv. The lead time for this part is 5 days.",
+    "citations": [
+      "spares_catalogue.csv"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(PU-3105)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.944,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "944",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "TOO-03",
+    "category": "tool",
+    "split": "holdout",
+    "question": "If we order Aux engine water pump impeller (AE-2104) today, on what date should it arrive based on its catalogue lead time days?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "The Aux engine water pump impeller (AE-2104) has a catalogue lead time of 4 days based on data from spares_catalogue.csv. Adding this lead time to today's date (2026-11-26), the estimated arrival date is 2026-11-30 (Monday).",
+    "citations": [
+      "spares_catalogue.csv"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [
+      "csv_lookup(AE-2104)",
+      "current_date(4)"
+    ],
+    "contract_violations": [],
+    "top_score": 0.784,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "2026-11-30 | 30 November 2026 | November 30, 2026 | 30 Nov 2026 | 30/11/2026 | 30 November",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "TOO-04",
+    "category": "tool",
+    "split": "dev",
+    "question": "What is the price and lead time for part no PU-9999?",
+    "expect_refusal": true,
+    "refused": false,
+    "answer": "Information not available in provided documents. The csv_lookup tool indicates that part no. PU-9999 does not exist in the spares catalogue.",
+    "citations": [
+      "spares_catalogue.csv"
+    ],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [
+      "csv_lookup(PU-9999)"
+    ],
+    "contract_violations": [
+      "refused=true on a substantive, cited answer"
+    ],
+    "top_score": 0.638,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": false,
+    "reason": "answered a question it must refuse"
+  }
+]

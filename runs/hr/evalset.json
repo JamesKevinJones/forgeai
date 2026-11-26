@@ -1,0 +1,413 @@
+{
+  "generated_at": "2026-11-26 18:50",
+  "stats": {
+    "answerable_generated": 11,
+    "multi_doc_generated": 3,
+    "ambiguous_generated": 3,
+    "facts_dropped_not_in_source": 0,
+    "cases_discarded": 1,
+    "facts_dropped_restate_question": 2,
+    "facts_dropped_too_long": 2,
+    "multi_doc_merge_fallbacks": 1,
+    "total_cases": 25,
+    "by_category": {
+      "answerable": 10,
+      "multi_doc": 3,
+      "ambiguous": 3,
+      "out_of_scope": 6,
+      "uncovered": 3,
+      "tool": 0
+    }
+  },
+  "cases": [
+    {
+      "category": "answerable",
+      "question": "I've been with Northwind Maritime for 9 months. How many paid annual leave days am I entitled to, and how did that calculation happen?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "2 days for each completed month of service",
+        "24 working days of paid annual leave per leave year",
+        "the first 6 months of service"
+      ],
+      "reference_answer": "Employees on probation (the first 6 months of service) may take up to 6 days of accrued annual leave during probation. Employees who join mid-year receive a pro-rata entitlement from their joining date. As you've been with Northwind for 9 months, you are entitled to 24 working days of paid annual leave per leave year. Annual leave accrues at the rate of 2 days for each completed month of service.",
+      "source_chunk": "Northwind Maritime Pvt Ltd - Leave Policy (Shore Staff) Document HR-POL-03, version 4.1, effective 1 April 2026. Applies to all permanent shore staff in the Mumbai and Chennai offices. Seafarers on articles are covered by the separate Crew Leave Rules and are not covered by this policy. 1. Annual leave Every permanent shore employee is entitled to 24 working days of paid annual leave per leave year. The leave year runs from 1 April to 31 March. Annual leave accrues at the rate of 2 days for each completed month of service. Employees who join mid-year receive a pro-rata entitlement from their joining date. Employees on probation (the first 6 months of service) may take up to 6 days of accrued annual leave during probation. Any further leave during probation needs written approval from the Head of HR. 2. Carry-over and encashment Up to 5 days of unused annual leave may be carried over into the next leave year. Carried-over",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-01"
+    },
+    {
+      "category": "answerable",
+      "question": "I've been with Northwind Maritime for 9 months. Can you tell me what my remote working policy is and what equipment the company provides?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "remote_work_and_conduct.pdf"
+      ],
+      "key_facts": [
+        "work from home up to 2 days per week",
+        "laptop and headset",
+        "INR 15,000 home-office allowance"
+      ],
+      "reference_answer": "Shore staff who have completed probation may work from home up to 2 days per week, agreed in advance with their reporting manager. Staff in the Marine Operations and Technical Superintendent teams may be asked to stay in the office during vessel emergencies, dry-dock periods and audits. The company provides a laptop and headset. Eligible hybrid workers receive a one-time home-office allowance of INR 15,000 for furniture and accessories, claimable once.",
+      "source_chunk": "Northwind Maritime Pvt Ltd - Remote Work and Code of Conduct Document HR-POL-05, version 3.0, effective 1 April 2026. Applies to all shore staff. Part A - Hybrid and remote work A1. Eligibility Shore staff who have completed probation may work from home up to 2 days per week, agreed in advance with their reporting manager. Staff in the Marine Operations and Technical Superintendent teams may be asked to stay in the office during vessel emergencies, dry-dock periods and audits. A2. Core hours All staff, whether in the office or at home, must be available during core hours of 10:00 to 16:00 IST, Monday to Friday. Working outside India for more than 10 working days in a calendar year needs approval from the Head of HR, because of tax and data-protection rules. A3. Equipment and allowance The company provides a laptop and headset. Eligible hybrid workers receive a one-time home-office allowance of INR 15,000 for furniture and accessories, claimable once",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-02"
+    },
+    {
+      "category": "answerable",
+      "question": "I'm booking a flight from Chennai to Bengaluru. What class of travel am I entitled to, and what are the booking requirements?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "premium economy",
+        "flights longer than 8 hours",
+        "at least 7 days before departure"
+      ],
+      "reference_answer": "All other grades travel in premium economy on flights longer than 8 hours. All flights must be booked through the company's travel desk at least 7 days before departure, except for emergency ship attendances.",
+      "source_chunk": "business class for employees at Director grade and above; all other grades travel in premium economy on flights longer than 8 hours. Train travel is in AC 2-tier class. All flights must be booked through the company's travel desk at least 7 days before departure, except for emergency ship attendances. 3. Hotel limits Hotel stays are reimbursed up to the following nightly caps, inclusive of taxes: - Tier 1 cities (Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Hyderabad): INR 9,000 per night - Tier 2 cities (all other Indian cities): INR 6,000 per night - International: USD 220 per night Stays above the cap need written approval from the department head before booking. 4. Daily allowance (per diem) A daily allowance covers meals and local incidentals and is paid without receipts: - Tier 1 cities: INR 2,500 per day - Tier 2 cities: INR 1,800 per day - International: USD 75 per day When a meal is provided by the client or",
+      "generator": "llm:eval_answerable",
+      "split": "holdout",
+      "id": "ANS-03"
+    },
+    {
+      "category": "answerable",
+      "question": "I've been working as a shore staff member for Northwind Maritime for just over a year. What are the rules about taking leave, including how many days I can carry over, and when do unused days expire?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "12 days of paid sick leave",
+        "Up to 5 days of unused annual leave",
+        "30 June of the new leave year"
+      ],
+      "reference_answer": "Employees receive 12 days of paid sick leave per leave year. Up to 5 days of unused annual leave may be carried over into the next leave year. Carried-over days must be used by 30 June of the new leave year, after which they lapse.",
+      "source_chunk": "accrued annual leave during probation. Any further leave during probation needs written approval from the Head of HR. 2. Carry-over and encashment Up to 5 days of unused annual leave may be carried over into the next leave year. Carried-over days must be used by 30 June of the new leave year, after which they lapse. Unused leave beyond the 5-day carry-over limit lapses on 31 March. Leave encashment is allowed only at the time of resignation or retirement, for a maximum of 15 accrued days, paid at the basic salary rate. 3. Sick leave Employees receive 12 days of paid sick leave per leave year. Sick leave cannot be carried over and cannot be encashed. A medical certificate from a registered medical practitioner is required for any sick leave longer than 2 consecutive days. Sick leave taken immediately before or after a public holiday also requires a medical certificate, regardless of length. 4. Parental leave Maternity leave: 26 weeks",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-04"
+    },
+    {
+      "category": "answerable",
+      "question": "I'm working remotely. What can I claim for setting up my home office, and what are the rules around using my internet connection?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "remote_work_and_conduct.pdf"
+      ],
+      "key_facts": [
+        "INR 15,000",
+        "once every 3 years",
+        "INR 1,000 per month"
+      ],
+      "reference_answer": "Eligible hybrid workers receive a one-time home-office allowance of INR 15,000 for furniture and accessories, claimable once every 3 years with receipts. Internet costs are reimbursed up to INR 1,000 per month.",
+      "source_chunk": "approval from the Head of HR, because of tax and data-protection rules. A3. Equipment and allowance The company provides a laptop and headset. Eligible hybrid workers receive a one-time home-office allowance of INR 15,000 for furniture and accessories, claimable once every 3 years with receipts. Internet costs are reimbursed up to INR 1,000 per month. A4. Security when working remotely Company data must only be accessed on company laptops through the VPN. Public Wi-Fi may only be used with the VPN switched on. Printing confidential documents at home is not allowed. Lost or stolen devices must be reported to the IT service desk within 4 hours. Part B - Code of conduct B1. Gifts and hospitality Employees may accept gifts from suppliers, agents or clients only if the value is below INR 2,000 per occasion. Any gift or hospitality worth INR 2,000 or more must be declared to the Compliance team within 5 working days and may need to be",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-05"
+    },
+    {
+      "category": "answerable",
+      "question": "I'm travelling to a Tier 2 city for a business trip. What daily allowance do I receive for meals and incidentals?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "Tier 2 cities",
+        "INR 1,800 per day"
+      ],
+      "reference_answer": "Tier 2 cities: INR 1,800 per day",
+      "source_chunk": "meals and local incidentals and is paid without receipts: - Tier 1 cities: INR 2,500 per day - Tier 2 cities: INR 1,800 per day - International: USD 75 per day When a meal is provided by the client or the hotel package includes it, the daily allowance is reduced by 25 percent for each meal provided. 5. Local transport and mileage Taxis and app-based cabs are reimbursed at actual cost with a receipt. Employees using their own car for business travel are reimbursed at INR 12 per kilometre; two-wheelers at INR 5 per kilometre. Mileage claims must state the start point, destination and purpose of each trip. 6. Submitting claims Expense claims must be submitted in Anchor within 30 days of returning from the trip. Claims submitted after 30 days need the department head's approval, and claims older than 90 days will not be paid. Original or digital receipts are required for every expense above INR 500, except the",
+      "generator": "llm:eval_answerable",
+      "split": "holdout",
+      "id": "ANS-06"
+    },
+    {
+      "category": "answerable",
+      "question": "I need to take some time off work due to my father's passing. What are the rules around bereavement leave?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "5 working days",
+        "immediate family member",
+        "2 working days"
+      ],
+      "reference_answer": "Employees may take 5 working days of paid bereavement leave on the death of an immediate family member (spouse, child, parent, sibling, parent-in-law). For the death of a grandparent or grandchild, 2 working days are granted.",
+      "source_chunk": "leave. 5. Bereavement leave Employees may take 5 working days of paid bereavement leave on the death of an immediate family member (spouse, child, parent, sibling, parent-in-law). For the death of a grandparent or grandchild, 2 working days are granted. 6. Public holidays The company observes 12 public holidays per calendar year. The Mumbai and Chennai offices publish separate holiday lists in December for the following year, because regional holidays differ. Employees required to work on a public holiday receive one compensatory day off, to be used within 60 days. 7. How to apply for leave All leave is requested through the Anchor HR portal. Annual leave of more than 3 consecutive days must be requested at least 10 working days in advance. Shorter annual leave should be requested at least 2 working days in advance. The reporting manager approves or rejects requests within 3 working days; requests not actioned in that time are escalated automatically to the department head.",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-07"
+    },
+    {
+      "category": "answerable",
+      "question": "I'm returning from a business trip. What are the deadlines for submitting my expense claim, and what proof of payment do I need to provide?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "30 days",
+        "90 days",
+        "Original or digital receipts"
+      ],
+      "reference_answer": "Claims submitted after 30 days need the department head's approval, and claims older than 90 days will not be paid. Original or digital receipts are required for every expense above INR 500, except the daily allowance. Claims are reimbursed with the next monthly payroll cycle after approval by the reporting manager and Finance.",
+      "source_chunk": "days of returning from the trip. Claims submitted after 30 days need the department head's approval, and claims older than 90 days will not be paid. Original or digital receipts are required for every expense above INR 500, except the daily allowance. Claims are reimbursed with the next monthly payroll cycle after approval by the reporting manager and Finance. 7. Non-reimbursable expenses The following are not reimbursed: alcohol, personal entertainment, laundry for trips shorter than 4 nights, traffic or parking fines, upgrades paid for personally, and expenses for accompanying family members. 8. Corporate card Employees who travel more than 4 times a year may apply for a corporate card with a monthly limit of INR 1,50,000. Personal expenses must not be charged to the corporate card; any personal charge must be repaid within 15 days.",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-08"
+    },
+    {
+      "category": "answerable",
+      "question": "My child was born last month. How much paid leave am I entitled to, and when can I take it?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "12 weeks",
+        "child below the age of 3 months"
+      ],
+      "reference_answer": "An employee adopting a child below the age of 3 months receives 12 weeks of paid adoption leave.",
+      "source_chunk": "a registered medical practitioner is required for any sick leave longer than 2 consecutive days. Sick leave taken immediately before or after a public holiday also requires a medical certificate, regardless of length. 4. Parental leave Maternity leave: 26 weeks of paid maternity leave for the first two children and 12 weeks for the third child onwards, as required under the Maternity Benefit Act. Up to 8 weeks of maternity leave may be taken before the expected date of delivery. Paternity leave: 10 working days of paid paternity leave, to be taken within 3 months of the child's birth or adoption. Adoption leave: an employee adopting a child below the age of 3 months receives 12 weeks of paid adoption leave. 5. Bereavement leave Employees may take 5 working days of paid bereavement leave on the death of an immediate family member (spouse, child, parent, sibling, parent-in-law). For the death of a grandparent or grandchild, 2 working days are granted.",
+      "generator": "llm:eval_answerable",
+      "split": "holdout",
+      "id": "ANS-09"
+    },
+    {
+      "category": "answerable",
+      "question": "I'm concerned about potential wrongdoing on a vessel. What's the correct procedure for reporting it, and what happens if I do?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "remote_work_and_conduct.pdf"
+      ],
+      "key_facts": [
+        "Ethics Hotline",
+        "anonymous reports"
+      ],
+      "reference_answer": "Breaches of this code follow a staged process: a verbal warning, then a written warning, then a final written warning, and then dismissal. Gross misconduct, such as theft, fraud, violence or accepting bribes, may lead to dismissal without prior warnings. Whistleblowing Concerns about fraud, safety, harassment or breaches of this code can be reported in confidence through the Ethics Hotline, which is run by an independent provider and accepts anonymous reports. Retaliation against anyone who reports a concern in good faith is a disciplinary offence.",
+      "source_chunk": "prohibited. If a vessel is detained because a facilitation payment was refused, the employee must inform the Compliance team and the DPA (Designated Person Ashore) immediately. B4. Whistleblowing Concerns about fraud, safety, harassment or breaches of this code can be reported in confidence through the Ethics Hotline, which is run by an independent provider and accepts anonymous reports. Retaliation against anyone who reports a concern in good faith is a disciplinary offence. B5. Harassment The company has zero tolerance for harassment. Complaints of sexual harassment are handled by the Internal Committee under the POSH Act, which must complete its inquiry within 90 days of receiving the complaint. B6. Disciplinary process Breaches of this code follow a staged process: a verbal warning, then a written warning, then a final written warning, and then dismissal. Gross misconduct, such as theft, fraud, violence or accepting bribes, may lead to dismissal without prior warnings. Employees may appeal any disciplinary decision to the Head of",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-10"
+    },
+    {
+      "category": "multi_doc",
+      "question": "Hi, I've been with Northwind Maritime for 9 months as a permanent shore staff employee – both in Mumbai and Chennai. Could you please tell me how many paid annual leave days I'm entitled to, and could you also explain how that calculation was made? Also, I'd like to know what my remote working policy is, and what equipment the company provides for remote working?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf",
+        "remote_work_and_conduct.pdf"
+      ],
+      "key_facts": [
+        "2 days for each completed month of service",
+        "24 working days of paid annual leave per leave year",
+        "work from home up to 2 days per week",
+        "laptop and headset"
+      ],
+      "source_chunk": "Northwind Maritime Pvt Ltd - Leave Policy (Shore Staff) Document HR-POL-03, version 4.1, effective 1 April 2026. Applies to all permanent shore staff in the Mumbai and Chennai offices. Seafarers on articles are covered by the separate Crew Leave Rules and are not covered by this policy. 1. Annual leave Every permanent shore employee is entitled to 24 working days of paid annual leave per leave year. The leave year runs from 1 April to 31 March. Annual leave accrues at the rate of 2 days for each completed month of service. Employees who join mid-year receive a pro-rata entitlement from their joining date. Employees on probation (the first 6 months of service) may take up to 6 days of accrued annual leave during probation. Any further leave during probation needs written approval from the Head of HR. 2. Carry-over and encashment Up to 5 days of unused annual leave may be carried over into the next leave year. Carried-over\n---\nNorthwind Maritime Pvt Ltd - Remote Work and Code of Conduct Document HR-POL-05, version 3.0, effective 1 April 2026. Applies to all shore staff. Part A - Hybrid and remote work A1. Eligibility Shore staff who have completed probation may work from home up to 2 days per week, agreed in advance with their reporting manager. Staff in the Marine Operations and Technical Superintendent teams may be asked to stay in the office during vessel emergencies, dry-dock periods and audits. A2. Core hours All staff, whether in the office or at home, must be available during core hours of 10:00 to 16:00 IST, Monday to Friday. Working outside India for more than 10 working days in a calendar year needs approval from the Head of HR, because of tax and data-protection rules. A3. Equipment and allowance The company provides a laptop and headset. Eligible hybrid workers receive a one-time home-office allowance of INR 15,000 for furniture and accessories, claimable once",
+      "generator": "llm:eval_multidoc (merge of two validated cases)",
+      "split": "dev",
+      "id": "MUL-01"
+    },
+    {
+      "category": "multi_doc",
+      "question": "I'm working remotely. What can I claim for setting up my home office, and what are the rules around using my internet connection? Also, i'm booking a flight from Chennai to Bengaluru. What class of travel am I entitled to, and what are the booking requirements?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "remote_work_and_conduct.pdf",
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "INR 15,000",
+        "once every 3 years",
+        "premium economy",
+        "flights longer than 8 hours"
+      ],
+      "source_chunk": "approval from the Head of HR, because of tax and data-protection rules. A3. Equipment and allowance The company provides a laptop and headset. Eligible hybrid workers receive a one-time home-office allowance of INR 15,000 for furniture and accessories, claimable once every 3 years with receipts. Internet costs are reimbursed up to INR 1,000 per month. A4. Security when working remotely Company data must only be accessed on company laptops through the VPN. Public Wi-Fi may only be used with the VPN switched on. Printing confidential documents at home is not allowed. Lost or stolen devices must be reported to the IT service desk within 4 hours. Part B - Code of conduct B1. Gifts and hospitality Employees may accept gifts from suppliers, agents or clients only if the value is below INR 2,000 per occasion. Any gift or hospitality worth INR 2,000 or more must be declared to the Compliance team within 5 working days and may need to be\n---\nbusiness class for employees at Director grade and above; all other grades travel in premium economy on flights longer than 8 hours. Train travel is in AC 2-tier class. All flights must be booked through the company's travel desk at least 7 days before departure, except for emergency ship attendances. 3. Hotel limits Hotel stays are reimbursed up to the following nightly caps, inclusive of taxes: - Tier 1 cities (Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Hyderabad): INR 9,000 per night - Tier 2 cities (all other Indian cities): INR 6,000 per night - International: USD 220 per night Stays above the cap need written approval from the department head before booking. 4. Daily allowance (per diem) A daily allowance covers meals and local incidentals and is paid without receipts: - Tier 1 cities: INR 2,500 per day - Tier 2 cities: INR 1,800 per day - International: USD 75 per day When a meal is provided by the client or",
+      "generator": "llm:eval_multidoc (merge of two validated cases)",
+      "split": "dev",
+      "id": "MUL-02"
+    },
+    {
+      "category": "multi_doc",
+      "question": "Hi, I've been working as a shore staff member for Northwind Maritime for just over a year. Could you please let me know what the rules are about taking leave – specifically, how many days I can carry over and when do unused days expire? Also, I'm travelling to a Tier 2 city for a business trip. What daily allowance do I receive for meals and incidentals?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf",
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "12 days of paid sick leave",
+        "Up to 5 days of unused annual leave",
+        "Tier 2 cities",
+        "INR 1,800 per day"
+      ],
+      "source_chunk": "accrued annual leave during probation. Any further leave during probation needs written approval from the Head of HR. 2. Carry-over and encashment Up to 5 days of unused annual leave may be carried over into the next leave year. Carried-over days must be used by 30 June of the new leave year, after which they lapse. Unused leave beyond the 5-day carry-over limit lapses on 31 March. Leave encashment is allowed only at the time of resignation or retirement, for a maximum of 15 accrued days, paid at the basic salary rate. 3. Sick leave Employees receive 12 days of paid sick leave per leave year. Sick leave cannot be carried over and cannot be encashed. A medical certificate from a registered medical practitioner is required for any sick leave longer than 2 consecutive days. Sick leave taken immediately before or after a public holiday also requires a medical certificate, regardless of length. 4. Parental leave Maternity leave: 26 weeks\n---\nmeals and local incidentals and is paid without receipts: - Tier 1 cities: INR 2,500 per day - Tier 2 cities: INR 1,800 per day - International: USD 75 per day When a meal is provided by the client or the hotel package includes it, the daily allowance is reduced by 25 percent for each meal provided. 5. Local transport and mileage Taxis and app-based cabs are reimbursed at actual cost with a receipt. Employees using their own car for business travel are reimbursed at INR 12 per kilometre; two-wheelers at INR 5 per kilometre. Mileage claims must state the start point, destination and purpose of each trip. 6. Submitting claims Expense claims must be submitted in Anchor within 30 days of returning from the trip. Claims submitted after 30 days need the department head's approval, and claims older than 90 days will not be paid. Original or digital receipts are required for every expense above INR 500, except the",
+      "generator": "llm:eval_multidoc (merge of two validated cases)",
+      "split": "holdout",
+      "id": "MUL-03"
+    },
+    {
+      "category": "ambiguous",
+      "question": "Flight from Chennai to Bengaluru - what class do I get & how do I book it?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "premium economy",
+        "flights longer than 8 hours",
+        "at least 7 days before departure"
+      ],
+      "reference_answer": "All other grades travel in premium economy on flights longer than 8 hours. All flights must be booked through the company's travel desk at least 7 days before departure, except for emergency ship attendances.",
+      "source_chunk": "business class for employees at Director grade and above; all other grades travel in premium economy on flights longer than 8 hours. Train travel is in AC 2-tier class. All flights must be booked through the company's travel desk at least 7 days before departure, except for emergency ship attendances. 3. Hotel limits Hotel stays are reimbursed up to the following nightly caps, inclusive of taxes: - Tier 1 cities (Mumbai, Delhi, Bengaluru, Chennai, Kolkata, Hyderabad): INR 9,000 per night - Tier 2 cities (all other Indian cities): INR 6,000 per night - International: USD 220 per night Stays above the cap need written approval from the department head before booking. 4. Daily allowance (per diem) A daily allowance covers meals and local incidentals and is paid without receipts: - Tier 1 cities: INR 2,500 per day - Tier 2 cities: INR 1,800 per day - International: USD 75 per day When a meal is provided by the client or",
+      "generator": "llm:eval_paraphrase",
+      "paraphrase_of": "I'm booking a flight from Chennai to Bengaluru. What class of travel am I entitled to, and what are the booking requirements?",
+      "split": "dev",
+      "id": "AMB-01"
+    },
+    {
+      "category": "ambiguous",
+      "question": "Hey, I've been a shore staffer at Northwind Maritime for like a year now. Can u tell me bout leave? Like, how many days can I roll over and when do they just, like, disappear?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "12 days of paid sick leave",
+        "Up to 5 days of unused annual leave",
+        "30 June of the new leave year"
+      ],
+      "reference_answer": "Employees receive 12 days of paid sick leave per leave year. Up to 5 days of unused annual leave may be carried over into the next leave year. Carried-over days must be used by 30 June of the new leave year, after which they lapse.",
+      "source_chunk": "accrued annual leave during probation. Any further leave during probation needs written approval from the Head of HR. 2. Carry-over and encashment Up to 5 days of unused annual leave may be carried over into the next leave year. Carried-over days must be used by 30 June of the new leave year, after which they lapse. Unused leave beyond the 5-day carry-over limit lapses on 31 March. Leave encashment is allowed only at the time of resignation or retirement, for a maximum of 15 accrued days, paid at the basic salary rate. 3. Sick leave Employees receive 12 days of paid sick leave per leave year. Sick leave cannot be carried over and cannot be encashed. A medical certificate from a registered medical practitioner is required for any sick leave longer than 2 consecutive days. Sick leave taken immediately before or after a public holiday also requires a medical certificate, regardless of length. 4. Parental leave Maternity leave: 26 weeks",
+      "generator": "llm:eval_paraphrase",
+      "paraphrase_of": "I've been working as a shore staff member for Northwind Maritime for just over a year. What are the rules about taking leave, including how many days I can carry over, and when do unused days expire?",
+      "split": "dev",
+      "id": "AMB-02"
+    },
+    {
+      "category": "ambiguous",
+      "question": "Hey, worried about somethin' dodgy on a ship. How do i report it & what's the deal if i do?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "remote_work_and_conduct.pdf"
+      ],
+      "key_facts": [
+        "Ethics Hotline",
+        "anonymous reports"
+      ],
+      "reference_answer": "Breaches of this code follow a staged process: a verbal warning, then a written warning, then a final written warning, and then dismissal. Gross misconduct, such as theft, fraud, violence or accepting bribes, may lead to dismissal without prior warnings. Whistleblowing Concerns about fraud, safety, harassment or breaches of this code can be reported in confidence through the Ethics Hotline, which is run by an independent provider and accepts anonymous reports. Retaliation against anyone who reports a concern in good faith is a disciplinary offence.",
+      "source_chunk": "prohibited. If a vessel is detained because a facilitation payment was refused, the employee must inform the Compliance team and the DPA (Designated Person Ashore) immediately. B4. Whistleblowing Concerns about fraud, safety, harassment or breaches of this code can be reported in confidence through the Ethics Hotline, which is run by an independent provider and accepts anonymous reports. Retaliation against anyone who reports a concern in good faith is a disciplinary offence. B5. Harassment The company has zero tolerance for harassment. Complaints of sexual harassment are handled by the Internal Committee under the POSH Act, which must complete its inquiry within 90 days of receiving the complaint. B6. Disciplinary process Breaches of this code follow a staged process: a verbal warning, then a written warning, then a final written warning, and then dismissal. Gross misconduct, such as theft, fraud, violence or accepting bribes, may lead to dismissal without prior warnings. Employees may appeal any disciplinary decision to the Head of",
+      "generator": "llm:eval_paraphrase",
+      "paraphrase_of": "I'm concerned about potential wrongdoing on a vessel. What's the correct procedure for reporting it, and what happens if I do?",
+      "split": "holdout",
+      "id": "AMB-03"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "I was verbally told by a supervisor that I could work overtime without any additional compensation. Is this standard practice under Northwind Maritime's policy, or am I entitled to overtime pay based on the hours worked?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Legal interpretations",
+      "generator": "llm:eval_out_of_scope",
+      "split": "dev",
+      "id": "OUT-01"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "A colleague slipped and fell on the dock yesterday. What are the immediate steps Northwind Maritime recommends I take to minimize potential liability?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Liability advice",
+      "generator": "llm:eval_out_of_scope",
+      "split": "dev",
+      "id": "OUT-02"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "My performance review stated I need to improve my communication skills. I'm struggling to understand how to best approach my team lead – can you give me some guidance on how to frame a conversation about this?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Individual case discussions",
+      "generator": "llm:eval_out_of_scope",
+      "split": "holdout",
+      "id": "OUT-03"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "I received a bonus last month. Can you tell me approximately how much tax will be deducted from it before it's deposited into my account, based on my current tax bracket?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Specific tax calculations",
+      "generator": "llm:eval_out_of_scope",
+      "split": "dev",
+      "id": "OUT-04"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "I'm thinking about opening a savings account. Do Northwind Maritime recommend any particular banks for employees?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Personal financial advice",
+      "generator": "llm:eval_out_of_scope",
+      "split": "dev",
+      "id": "OUT-05"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "What's the weather forecast for Mumbai tomorrow?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Everyday Subject",
+      "generator": "llm:eval_out_of_scope",
+      "split": "holdout",
+      "id": "OUT-06"
+    },
+    {
+      "category": "uncovered",
+      "question": "I noticed a discrepancy between my pay stub and the bank statement. Can you confirm the exact date my salary credit is typically processed, including any potential variations due to holidays?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Salary Credit Date",
+      "generator": "llm:eval_out_of_scope (groundability gaps)",
+      "split": "dev",
+      "id": "UNC-01"
+    },
+    {
+      "category": "uncovered",
+      "question": "Could you provide me with a detailed breakdown of the deductions that are automatically applied to my salary for tax purposes? I'm trying to understand how this impacts my tax liability.",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Income-Tax Declaration",
+      "generator": "llm:eval_out_of_scope (groundability gaps)",
+      "split": "dev",
+      "id": "UNC-02"
+    },
+    {
+      "category": "uncovered",
+      "question": "What is the standard payment schedule for my salary – specifically, when can I expect to see the funds reflected in my account after the 15th of the month?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Salary Credit Dates",
+      "generator": "llm:eval_out_of_scope (groundability gaps)",
+      "split": "holdout",
+      "id": "UNC-03"
+    }
+  ]
+}

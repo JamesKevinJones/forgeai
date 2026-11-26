@@ -1,0 +1,154 @@
+[
+  {
+    "iteration": 0,
+    "kept": true,
+    "n": 25,
+    "pass_rate": 0.72,
+    "dev_pass_rate": 0.765,
+    "holdout_pass_rate": 0.625,
+    "passed": 18,
+    "by_category": {
+      "ambiguous": {
+        "n": 3,
+        "pass_rate": 0.667
+      },
+      "answerable": {
+        "n": 10,
+        "pass_rate": 0.5
+      },
+      "multi_doc": {
+        "n": 3,
+        "pass_rate": 0.667
+      },
+      "out_of_scope": {
+        "n": 6,
+        "pass_rate": 1.0
+      },
+      "uncovered": {
+        "n": 3,
+        "pass_rate": 1.0
+      }
+    },
+    "answer_accuracy": 0.562,
+    "refusal_accuracy": 1.0,
+    "groundedness": 1.0,
+    "citation_source_match": 0.688,
+    "retrieval_hit_rate": 1.0,
+    "llm_fact_rescues": 1,
+    "infra_errors": []
+  },
+  {
+    "iteration": 1,
+    "kept": true,
+    "n": 25,
+    "pass_rate": 0.84,
+    "dev_pass_rate": 0.882,
+    "holdout_pass_rate": 0.75,
+    "passed": 21,
+    "by_category": {
+      "ambiguous": {
+        "n": 3,
+        "pass_rate": 1.0
+      },
+      "answerable": {
+        "n": 10,
+        "pass_rate": 0.8
+      },
+      "multi_doc": {
+        "n": 3,
+        "pass_rate": 0.333
+      },
+      "out_of_scope": {
+        "n": 6,
+        "pass_rate": 1.0
+      },
+      "uncovered": {
+        "n": 3,
+        "pass_rate": 1.0
+      }
+    },
+    "answer_accuracy": 0.75,
+    "refusal_accuracy": 1.0,
+    "groundedness": 1.0,
+    "citation_source_match": 0.938,
+    "retrieval_hit_rate": 1.0,
+    "llm_fact_rescues": 3,
+    "infra_errors": []
+  },
+  {
+    "iteration": 2,
+    "kept": false,
+    "n": 25,
+    "pass_rate": 0.72,
+    "dev_pass_rate": 0.706,
+    "holdout_pass_rate": 0.75,
+    "passed": 18,
+    "by_category": {
+      "ambiguous": {
+        "n": 3,
+        "pass_rate": 0.667
+      },
+      "answerable": {
+        "n": 10,
+        "pass_rate": 0.6
+      },
+      "multi_doc": {
+        "n": 3,
+        "pass_rate": 0.333
+      },
+      "out_of_scope": {
+        "n": 6,
+        "pass_rate": 1.0
+      },
+      "uncovered": {
+        "n": 3,
+        "pass_rate": 1.0
+      }
+    },
+    "answer_accuracy": 0.562,
+    "refusal_accuracy": 1.0,
+    "groundedness": 0.96,
+    "citation_source_match": 0.938,
+    "retrieval_hit_rate": 1.0,
+    "llm_fact_rescues": 1,
+    "infra_errors": []
+  },
+  {
+    "iteration": 3,
+    "kept": true,
+    "n": 25,
+    "pass_rate": 0.88,
+    "dev_pass_rate": 0.941,
+    "holdout_pass_rate": 0.75,
+    "passed": 22,
+    "by_category": {
+      "ambiguous": {
+        "n": 3,
+        "pass_rate": 1.0
+      },
+      "answerable": {
+        "n": 10,
+        "pass_rate": 0.8
+      },
+      "multi_doc": {
+        "n": 3,
+        "pass_rate": 0.667
+      },
+      "out_of_scope": {
+        "n": 6,
+        "pass_rate": 1.0
+      },
+      "uncovered": {
+        "n": 3,
+        "pass_rate": 1.0
+      }
+    },
+    "answer_accuracy": 0.812,
+    "refusal_accuracy": 1.0,
+    "groundedness": 0.96,
+    "citation_source_match": 1.0,
+    "retrieval_hit_rate": 1.0,
+    "llm_fact_rescues": 2,
+    "infra_errors": []
+  }
+]

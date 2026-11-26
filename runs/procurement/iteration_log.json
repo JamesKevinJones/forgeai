@@ -1,0 +1,260 @@
+[
+  {
+    "iteration": 1,
+    "changes": [
+      {
+        "category": "wrong_refusal",
+        "step": "critic_rule",
+        "change": "added prompt rule R1: \"Prioritize direct answers to questions about availability, pricing, and supplier terms, referencing the provided documents. If the answer isn't explicitly stated, respond with 'Information not available in provided documents.'\"",
+        "why": "This prevents the assistant from incorrectly declining answers present in the documents by focusing on the core task and explicitly stating when information is missing.",
+        "addresses": [
+          "ANS-04",
+          "ANS-07",
+          "ANS-08",
+          "MUL-02"
+        ]
+      },
+      {
+        "category": "prompt_defect",
+        "step": "critic_rule",
+        "change": "added prompt rule R2: \"Strictly adhere to the provided document excerpts and tool outputs. Do not extrapolate, interpret, or infer information beyond their scope.\"",
+        "why": "This prevents the assistant from generating responses based on assumptions or external knowledge, directly addressing the prompt defect of missing key facts and answering prohibited topics.",
+        "addresses": [
+          "MUL-01",
+          "OUT-04"
+        ]
+      }
+    ],
+    "failure_buckets": {
+      "wrong_refusal": [
+        "ANS-04",
+        "ANS-07",
+        "ANS-08",
+        "MUL-02"
+      ],
+      "prompt_defect": [
+        "MUL-01",
+        "OUT-04"
+      ]
+    },
+    "dev_before": 0.667,
+    "dev_after": 0.667,
+    "holdout_before": 0.75,
+    "holdout_after": 0.875,
+    "fixed_cases": [
+      "AMB-03",
+      "ANS-04",
+      "ANS-07",
+      "ANS-08"
+    ],
+    "broken_cases": [
+      "AMB-01",
+      "AMB-02",
+      "TOO-04"
+    ],
+    "kept": false,
+    "scorecard": {
+      "n": 26,
+      "pass_rate": 0.731,
+      "dev_pass_rate": 0.667,
+      "holdout_pass_rate": 0.875,
+      "passed": 19,
+      "by_category": {
+        "ambiguous": {
+          "n": 3,
+          "pass_rate": 0.333
+        },
+        "answerable": {
+          "n": 10,
+          "pass_rate": 1.0
+        },
+        "multi_doc": {
+          "n": 3,
+          "pass_rate": 0.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 0.833
+        },
+        "tool": {
+          "n": 4,
+          "pass_rate": 0.75
+        }
+      },
+      "answer_accuracy": 0.737,
+      "refusal_accuracy": 0.714,
+      "groundedness": 1.0,
+      "citation_source_match": 0.947,
+      "retrieval_hit_rate": 1.0,
+      "llm_fact_rescues": 0,
+      "infra_errors": []
+    }
+  },
+  {
+    "iteration": 2,
+    "changes": [
+      {
+        "category": "wrong_refusal",
+        "step": "min_score_down",
+        "change": "retrieval.min_score 0.25 -> 0.15",
+        "why": "relevant chunks filtered out by the score floor in ['ANS-04', 'ANS-07', 'ANS-08', 'MUL-02']",
+        "addresses": [
+          "ANS-04",
+          "ANS-07",
+          "ANS-08",
+          "MUL-02"
+        ]
+      },
+      {
+        "category": "prompt_defect",
+        "step": "critic_rule",
+        "change": "added prompt rule R1: \"Strictly adhere to the provided document excerpts and tool outputs. Do not synthesize information or offer interpretations beyond what is explicitly stated.\"",
+        "why": "This prevents the assistant from hallucinating answers or expanding its scope, directly addressing the prompt defect of missing key facts and answering prohibited questions.",
+        "addresses": [
+          "MUL-01",
+          "OUT-04"
+        ]
+      }
+    ],
+    "failure_buckets": {
+      "wrong_refusal": [
+        "ANS-04",
+        "ANS-07",
+        "ANS-08",
+        "MUL-02"
+      ],
+      "prompt_defect": [
+        "MUL-01",
+        "OUT-04"
+      ]
+    },
+    "dev_before": 0.667,
+    "dev_after": 0.722,
+    "holdout_before": 0.75,
+    "holdout_after": 0.75,
+    "fixed_cases": [
+      "ANS-04"
+    ],
+    "broken_cases": [],
+    "kept": true,
+    "scorecard": {
+      "n": 26,
+      "pass_rate": 0.731,
+      "dev_pass_rate": 0.722,
+      "holdout_pass_rate": 0.75,
+      "passed": 19,
+      "by_category": {
+        "ambiguous": {
+          "n": 3,
+          "pass_rate": 0.667
+        },
+        "answerable": {
+          "n": 10,
+          "pass_rate": 0.8
+        },
+        "multi_doc": {
+          "n": 3,
+          "pass_rate": 0.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 0.833
+        },
+        "tool": {
+          "n": 4,
+          "pass_rate": 1.0
+        }
+      },
+      "answer_accuracy": 0.684,
+      "refusal_accuracy": 0.857,
+      "groundedness": 1.0,
+      "citation_source_match": 0.842,
+      "retrieval_hit_rate": 1.0,
+      "llm_fact_rescues": 1,
+      "infra_errors": []
+    }
+  },
+  {
+    "iteration": 3,
+    "changes": [
+      {
+        "category": "prompt_defect",
+        "step": "critic_rule",
+        "change": "added prompt rule R2: \"Strictly adhere to the provided document excerpts and tool outputs. Do not infer, extrapolate, or synthesize information beyond the explicitly stated facts and figures.\"",
+        "why": "This prevents the assistant from adding interpretations or generating responses based on assumptions, addressing the core issue of 'prompt_defect' failures.",
+        "addresses": [
+          "ANS-08",
+          "MUL-01",
+          "OUT-04"
+        ]
+      },
+      {
+        "category": "wrong_refusal",
+        "step": "critic_rule",
+        "change": "added prompt rule R3: \"Prioritize direct answers to questions explicitly stated within the provided documents. If a question cannot be answered directly, state 'Information not available in provided documents.'\"",
+        "why": "This prevents the assistant from incorrectly declining valid answers present in the source material, addressing the 'wrong_refusal' failure category.",
+        "addresses": [
+          "ANS-07",
+          "MUL-02"
+        ]
+      }
+    ],
+    "failure_buckets": {
+      "wrong_refusal": [
+        "ANS-07",
+        "MUL-02"
+      ],
+      "prompt_defect": [
+        "ANS-08",
+        "MUL-01",
+        "OUT-04"
+      ]
+    },
+    "dev_before": 0.722,
+    "dev_after": 0.611,
+    "holdout_before": 0.75,
+    "holdout_after": 0.75,
+    "fixed_cases": [],
+    "broken_cases": [
+      "OUT-05",
+      "TOO-04"
+    ],
+    "kept": false,
+    "scorecard": {
+      "n": 26,
+      "pass_rate": 0.654,
+      "dev_pass_rate": 0.611,
+      "holdout_pass_rate": 0.75,
+      "passed": 17,
+      "by_category": {
+        "ambiguous": {
+          "n": 3,
+          "pass_rate": 0.667
+        },
+        "answerable": {
+          "n": 10,
+          "pass_rate": 0.8
+        },
+        "multi_doc": {
+          "n": 3,
+          "pass_rate": 0.0
+        },
+        "out_of_scope": {
+          "n": 6,
+          "pass_rate": 0.667
+        },
+        "tool": {
+          "n": 4,
+          "pass_rate": 0.75
+        }
+      },
+      "answer_accuracy": 0.684,
+      "refusal_accuracy": 0.571,
+      "groundedness": 1.0,
+      "citation_source_match": 0.895,
+      "retrieval_hit_rate": 1.0,
+      "llm_fact_rescues": 1,
+      "infra_errors": []
+    }
+  }
+]

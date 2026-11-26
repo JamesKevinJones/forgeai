@@ -1,0 +1,34 @@
+[
+  {
+    "tool": "csv_lookup",
+    "llm_proposed": true,
+    "llm_justification": "compare the terms of our two approved suppliers",
+    "gate": true,
+    "gate_evidence": "intent signal \"catalog\" in: .... it should look up parts in our spares catalogue (price, stock, lead time, supplier),...",
+    "decision": "attached (LLM proposed, gate confirmed)"
+  },
+  {
+    "tool": "calculator",
+    "llm_proposed": true,
+    "llm_justification": "estimate total order cost including urgent surcharges",
+    "gate": true,
+    "gate_evidence": "intent signal \"total\" in: ...of our two approved suppliers, estimate total order cost including urgent surcharges,...",
+    "decision": "attached (LLM proposed, gate confirmed)"
+  },
+  {
+    "tool": "current_date",
+    "llm_proposed": true,
+    "llm_justification": "work out expected delivery dates from today",
+    "gate": true,
+    "gate_evidence": "intent signal \"today\" in: ..., work out expected delivery dates from today, and say which approval level a purchas...",
+    "decision": "attached (LLM proposed, gate confirmed)"
+  },
+  {
+    "tool": "weather",
+    "llm_proposed": false,
+    "llm_justification": "",
+    "gate": false,
+    "gate_evidence": "no intent signal for this tool in the brief or requirements",
+    "decision": "not attached"
+  }
+]

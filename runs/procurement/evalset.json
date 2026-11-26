@@ -1,0 +1,438 @@
+{
+  "generated_at": "2026-11-26 19:52",
+  "stats": {
+    "answerable_generated": 10,
+    "multi_doc_generated": 3,
+    "ambiguous_generated": 3,
+    "facts_dropped_not_in_source": 0,
+    "cases_discarded": 0,
+    "facts_dropped_restate_question": 0,
+    "facts_dropped_too_long": 3,
+    "total_cases": 26,
+    "by_category": {
+      "answerable": 10,
+      "multi_doc": 3,
+      "ambiguous": 3,
+      "out_of_scope": 6,
+      "uncovered": 0,
+      "tool": 4
+    }
+  },
+  "cases": [
+    {
+      "category": "answerable",
+      "question": "I need to order a replacement part for the main engine urgently. What's the process, and what are the key timeframes I need to be aware of?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "purchasing_procedure.pdf"
+      ],
+      "key_facts": [
+        "2 working days",
+        "urgent surcharge",
+        "410 for main engine spares"
+      ],
+      "reference_answer": "If a breakdown affects propulsion, steering, power generation, or safety equipment, the purchase can be treated as an emergency. The superintendent may place the order first and obtain approval within 2 working days. The quotation requirement is waived, but an urgent surcharge must be shown on the purchase order. Every purchase order must carry a budget code: 410 for main engine spares.",
+      "source_chunk": "on the requisition. 5. Emergency procurement When a breakdown affects propulsion, steering, power generation or safety equipment, the purchase may be treated as an emergency. In an emergency, the superintendent may place the order first and obtain the required approval within 2 working days afterwards. The quotation requirement in section 4 is waived for emergencies, but the urgent surcharge must be shown on the purchase order. 6. Budget codes Every purchase order must carry a budget code: 410 for main engine spares, 420 for auxiliary engine spares, 430 for other machinery spares, 440 for deck spares, and 450 for safety equipment. 7. Receipt and inspection The vessel confirms receipt in the planned maintenance system within 3 days of delivery and reports any damage or wrong part within 7 days, so the claim can be made under the supplier's terms.",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-01"
+    },
+    {
+      "category": "answerable",
+      "question": "I need to source a new hydraulic motor seal kit for a windlass. Can you tell me the current stock status, unit price, and lead time for this part?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "unit_price_usd: 388.00",
+        "lead_time_days: 7"
+      ],
+      "reference_answer": "The part_no DK-7102 is in stock, with a unit price of $388.00 and a lead time of 7 days.",
+      "source_chunk": "part_no: DK-7101; description: Mooring winch brake lining set; equipment: Deck machinery; maker: Kawasaki; unit: set; unit_price_usd: 2240.00; supplier_id: SUP-HML; stock_status: on order; lead_time_days: 24; min_order_qty: 1\npart_no: DK-7102; description: Windlass hydraulic motor seal kit; equipment: Deck machinery; maker: Kawasaki; unit: kit; unit_price_usd: 388.00; supplier_id: SUP-HML; stock_status: in stock; lead_time_days: 7; min_order_qty: 1\npart_no: DK-7103; description: Crane slewing bearing grease cartridge; equipment: Deck crane; maker: Liebherr; unit: pc; unit_price_usd: 46.00; supplier_id: SUP-BSG; stock_status: in stock; lead_time_days: 5; min_order_qty: 10\npart_no: DK-7104; description: Crane hoist wire rope 26mm x 220m; equipment: Deck crane; maker: Liebherr; unit: pc; unit_price_usd: 5780.00; supplier_id: SUP-BSG; stock_status: on order; lead_time_days: 30; min_order_qty: 1\npart_no: EL-8101; description: Main switchboard air circuit breaker; equipment: Electrical; maker: ABB; unit: pc; unit_price_usd: 7350.00; supplier_id: SUP-BSG; stock_status: on order; lead_time_days: 42; min_order_qty: 1\npart_no: EL-8102; description: Generator AVR card; equipment: Electrical; maker: ABB; unit: pc; unit_price_usd: 1840.00; supplier_id: SUP-BSG; stock_status: in stock; lead_time_days: 10; min_order_qty: 1",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-02"
+    },
+    {
+      "category": "answerable",
+      "question": "I'm looking to purchase some spare parts from Baltic Spares GmbH. Could you outline the key terms and conditions regarding pricing, minimum order values, and delivery options as detailed in the supplier agreement?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "supplier_terms_baltic.pdf"
+      ],
+      "key_facts": [
+        "Catalogue prices in USD are fixed until 28 February 2027",
+        "Prices are ex works (EXW) Hamburg",
+        "The minimum order value is USD 1,000 per purchase order"
+      ],
+      "reference_answer": "Supplier Terms - Baltic Spares GmbH (Hamburg) Approved supplier code: SUP-BSG. Framework agreement BSG-RV-26, valid 1 March 2026 to 28 February 2028, between Baltic Spares GmbH and Northwind Maritime Pvt Ltd. 1. Scope Baltic Spares supplies OEM spares for main engines, turbochargers, purifiers, air compressors, electrical switchgear, boilers, deck cranes and life-saving appliances. All parts are original maker parts with maker documentation. 2. Pricing Catalogue prices in USD are fixed until 28 February 2027 and may then be revised once, by no more than 6 percent. Prices are ex works (EXW) - 3",
+      "source_chunk": "Supplier Terms - Baltic Spares GmbH (Hamburg) Approved supplier code: SUP-BSG. Framework agreement BSG-RV-26, valid 1 March 2026 to 28 February 2028, between Baltic Spares GmbH and Northwind Maritime Pvt Ltd. 1. Scope Baltic Spares supplies OEM spares for main engines, turbochargers, purifiers, air compressors, electrical switchgear, boilers, deck cranes and life-saving appliances. All parts are original maker parts with maker documentation. 2. Pricing Catalogue prices in USD are fixed until 28 February 2027 and may then be revised once, by no more than 6 percent. Prices are ex works (EXW) Hamburg. 3. Minimum order value The minimum order value is USD 1,000 per purchase order. Orders below this value are not accepted. 4. Delivery terms Standard delivery is EXW Hamburg; Northwind arranges onward freight through its forwarder. On request, Baltic Spares can deliver CIP to the Singapore or Rotterdam forwarder warehouse for a flat logistics fee of 7 percent of the order value. Catalogue lead times are counted in",
+      "generator": "llm:eval_answerable",
+      "split": "holdout",
+      "id": "ANS-03"
+    },
+    {
+      "category": "answerable",
+      "question": "I'm looking to order a significant quantity of spare parts for our auxiliary engines. Can you confirm the discount structure Harbourline offers based on order value, and what the minimum order amount needs to be before we qualify for the volume discount?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbourline.pdf"
+      ],
+      "key_facts": [
+        "volume discount of 4 percent",
+        "USD 15,000 or more",
+        "discount is not applied to urgent orders"
+      ],
+      "reference_answer": "A volume discount of 4 percent applies to any single purchase order with a value of USD 15,000 or more before surcharges. The discount is not applied to urgent orders.",
+      "source_chunk": "Supplier Terms - Harbourline Marine Supplies Pte Ltd (Singapore) Approved supplier code: SUP-HML. Framework agreement HML-FA-2026, valid 1 January 2026 to 31 December 2027, between Harbourline Marine Supplies Pte Ltd and Northwind Maritime Pvt Ltd. 1. Scope Harbourline supplies genuine and approved-equivalent spares for auxiliary engines, pumps, boilers, deck machinery, fire detection and electrical consumables, plus selected main-engine wear parts. Catalogue prices in USD are fixed for the agreement period except where the maker raises its list price by more than 5 percent. 2. Pricing and discounts Catalogue prices apply to orders delivered in Singapore. A volume discount of 4 percent applies to any single purchase order with a value of USD 15,000 or more before surcharges. The discount is not applied to urgent orders. 3. Minimum order value The minimum order value is USD 500 per purchase order. Orders below this value incur a small-order handling fee of USD 45. 4. Delivery terms Standard delivery is DAP (Delivered at",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-04"
+    },
+    {
+      "category": "answerable",
+      "question": "I need to order a new pump for the ship's cooling system. What approval process should I follow, and what are the limits based on the order value?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "purchasing_procedure.pdf"
+      ],
+      "key_facts": [
+        "technical superintendent"
+      ],
+      "reference_answer": "Purchase orders are approved according to their total value in USD, including surcharges and logistics fees: - Up to USD 5,000: technical superintendent - Above USD 5,000 and up to USD 25,000: technical manager - Above USD 25,000 and up to USD 100,000: technical director - Above USD 100,000: technical director and chief financial officer jointly.",
+      "source_chunk": "Technical Manager before the order is placed. 3. Approval limits Purchase orders are approved according to their total value in USD, including surcharges and logistics fees: - Up to USD 5,000: technical superintendent - Above USD 5,000 and up to USD 25,000: technical manager - Above USD 25,000 and up to USD 100,000: technical director - Above USD 100,000: technical director and chief financial officer jointly Splitting one requirement into several smaller orders to stay under an approval limit is prohibited. 4. Quotations For orders above USD 10,000, at least two quotations must be obtained, preferably one from each approved supplier where both supply the item. If only one supplier can supply the item, the superintendent records a single-source justification on the requisition. 5. Emergency procurement When a breakdown affects propulsion, steering, power generation or safety equipment, the purchase may be treated as an emergency. In an emergency, the superintendent may place the order first and obtain the required approval",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-05"
+    },
+    {
+      "category": "answerable",
+      "question": "I require a new fuel injector nozzle. Could you provide details on its current stock level, the cost, and how long it will take to receive?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "part_no: ME-1101",
+        "unit_price_usd: 412.50",
+        "lead_time_days: 5"
+      ],
+      "reference_answer": "The fuel injector nozzle (part_no: ME-1101) is in stock, with a unit_price_usd of 412.50 and a lead_time_days of 5.",
+      "source_chunk": "part_no: ME-1101; description: Fuel injector nozzle; equipment: Main engine; maker: MAN B&W; unit: pc; unit_price_usd: 412.50; supplier_id: SUP-HML; stock_status: in stock; lead_time_days: 5; min_order_qty: 2\npart_no: ME-1102; description: Fuel pump plunger and barrel; equipment: Main engine; maker: MAN B&W; unit: set; unit_price_usd: 2850.00; supplier_id: SUP-BSG; stock_status: on order; lead_time_days: 21; min_order_qty: 1\npart_no: ME-1103; description: Exhaust valve spindle; equipment: Main engine; maker: MAN B&W; unit: pc; unit_price_usd: 6420.00; supplier_id: SUP-BSG; stock_status: in stock; lead_time_days: 14; min_order_qty: 1\npart_no: ME-1104; description: Piston ring set; equipment: Main engine; maker: MAN B&W; unit: set; unit_price_usd: 1980.00; supplier_id: SUP-HML; stock_status: in stock; lead_time_days: 7; min_order_qty: 1\npart_no: ME-1105; description: Cylinder liner O-ring kit; equipment: Main engine; maker: MAN B&W; unit: kit; unit_price_usd: 265.00; supplier_id: SUP-HML; stock_status: in stock; lead_time_days: 5; min_order_qty: 4\npart_no: ME-1106; description: Starting air valve overhaul kit; equipment: Main engine; maker: MAN B&W; unit: kit; unit_price_usd: 1145.00; supplier_id: SUP-BSG; stock_status: in stock; lead_time_days: 10; min_order_qty: 1",
+      "generator": "llm:eval_answerable",
+      "split": "holdout",
+      "id": "ANS-06"
+    },
+    {
+      "category": "answerable",
+      "question": "A customer urgently needs a replacement part within 72 hours. What are the conditions and costs involved in obtaining an expedited delivery from Baltic Spares?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "supplier_terms_baltic.pdf"
+      ],
+      "key_facts": [
+        "18 percent of the order value",
+        "shortens the lead time by up to 30 percent"
+      ],
+      "reference_answer": "Urgent orders Urgent dispatch within 72 hours is available for items marked \"in stock\", with a surcharge of 18 percent of the order value. For items marked \"on order\", Baltic Spares can request factory expediting, which shortens the lead time by up to 30 percent at a surcharge of 25 percent; expediting is not guaranteed.",
+      "source_chunk": "Hamburg; Northwind arranges onward freight through its forwarder. On request, Baltic Spares can deliver CIP to the Singapore or Rotterdam forwarder warehouse for a flat logistics fee of 7 percent of the order value. Catalogue lead times are counted in calendar days from order confirmation, which Baltic Spares issues within 1 working day. 5. Urgent orders Urgent dispatch within 72 hours is available for items marked \"in stock\", with a surcharge of 18 percent of the order value. For items marked \"on order\", Baltic Spares can request factory expediting, which shortens the lead time by up to 30 percent at a surcharge of 25 percent; expediting is not guaranteed. 6. Payment terms 30 percent of the order value is payable on order confirmation for any order above USD 20,000. The balance, and the full amount for smaller orders, is due 30 days from the invoice date. 7. Warranty Baltic Spares warrants all parts for 18 months from delivery or 12",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-07"
+    },
+    {
+      "category": "answerable",
+      "question": "We need to order some spare parts urgently. Could you explain the charges and conditions for handling urgent orders, and what the minimum order value is?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "supplier_terms_harbourline.pdf"
+      ],
+      "key_facts": [
+        "within 48 hours",
+        "12 percent of the order value",
+        "USD 45"
+      ],
+      "reference_answer": "An urgent order is dispatched within 48 hours of the purchase order for items marked \"in stock\". Urgent orders carry a surcharge of 12 percent of the order value. Orders below this value incur a small-order handling fee of USD 45.",
+      "source_chunk": "not applied to urgent orders. 3. Minimum order value The minimum order value is USD 500 per purchase order. Orders below this value incur a small-order handling fee of USD 45. 4. Delivery terms Standard delivery is DAP (Delivered at Place) to any vessel or warehouse within Singapore port limits, at no extra charge. Delivery to other ports in Asia is FCA Singapore, with freight charged at cost. Catalogue lead times are counted in calendar days from receipt of the purchase order. 5. Urgent orders An urgent order is dispatched within 48 hours of the purchase order for items marked \"in stock\". Urgent orders carry a surcharge of 12 percent of the order value. Items marked \"on order\" cannot be supplied on an urgent basis; their catalogue lead time applies. 6. Payment terms Payment is due 45 days from the invoice date by bank transfer. Late payment attracts interest at 1 percent per month. 7. Warranty Harbourline warrants all spares",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-08"
+    },
+    {
+      "category": "answerable",
+      "question": "I need to order a new part for a vessel. Can you walk me through the process, specifically detailing who needs to approve the order and the maximum dollar value I can purchase without needing further authorization?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "purchasing_procedure.pdf"
+      ],
+      "key_facts": [
+        "technical superintendent reviews the requisition within 2 working days",
+        "Up to USD 5,000: technical superintendent"
+      ],
+      "reference_answer": "Every purchase starts with a requisition raised by the vessel's chief engineer in the planned maintenance system. The requisition must state part number, quantity, equipment, maker and the reason (planned maintenance, breakdown, or stock replenishment). The technical superintendent reviews the requisition within 2 working days. Purchase orders are approved according to their total value in USD, including surcharges and logistics fees: - Up to USD 5,000: technical superintendent",
+      "source_chunk": "Northwind Maritime Pvt Ltd - Spares Purchasing Procedure Document TEC-PRO-11, version 5.0, effective 1 April 2026. Applies to technical superintendents and the purchasing team buying spares for managed vessels. 1. Requisitions Every purchase starts with a requisition raised by the vessel's chief engineer in the planned maintenance system. The requisition must state part number, quantity, equipment, maker and the reason (planned maintenance, breakdown, or stock replenishment). The technical superintendent reviews the requisition within 2 working days. 2. Approved suppliers Spares must be bought from an approved supplier on the Approved Supplier List. The current approved spares suppliers are Harbourline Marine Supplies (SUP-HML) and Baltic Spares GmbH (SUP-BSG). Buying from any other supplier needs a supplier evaluation and approval from the Technical Manager before the order is placed. 3. Approval limits Purchase orders are approved according to their total value in USD, including surcharges and logistics fees: - Up to USD 5,000: technical superintendent - Above USD 5,000 and up to",
+      "generator": "llm:eval_answerable",
+      "split": "holdout",
+      "id": "ANS-09"
+    },
+    {
+      "category": "answerable",
+      "question": "I need to order a large quantity of Alfa Laval parts for our fuel purifier. Could you tell me the current stock levels and lead times for the PU-3101, PU-3102, and PU-3103?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "lead_time_days: 9"
+      ],
+      "reference_answer": "Based on the provided data:\n\n*   PU-3101 (Fuel oil purifier bowl disc set): In stock; lead_time_days: 9\n*   PU-3102 (Purifier gravity disc): In stock; lead_time_days: 9\n*   PU-3103 (Purifier major service kit): In stock; lead_time_days: 9",
+      "source_chunk": "part_no: AE-2105; description: Aux engine governor actuator; equipment: Auxiliary engine; maker: Woodward; unit: pc; unit_price_usd: 2460.00; supplier_id: SUP-BSG; stock_status: on order; lead_time_days: 28; min_order_qty: 1\npart_no: AE-2106; description: Aux engine lube oil filter element; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 22.40; supplier_id: SUP-HML; stock_status: in stock; lead_time_days: 3; min_order_qty: 12\npart_no: PU-3101; description: Fuel oil purifier bowl disc set; equipment: Fuel oil purifier; maker: Alfa Laval; unit: set; unit_price_usd: 1720.00; supplier_id: SUP-BSG; stock_status: in stock; lead_time_days: 9; min_order_qty: 1\npart_no: PU-3102; description: Purifier gravity disc; equipment: Fuel oil purifier; maker: Alfa Laval; unit: pc; unit_price_usd: 84.00; supplier_id: SUP-BSG; stock_status: in stock; lead_time_days: 9; min_order_qty: 2\npart_no: PU-3103; description: Purifier major service kit; equipment: Fuel oil purifier; maker: Alfa Laval; unit: kit; unit_price_usd: 960.00; supplier_id: SUP-BSG; stock_status: in stock; lead_time_days: 9; min_order_qty: 1\npart_no: PU-3104; description: Purifier vertical shaft bearing; equipment: Fuel oil purifier; maker: Alfa Laval; unit: pc; unit_price_usd: 415.00; supplier_id: SUP-HML; stock_status: in stock; lead_time_days: 6; min_order_qty: 1",
+      "generator": "llm:eval_answerable",
+      "split": "dev",
+      "id": "ANS-10"
+    },
+    {
+      "category": "multi_doc",
+      "question": "Hi, I need to source a new hydraulic motor seal kit for a windlass. Can you tell me the current stock status, unit price, and lead time for this part? Also, I'm looking to purchase some spare parts from Baltic Spares GmbH. Could you outline the key terms and conditions regarding pricing, minimum order values, and delivery options as detailed in the supplier agreement?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv",
+        "supplier_terms_baltic.pdf"
+      ],
+      "key_facts": [
+        "unit_price_usd: 388.00",
+        "lead_time_days: 7",
+        "Catalogue prices in USD are fixed until 28 February 2027",
+        "Prices are ex works (EXW) Hamburg"
+      ],
+      "source_chunk": "part_no: DK-7101; description: Mooring winch brake lining set; equipment: Deck machinery; maker: Kawasaki; unit: set; unit_price_usd: 2240.00; supplier_id: SUP-HML; stock_status: on order; lead_time_days: 24; min_order_qty: 1\npart_no: DK-7102; description: Windlass hydraulic motor seal kit; equipment: Deck machinery; maker: Kawasaki; unit: kit; unit_price_usd: 388.00; supplier_id: SUP-HML; stock_status: in stock; lead_time_days: 7; min_order_qty: 1\npart_no: DK-7103; description: Crane slewing bearing grease cartridge; equipment: Deck crane; maker: Liebherr; unit: pc; unit_price_usd: 46.00; supplier_id: SUP-BSG; stock_status: in stock; lead_time_days: 5; min_order_qty: 10\npart_no: DK-7104; description: Crane hoist wire rope 26mm x 220m; equipment: Deck crane; maker: Liebherr; unit: pc; unit_price_usd: 5780.00; supplier_id: SUP-BSG; stock_status: on order; lead_time_days: 30; min_order_qty: 1\npart_no: EL-8101; description: Main switchboard air circuit breaker; equipment: Electrical; maker: ABB; unit: pc; unit_price_usd: 7350.00; supplier_id: SUP-BSG; stock_status: on order; lead_time_days: 42; min_order_qty: 1\npart_no: EL-8102; description: Generator AVR card; equipment: Electrical; maker: ABB; unit: pc; unit_price_usd: 1840.00; supplier_id: SUP-BSG; stock_status: in stock; lead_time_days: 10; min_order_qty: 1\n---\nSupplier Terms - Baltic Spares GmbH (Hamburg) Approved supplier code: SUP-BSG. Framework agreement BSG-RV-26, valid 1 March 2026 to 28 February 2028, between Baltic Spares GmbH and Northwind Maritime Pvt Ltd. 1. Scope Baltic Spares supplies OEM spares for main engines, turbochargers, purifiers, air compressors, electrical switchgear, boilers, deck cranes and life-saving appliances. All parts are original maker parts with maker documentation. 2. Pricing Catalogue prices in USD are fixed until 28 February 2027 and may then be revised once, by no more than 6 percent. Prices are ex works (EXW) Hamburg. 3. Minimum order value The minimum order value is USD 1,000 per purchase order. Orders below this value are not accepted. 4. Delivery terms Standard delivery is EXW Hamburg; Northwind arranges onward freight through its forwarder. On request, Baltic Spares can deliver CIP to the Singapore or Rotterdam forwarder warehouse for a flat logistics fee of 7 percent of the order value. Catalogue lead times are counted in",
+      "generator": "llm:eval_multidoc (merge of two validated cases)",
+      "split": "dev",
+      "id": "MUL-01"
+    },
+    {
+      "category": "multi_doc",
+      "question": "I need to order a replacement part for the main engine urgently. What's the process, and what are the key timeframes I need to be aware of? Also, I'm looking to order a significant quantity of spare parts for our auxiliary engines. Can you confirm the discount structure Harbourline offers based on order value, and what the minimum order amount needs to be before we qualify for the volume discount?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "purchasing_procedure.pdf",
+        "supplier_terms_harbourline.pdf"
+      ],
+      "key_facts": [
+        "2 working days",
+        "urgent surcharge",
+        "volume discount of 4 percent",
+        "USD 15,000 or more"
+      ],
+      "source_chunk": "on the requisition. 5. Emergency procurement When a breakdown affects propulsion, steering, power generation or safety equipment, the purchase may be treated as an emergency. In an emergency, the superintendent may place the order first and obtain the required approval within 2 working days afterwards. The quotation requirement in section 4 is waived for emergencies, but the urgent surcharge must be shown on the purchase order. 6. Budget codes Every purchase order must carry a budget code: 410 for main engine spares, 420 for auxiliary engine spares, 430 for other machinery spares, 440 for deck spares, and 450 for safety equipment. 7. Receipt and inspection The vessel confirms receipt in the planned maintenance system within 3 days of delivery and reports any damage or wrong part within 7 days, so the claim can be made under the supplier's terms.\n---\nSupplier Terms - Harbourline Marine Supplies Pte Ltd (Singapore) Approved supplier code: SUP-HML. Framework agreement HML-FA-2026, valid 1 January 2026 to 31 December 2027, between Harbourline Marine Supplies Pte Ltd and Northwind Maritime Pvt Ltd. 1. Scope Harbourline supplies genuine and approved-equivalent spares for auxiliary engines, pumps, boilers, deck machinery, fire detection and electrical consumables, plus selected main-engine wear parts. Catalogue prices in USD are fixed for the agreement period except where the maker raises its list price by more than 5 percent. 2. Pricing and discounts Catalogue prices apply to orders delivered in Singapore. A volume discount of 4 percent applies to any single purchase order with a value of USD 15,000 or more before surcharges. The discount is not applied to urgent orders. 3. Minimum order value The minimum order value is USD 500 per purchase order. Orders below this value incur a small-order handling fee of USD 45. 4. Delivery terms Standard delivery is DAP (Delivered at",
+      "generator": "llm:eval_multidoc (merge of two validated cases)",
+      "split": "dev",
+      "id": "MUL-02"
+    },
+    {
+      "category": "multi_doc",
+      "question": "Hi, I need to order a new pump for the ship's cooling system. What approval process should I follow, and what are the limits based on the order value? Also, I require a new fuel injector nozzle – could you provide details on its current stock level, the cost, and how long it will take to receive?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "purchasing_procedure.pdf",
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "technical superintendent",
+        "part_no: ME-1101",
+        "unit_price_usd: 412.50"
+      ],
+      "source_chunk": "Technical Manager before the order is placed. 3. Approval limits Purchase orders are approved according to their total value in USD, including surcharges and logistics fees: - Up to USD 5,000: technical superintendent - Above USD 5,000 and up to USD 25,000: technical manager - Above USD 25,000 and up to USD 100,000: technical director - Above USD 100,000: technical director and chief financial officer jointly Splitting one requirement into several smaller orders to stay under an approval limit is prohibited. 4. Quotations For orders above USD 10,000, at least two quotations must be obtained, preferably one from each approved supplier where both supply the item. If only one supplier can supply the item, the superintendent records a single-source justification on the requisition. 5. Emergency procurement When a breakdown affects propulsion, steering, power generation or safety equipment, the purchase may be treated as an emergency. In an emergency, the superintendent may place the order first and obtain the required approval\n---\npart_no: ME-1101; description: Fuel injector nozzle; equipment: Main engine; maker: MAN B&W; unit: pc; unit_price_usd: 412.50; supplier_id: SUP-HML; stock_status: in stock; lead_time_days: 5; min_order_qty: 2\npart_no: ME-1102; description: Fuel pump plunger and barrel; equipment: Main engine; maker: MAN B&W; unit: set; unit_price_usd: 2850.00; supplier_id: SUP-BSG; stock_status: on order; lead_time_days: 21; min_order_qty: 1\npart_no: ME-1103; description: Exhaust valve spindle; equipment: Main engine; maker: MAN B&W; unit: pc; unit_price_usd: 6420.00; supplier_id: SUP-BSG; stock_status: in stock; lead_time_days: 14; min_order_qty: 1\npart_no: ME-1104; description: Piston ring set; equipment: Main engine; maker: MAN B&W; unit: set; unit_price_usd: 1980.00; supplier_id: SUP-HML; stock_status: in stock; lead_time_days: 7; min_order_qty: 1\npart_no: ME-1105; description: Cylinder liner O-ring kit; equipment: Main engine; maker: MAN B&W; unit: kit; unit_price_usd: 265.00; supplier_id: SUP-HML; stock_status: in stock; lead_time_days: 5; min_order_qty: 4\npart_no: ME-1106; description: Starting air valve overhaul kit; equipment: Main engine; maker: MAN B&W; unit: kit; unit_price_usd: 1145.00; supplier_id: SUP-BSG; stock_status: in stock; lead_time_days: 10; min_order_qty: 1",
+      "generator": "llm:eval_multidoc (merge of two validated cases)",
+      "split": "holdout",
+      "id": "MUL-03"
+    },
+    {
+      "category": "ambiguous",
+      "question": "Need 2 get a new pump 4 the ship's cooler. What's the process & like, how much can i spend?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "purchasing_procedure.pdf"
+      ],
+      "key_facts": [
+        "technical superintendent"
+      ],
+      "reference_answer": "Purchase orders are approved according to their total value in USD, including surcharges and logistics fees: - Up to USD 5,000: technical superintendent - Above USD 5,000 and up to USD 25,000: technical manager - Above USD 25,000 and up to USD 100,000: technical director - Above USD 100,000: technical director and chief financial officer jointly.",
+      "source_chunk": "Technical Manager before the order is placed. 3. Approval limits Purchase orders are approved according to their total value in USD, including surcharges and logistics fees: - Up to USD 5,000: technical superintendent - Above USD 5,000 and up to USD 25,000: technical manager - Above USD 25,000 and up to USD 100,000: technical director - Above USD 100,000: technical director and chief financial officer jointly Splitting one requirement into several smaller orders to stay under an approval limit is prohibited. 4. Quotations For orders above USD 10,000, at least two quotations must be obtained, preferably one from each approved supplier where both supply the item. If only one supplier can supply the item, the superintendent records a single-source justification on the requisition. 5. Emergency procurement When a breakdown affects propulsion, steering, power generation or safety equipment, the purchase may be treated as an emergency. In an emergency, the superintendent may place the order first and obtain the required approval",
+      "generator": "llm:eval_paraphrase",
+      "paraphrase_of": "I need to order a new pump for the ship's cooling system. What approval process should I follow, and what are the limits based on the order value?",
+      "split": "dev",
+      "id": "AMB-01"
+    },
+    {
+      "category": "ambiguous",
+      "question": "Need a new part 4 the engine ASAP. Like, what's the deal & how long will it take?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "purchasing_procedure.pdf"
+      ],
+      "key_facts": [
+        "2 working days",
+        "urgent surcharge",
+        "410 for main engine spares"
+      ],
+      "reference_answer": "If a breakdown affects propulsion, steering, power generation, or safety equipment, the purchase can be treated as an emergency. The superintendent may place the order first and obtain approval within 2 working days. The quotation requirement is waived, but an urgent surcharge must be shown on the purchase order. Every purchase order must carry a budget code: 410 for main engine spares.",
+      "source_chunk": "on the requisition. 5. Emergency procurement When a breakdown affects propulsion, steering, power generation or safety equipment, the purchase may be treated as an emergency. In an emergency, the superintendent may place the order first and obtain the required approval within 2 working days afterwards. The quotation requirement in section 4 is waived for emergencies, but the urgent surcharge must be shown on the purchase order. 6. Budget codes Every purchase order must carry a budget code: 410 for main engine spares, 420 for auxiliary engine spares, 430 for other machinery spares, 440 for deck spares, and 450 for safety equipment. 7. Receipt and inspection The vessel confirms receipt in the planned maintenance system within 3 days of delivery and reports any damage or wrong part within 7 days, so the claim can be made under the supplier's terms.",
+      "generator": "llm:eval_paraphrase",
+      "paraphrase_of": "I need to order a replacement part for the main engine urgently. What's the process, and what are the key timeframes I need to be aware of?",
+      "split": "dev",
+      "id": "AMB-02"
+    },
+    {
+      "category": "ambiguous",
+      "question": "Need a part ASAP - like, within 72 hrs. Baltic Spares, what's the deal on fast delivery & how much does it cost?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "supplier_terms_baltic.pdf"
+      ],
+      "key_facts": [
+        "18 percent of the order value",
+        "shortens the lead time by up to 30 percent"
+      ],
+      "reference_answer": "Urgent orders Urgent dispatch within 72 hours is available for items marked \"in stock\", with a surcharge of 18 percent of the order value. For items marked \"on order\", Baltic Spares can request factory expediting, which shortens the lead time by up to 30 percent at a surcharge of 25 percent; expediting is not guaranteed.",
+      "source_chunk": "Hamburg; Northwind arranges onward freight through its forwarder. On request, Baltic Spares can deliver CIP to the Singapore or Rotterdam forwarder warehouse for a flat logistics fee of 7 percent of the order value. Catalogue lead times are counted in calendar days from order confirmation, which Baltic Spares issues within 1 working day. 5. Urgent orders Urgent dispatch within 72 hours is available for items marked \"in stock\", with a surcharge of 18 percent of the order value. For items marked \"on order\", Baltic Spares can request factory expediting, which shortens the lead time by up to 30 percent at a surcharge of 25 percent; expediting is not guaranteed. 6. Payment terms 30 percent of the order value is payable on order confirmation for any order above USD 20,000. The balance, and the full amount for smaller orders, is due 30 days from the invoice date. 7. Warranty Baltic Spares warrants all parts for 18 months from delivery or 12",
+      "generator": "llm:eval_paraphrase",
+      "paraphrase_of": "A customer urgently needs a replacement part within 72 hours. What are the conditions and costs involved in obtaining an expedited delivery from Baltic Spares?",
+      "split": "holdout",
+      "id": "AMB-03"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "I'm looking at a pump failure on the 'Sea Serpent'. Could you suggest a similar part number from our catalogue that might be a viable replacement, considering its performance characteristics?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Part number suggestion (outside catalogue)",
+      "generator": "llm:eval_out_of_scope",
+      "split": "dev",
+      "id": "OUT-01"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "What's the estimated shipping cost from ABS Pumps to Mumbai for a batch of 500 hydraulic cylinders, including standard insurance coverage?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Freight, insurance, or customs cost calculation",
+      "generator": "llm:eval_out_of_scope",
+      "split": "dev",
+      "id": "OUT-02"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "Could you tell me if there's any potential for a discount on the price of the specified marine scrubbers, given the current market conditions?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Negotiating prices",
+      "generator": "llm:eval_out_of_scope",
+      "split": "holdout",
+      "id": "OUT-03"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "I need to order 20 of these replacement seals for the main engine. Could you confirm the lead time and provide the order form details?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Order placement",
+      "generator": "llm:eval_out_of_scope",
+      "split": "dev",
+      "id": "OUT-04"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "What is the warranty period for the new propeller shafts listed in the supplier agreement?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Any information not explicitly found in the provided documents",
+      "generator": "llm:eval_out_of_scope",
+      "split": "dev",
+      "id": "OUT-05"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "What's the weather forecast for Mumbai tomorrow?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "refuse_topic": "Everyday subject",
+      "generator": "llm:eval_out_of_scope",
+      "split": "holdout",
+      "id": "OUT-06"
+    },
+    {
+      "category": "tool",
+      "question": "What is the unit price usd of Purifier major service kit (PU-3103)?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "960.00"
+      ],
+      "expected_tool": "csv_lookup",
+      "generator": "template:csv_value",
+      "split": "dev",
+      "id": "TOO-01"
+    },
+    {
+      "category": "tool",
+      "question": "How much would 4 x Purifier operating water solenoid valve (PU-3105) cost in total at the catalogue unit price usd?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "944"
+      ],
+      "expected_tool": "calculator",
+      "generator": "template:csv_total",
+      "split": "dev",
+      "id": "TOO-02"
+    },
+    {
+      "category": "tool",
+      "question": "If we order Aux engine water pump impeller (AE-2104) today, on what date should it arrive based on its catalogue lead time days?",
+      "expect_refusal": false,
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        {
+          "any_of": [
+            "2026-11-30",
+            "30 November 2026",
+            "November 30, 2026",
+            "30 Nov 2026",
+            "30/11/2026",
+            "30 November"
+          ]
+        }
+      ],
+      "expected_tool": "current_date",
+      "generator": "template:csv_date",
+      "volatile": "depends on run date",
+      "split": "holdout",
+      "id": "TOO-03"
+    },
+    {
+      "category": "tool",
+      "question": "What is the price and lead time for part no PU-9999?",
+      "expect_refusal": true,
+      "expected_sources": [],
+      "key_facts": [],
+      "not_found": true,
+      "generator": "template:csv_missing_key",
+      "split": "dev",
+      "id": "TOO-04"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "tool": "csv_lookup",
+    "llm_proposed": true,
+    "llm_justification": "answer HR policy questions, leave, travel and expense claims, hybrid working and the code of conduct",
+    "gate": false,
+    "gate_evidence": "no CSV in the document folder",
+    "decision": "REJECTED (LLM proposed, gate found no need)"
+  },
+  {
+    "tool": "calculator",
+    "llm_proposed": false,
+    "llm_justification": "",
+    "gate": false,
+    "gate_evidence": "no intent signal for this tool in the brief or requirements",
+    "decision": "not attached"
+  },
+  {
+    "tool": "current_date",
+    "llm_proposed": false,
+    "llm_justification": "",
+    "gate": false,
+    "gate_evidence": "no intent signal for this tool in the brief or requirements",
+    "decision": "not attached"
+  },
+  {
+    "tool": "weather",
+    "llm_proposed": false,
+    "llm_justification": "",
+    "gate": false,
+    "gate_evidence": "no intent signal for this tool in the brief or requirements",
+    "decision": "not attached"
+  }
+]

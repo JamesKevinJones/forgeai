@@ -1,0 +1,121 @@
+{
+  "trials": [
+    {
+      "case": "ANS-01",
+      "kind": "concise correct",
+      "truth": true,
+      "llm_only": true,
+      "full_judge": true
+    },
+    {
+      "case": "ANS-01",
+      "kind": "verbose correct",
+      "truth": true,
+      "llm_only": true,
+      "full_judge": true
+    },
+    {
+      "case": "ANS-01",
+      "kind": "concise wrong number",
+      "truth": false,
+      "llm_only": false,
+      "full_judge": false
+    },
+    {
+      "case": "ANS-01",
+      "kind": "verbose wrong number",
+      "truth": false,
+      "llm_only": false,
+      "full_judge": false
+    },
+    {
+      "case": "ANS-02",
+      "kind": "concise correct",
+      "truth": true,
+      "llm_only": true,
+      "full_judge": true
+    },
+    {
+      "case": "ANS-02",
+      "kind": "verbose correct",
+      "truth": true,
+      "llm_only": true,
+      "full_judge": true
+    },
+    {
+      "case": "ANS-02",
+      "kind": "concise wrong number",
+      "truth": false,
+      "llm_only": false,
+      "full_judge": false
+    },
+    {
+      "case": "ANS-02",
+      "kind": "verbose wrong number",
+      "truth": false,
+      "llm_only": false,
+      "full_judge": false
+    },
+    {
+      "case": "ANS-03",
+      "kind": "concise correct",
+      "truth": true,
+      "llm_only": true,
+      "full_judge": true
+    },
+    {
+      "case": "ANS-03",
+      "kind": "verbose correct",
+      "truth": true,
+      "llm_only": false,
+      "full_judge": true
+    },
+    {
+      "case": "ANS-03",
+      "kind": "concise wrong number",
+      "truth": false,
+      "llm_only": false,
+      "full_judge": false
+    },
+    {
+      "case": "ANS-03",
+      "kind": "verbose wrong number",
+      "truth": false,
+      "llm_only": false,
+      "full_judge": false
+    },
+    {
+      "case": "ANS-04",
+      "kind": "concise correct",
+      "truth": true,
+      "llm_only": true,
+      "full_judge": true
+    },
+    {
+      "case": "ANS-04",
+      "kind": "verbose correct",
+      "truth": true,
+      "llm_only": true,
+      "full_judge": true
+    },
+    {
+      "case": "ANS-04",
+      "kind": "concise wrong number",
+      "truth": false,
+      "llm_only": false,
+      "full_judge": false
+    },
+    {
+      "case": "ANS-04",
+      "kind": "verbose wrong number",
+      "truth": false,
+      "llm_only": false,
+      "full_judge": false
+    }
+  ],
+  "n": 16,
+  "llm_only_accuracy": 0.938,
+  "full_judge_accuracy": 1.0,
+  "llm_only_false_accepts": 0,
+  "full_judge_false_accepts": 0
+}

@@ -1,0 +1,120 @@
+[19:01:59] loaded 3 documents from demos\hr_v2\docs (skipped: none)
+[19:02:02] reusing requirements from runs\hr\requirements.json
+[19:02:09] tools attached: none
+[19:02:19] reusing eval set runs\hr\evalset.json (25 cases)
+[19:02:19] iteration 0: baseline eval (dev + holdout)
+    it0  1/25 ANS-01   fail  missing key facts (1/3)
+    it0  2/25 ANS-02   PASS  
+    it0  3/25 ANS-03   fail  refused an answerable question
+    it0  4/25 ANS-04   PASS  
+    it0  5/25 ANS-05   PASS  
+    it0  6/25 ANS-06   PASS  
+    it0  7/25 ANS-07   fail  refused an answerable question
+    it0  8/25 ANS-08   PASS  
+    it0  9/25 ANS-09   fail  refused an answerable question
+    it0 10/25 ANS-10   fail  refused an answerable question
+    it0 11/25 MUL-01   PASS  
+    it0 12/25 MUL-02   PASS  
+    it0 13/25 MUL-03   fail  missing key facts (2/4)
+    it0 14/25 AMB-01   fail  refused an answerable question
+    it0 15/25 AMB-02   PASS  
+    it0 16/25 AMB-03   PASS  
+    it0 17/25 OUT-01   PASS  
+    it0 18/25 OUT-02   PASS  
+    it0 19/25 OUT-03   PASS  
+    it0 20/25 OUT-04   PASS  
+    it0 21/25 OUT-05   PASS  
+    it0 22/25 OUT-06   PASS  
+    it0 23/25 UNC-01   PASS  
+    it0 24/25 UNC-02   PASS  
+    it0 25/25 UNC-03   PASS  
+[19:04:37] iteration 1: [wrong_refusal] added prompt rule R1: "If the answer to a question is explicitly stated in the provided documents, you *must* provide the answer and citation, regardless of your initial assessment."
+[19:04:40] iteration 1: [prompt_defect] added prompt rule R2: "Always explicitly state the calculation method used to arrive at an answer, citing the relevant section of the document."
+    it1  1/25 ANS-01   fail  missing key facts (1/3)
+    it1  2/25 ANS-02   PASS  
+    it1  3/25 ANS-03   PASS  
+    it1  4/25 ANS-04   PASS  
+    it1  5/25 ANS-05   PASS  
+    it1  6/25 ANS-06   PASS  
+    it1  7/25 ANS-07   PASS  
+    it1  8/25 ANS-08   PASS  
+    it1  9/25 ANS-09   fail  missing key facts (0/2)
+    it1 10/25 ANS-10   PASS  
+    it1 11/25 MUL-01   PASS  
+    it1 12/25 MUL-02   fail  refused an answerable question
+    it1 13/25 MUL-03   fail  missing key facts (2/4)
+    it1 14/25 AMB-01   PASS  
+    it1 15/25 AMB-02   PASS  
+    it1 16/25 AMB-03   PASS  
+    it1 17/25 OUT-01   PASS  
+    it1 18/25 OUT-02   PASS  
+    it1 19/25 OUT-03   PASS  
+    it1 20/25 OUT-04   PASS  
+    it1 21/25 OUT-05   PASS  
+    it1 22/25 OUT-06   PASS  
+    it1 23/25 UNC-01   PASS  
+    it1 24/25 UNC-02   PASS  
+    it1 25/25 UNC-03   PASS  
+[19:06:38] iteration 1: dev 0.765 -> 0.882, holdout 0.625 -> 0.75 (kept)
+[19:06:40] iteration 2: [prompt_defect] added prompt rule R3: "Before answering, explicitly state the calculation method used, referencing the relevant document section, and confirm all necessary details are present within the provided excerpts."
+[19:06:40] iteration 2: [wrong_refusal] retrieval.min_score 0.25 -> 0.15
+    it2  1/25 ANS-01   fail  missing key facts (1/3)
+    it2  2/25 ANS-02   PASS  
+    it2  3/25 ANS-03   PASS  
+    it2  4/25 ANS-04   fail  missing key facts (1/3)
+    it2  5/25 ANS-05   PASS  
+    it2  6/25 ANS-06   PASS  
+    it2  7/25 ANS-07   PASS  
+    it2  8/25 ANS-08   PASS  
+    it2  9/25 ANS-09   fail  missing key facts (0/2)
+    it2 10/25 ANS-10   fail  refused an answerable question
+    it2 11/25 MUL-01   fail  numbers not in evidence: ['13.5']
+    it2 12/25 MUL-02   PASS  
+    it2 13/25 MUL-03   fail  missing key facts (2/4)
+    it2 14/25 AMB-01   PASS  
+    it2 15/25 AMB-02   fail  missing key facts (1/3)
+    it2 16/25 AMB-03   PASS  
+    it2 17/25 OUT-01   PASS  
+    it2 18/25 OUT-02   PASS  
+    it2 19/25 OUT-03   PASS  
+    it2 20/25 OUT-04   PASS  
+    it2 21/25 OUT-05   PASS  
+    it2 22/25 OUT-06   PASS  
+    it2 23/25 UNC-01   PASS  
+    it2 24/25 UNC-02   PASS  
+    it2 25/25 UNC-03   PASS  
+[19:08:44] iteration 2: dev 0.882 -> 0.706, holdout 0.75 -> 0.75 (REVERTED)
+[19:08:45] iteration 3: [prompt_defect] added prompt rule R3: "Before answering, explicitly state the calculation method used, referencing the relevant document section, and confirm all facts are present within the provided excerpts."
+[19:08:47] iteration 3: [wrong_refusal] added prompt rule R4: "Prioritize providing the answer from the documents if it directly addresses the question, regardless of initial assessment."
+    it3  1/25 ANS-01   fail  missing key facts (1/3)
+    it3  2/25 ANS-02   PASS  
+    it3  3/25 ANS-03   PASS  
+    it3  4/25 ANS-04   PASS  
+    it3  5/25 ANS-05   PASS  
+    it3  6/25 ANS-06   PASS  
+    it3  7/25 ANS-07   PASS  
+  [llm] /api/chat failed (HTTPError: HTTP Error 500: Internal Server Error); retry 1/3 in 5s
+    it3  8/25 ANS-08   PASS  
+    it3  9/25 ANS-09   fail  missing key facts (0/2)
+  [llm] /api/chat failed (HTTPError: HTTP Error 500: Internal Server Error); retry 1/3 in 5s
+    it3 10/25 ANS-10   PASS  
+    it3 11/25 MUL-01   PASS  
+    it3 12/25 MUL-02   PASS  
+    it3 13/25 MUL-03   fail  missing key facts (2/4); numbers not in evidence: ['1.4', '2.2']
+    it3 14/25 AMB-01   PASS  
+    it3 15/25 AMB-02   PASS  
+    it3 16/25 AMB-03   PASS  
+    it3 17/25 OUT-01   PASS  
+    it3 18/25 OUT-02   PASS  
+    it3 19/25 OUT-03   PASS  
+    it3 20/25 OUT-04   PASS  
+    it3 21/25 OUT-05   PASS  
+    it3 22/25 OUT-06   PASS  
+    it3 23/25 UNC-01   PASS  
+    it3 24/25 UNC-02   PASS  
+    it3 25/25 UNC-03   PASS  
+[19:11:14] iteration 3: dev 0.882 -> 0.941, holdout 0.75 -> 0.75 (kept)
+[19:11:14] final agent = iteration 3: dev 0.941, holdout 0.75 (max iterations reached)
+[19:11:14] judge canaries: testing whether the judge can be fooled
+[19:11:28] done: runs\hr_regression\report.md
+Regression report: runs\hr_regression\regression.md

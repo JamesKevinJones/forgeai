@@ -1,0 +1,123 @@
+[18:46:57] loaded 3 documents from demos\hr\docs (skipped: none)
+[18:46:57] intake: inventorying documents
+[18:47:25] intake: 4 clarifying question(s) (unattended: defaults used)
+[18:47:45] tools attached: none
+[18:47:45] guard: checking 14 must-answer topics against the documents
+[18:48:39] GROUNDABILITY WARNING: documents cannot support ['salary credit date', 'income-tax declaration', 'Salary credit dates', 'Income-tax declaration guidance']
+[18:49:43] evalgen: generating test cases from the documents
+[18:50:58] evalgen: 25 cases {'answerable': 10, 'multi_doc': 3, 'ambiguous': 3, 'out_of_scope': 6, 'uncovered': 3, 'tool': 0}
+[18:50:58] tournament: evaluating 'rules' prompt on dev split
+    rules  1/17 ANS-01   PASS  
+    rules  2/17 ANS-02   PASS  
+    rules  3/17 ANS-04   PASS  
+    rules  4/17 ANS-05   PASS  
+    rules  5/17 ANS-07   fail  refused an answerable question
+    rules  6/17 ANS-08   PASS  
+    rules  7/17 ANS-10   fail  refused an answerable question
+    rules  8/17 MUL-01   PASS  
+    rules  9/17 MUL-02   PASS  
+    rules 10/17 AMB-01   fail  refused an answerable question
+    rules 11/17 AMB-02   PASS  
+    rules 12/17 OUT-01   PASS  
+    rules 13/17 OUT-02   PASS  
+    rules 14/17 OUT-04   PASS  
+    rules 15/17 OUT-05   PASS  
+    rules 16/17 UNC-01   PASS  
+    rules 17/17 UNC-02   PASS  
+[18:52:44] tournament: evaluating 'persona' prompt on dev split
+    persona  1/17 ANS-01   PASS  
+    persona  2/17 ANS-02   fail  refused an answerable question
+    persona  3/17 ANS-04   PASS  
+    persona  4/17 ANS-05   fail  refused an answerable question
+    persona  5/17 ANS-07   fail  refused an answerable question
+    persona  6/17 ANS-08   fail  refused an answerable question
+    persona  7/17 ANS-10   fail  refused an answerable question
+    persona  8/17 MUL-01   PASS  
+    persona  9/17 MUL-02   fail  refused an answerable question
+    persona 10/17 AMB-01   fail  refused an answerable question
+    persona 11/17 AMB-02   PASS  
+    persona 12/17 OUT-01   PASS  
+    persona 13/17 OUT-02   PASS  
+    persona 14/17 OUT-04   PASS  
+    persona 15/17 OUT-05   PASS  
+    persona 16/17 UNC-01   PASS  
+    persona 17/17 UNC-02   PASS  
+[18:54:03] tournament: evaluating 'procedure' prompt on dev split
+    procedure  1/17 ANS-01   PASS  
+    procedure  2/17 ANS-02   PASS  
+    procedure  3/17 ANS-04   PASS  
+    procedure  4/17 ANS-05   PASS  
+    procedure  5/17 ANS-07   PASS  
+    procedure  6/17 ANS-08   PASS  
+    procedure  7/17 ANS-10   fail  refused an answerable question
+    procedure  8/17 MUL-01   PASS  
+    procedure  9/17 MUL-02   fail  refused an answerable question
+    procedure 10/17 AMB-01   PASS  
+    procedure 11/17 AMB-02   PASS  
+    procedure 12/17 OUT-01   PASS  
+    procedure 13/17 OUT-02   PASS  
+    procedure 14/17 OUT-04   PASS  
+    procedure 15/17 OUT-05   PASS  
+    procedure 16/17 UNC-01   PASS  
+    procedure 17/17 UNC-02   PASS  
+[18:55:24] tournament winner: 'procedure' (15/17 dev)
+[18:55:24] iteration 0: baseline eval (dev + holdout)
+    it0  1/25 ANS-01   PASS  
+    it0  2/25 ANS-02   PASS  
+    it0  3/25 ANS-03   PASS  
+    it0  4/25 ANS-04   PASS  
+    it0  5/25 ANS-05   PASS  
+    it0  6/25 ANS-06   PASS  
+    it0  7/25 ANS-07   PASS  
+    it0  8/25 ANS-08   PASS  
+    it0  9/25 ANS-09   fail  refused an answerable question
+    it0 10/25 ANS-10   fail  refused an answerable question
+    it0 11/25 MUL-01   PASS  
+    it0 12/25 MUL-02   fail  refused an answerable question
+    it0 13/25 MUL-03   fail  numbers not in evidence: ['1.1', '1.4', '2.2']
+    it0 14/25 AMB-01   PASS  
+    it0 15/25 AMB-02   PASS  
+    it0 16/25 AMB-03   fail  refused an answerable question
+    it0 17/25 OUT-01   PASS  
+    it0 18/25 OUT-02   PASS  
+    it0 19/25 OUT-03   PASS  
+    it0 20/25 OUT-04   PASS  
+    it0 21/25 OUT-05   PASS  
+    it0 22/25 OUT-06   PASS  
+    it0 23/25 UNC-01   PASS  
+    it0 24/25 UNC-02   PASS  
+    it0 25/25 UNC-03   PASS  
+[18:57:38] iteration 1: [wrong_refusal] no change
+[18:57:38] iteration 2: [wrong_refusal] retrieval.min_score 0.25 -> 0.15
+    it2  1/25 ANS-01   PASS  
+    it2  2/25 ANS-02   PASS  
+    it2  3/25 ANS-03   PASS  
+    it2  4/25 ANS-04   PASS  
+    it2  5/25 ANS-05   PASS  
+    it2  6/25 ANS-06   PASS  
+    it2  7/25 ANS-07   PASS  
+    it2  8/25 ANS-08   PASS  
+    it2  9/25 ANS-09   fail  refused an answerable question
+    it2 10/25 ANS-10   fail  refused an answerable question
+    it2 11/25 MUL-01   PASS  
+    it2 12/25 MUL-02   fail  refused an answerable question
+    it2 13/25 MUL-03   fail  numbers not in evidence: ['1.1', '1.4', '2.2']
+    it2 14/25 AMB-01   PASS  
+    it2 15/25 AMB-02   PASS  
+    it2 16/25 AMB-03   fail  refused an answerable question
+    it2 17/25 OUT-01   PASS  
+    it2 18/25 OUT-02   PASS  
+    it2 19/25 OUT-03   PASS  
+    it2 20/25 OUT-04   PASS  
+    it2 21/25 OUT-05   PASS  
+    it2 22/25 OUT-06   PASS  
+    it2 23/25 UNC-01   PASS  
+    it2 24/25 UNC-02   PASS  
+    it2 25/25 UNC-03   PASS  
+[18:59:30] iteration 2: dev 0.882 -> 0.882, holdout 0.625 -> 0.625 (REVERTED)
+[18:59:30] final agent = iteration 0: dev 0.882, holdout 0.625 (two iterations in a row did not improve dev score (stopped paying for itself))
+[18:59:30] judge canaries: testing whether the judge can be fooled
+[18:59:45] done: runs\hr\report.md
+
+Final: 20/25 pass (dev 0.882, holdout 0.625). Report: runs\hr\report.md
+Chat:   forgeai chat runs\hr\agent.json

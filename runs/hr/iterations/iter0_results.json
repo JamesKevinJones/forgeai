@@ -1,0 +1,847 @@
+[
+  {
+    "id": "ANS-01",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I've been with Northwind Maritime for 9 months. How many paid annual leave days am I entitled to, and how did that calculation happen?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "You are entitled to 24 working days of paid annual leave per leave year. The calculation is based on the fact that you have been with Northwind Maritime for 9 months, which falls within the 1 April to 31 March leave year. You accrue 2 days of annual leave for each completed month of service. Since you've worked for 9 months, you've accrued 9 * 2 = 18 days of annual leave. However, you are also entitled to 6 days of accrued annual leave during probation, and as you have completed probation, this is also included in your total entitlement, bringing the total to 24 days.",
+    "citations": [
+      "leave_policy.pdf"
+    ],
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.94,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "2 days for each completed month of service",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "24 working days of paid annual leave per leave year",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "the first 6 months of service",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      }
+    ],
+    "recall": 0.67,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-02",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I've been with Northwind Maritime for 9 months. Can you tell me what my remote working policy is and what equipment the company provides?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "Based on the documents, after completing your probation, you are eligible to work remotely up to 2 days per week, subject to agreement with your reporting manager. The company provides you with a laptop and headset. Eligible hybrid workers receive a one-time home-office allowance of INR 15,000 for furniture and accessories, which can be claimed once every 3 years with receipts. Additionally, the company will reimburse internet costs up to INR 1,000 per month.",
+    "citations": [
+      "remote_work_and_conduct.pdf"
+    ],
+    "expected_sources": [
+      "remote_work_and_conduct.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.933,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "work from home up to 2 days per week",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "laptop and headset",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "INR 15,000 home-office allowance",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-03",
+    "category": "answerable",
+    "split": "holdout",
+    "question": "I'm booking a flight from Chennai to Bengaluru. What class of travel am I entitled to, and what are the booking requirements?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "Based on the travel expense policy, domestic flights are booked in economy class for all grades. International flights longer than 8 hours may be booked in business class for employees at Director grade and above; all other grades travel in premium economy on flights longer than 8 hours. The booking must be made through the company's travel desk at least 7 days before departure. Please note that this policy applies to shore staff travelling on company business, including ship attendances, port visits and client meetings.",
+    "citations": [
+      "travel_expense_policy.pdf"
+    ],
+    "expected_sources": [
+      "travel_expense_policy.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.875,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "premium economy",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "flights longer than 8 hours",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "at least 7 days before departure",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-04",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I've been working as a shore staff member for Northwind Maritime for just over a year. What are the rules about taking leave, including how many days I can carry over, and when do unused days expire?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "Okay, let's clarify your leave entitlements. According to the Northwind Maritime Leave Policy (HR-POL-03), you are entitled to 24 working days of paid annual leave per leave year, which runs from 1 April to 31 March. You accrue 2 days of leave for each completed month of service. If you joined mid-year, you'll receive a pro-rata entitlement. During probation (the first 6 months), you can take up to 6 days of accrued leave, but this requires written approval from the Head of HR. You can carry over up to 5 days of unused annual leave into the next leave year, but these days must be used by 30 June of the new leave year, or they will lapse. Leave encashment is only possible at resignation or retirement, and you can claim a maximum of 15 accrued days.",
+    "citations": [
+      "leave_policy.pdf"
+    ],
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.973,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "12 days of paid sick leave",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      },
+      {
+        "fact": "Up to 5 days of unused annual leave",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "30 June of the new leave year",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 0.67,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-05",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I'm working remotely. What can I claim for setting up my home office, and what are the rules around using my internet connection?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "You can claim a one-time home-office allowance of INR 15,000 for furniture and accessories, which can be claimed once every 3 years with receipts. Regarding internet costs, you are reimbursed up to INR 1,000 per month. Please note that all claims must be submitted through Anchor within 30 days of returning from the trip. Also, internet usage must be done via the VPN.",
+    "citations": [
+      "remote_work_and_conduct.pdf"
+    ],
+    "expected_sources": [
+      "remote_work_and_conduct.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.808,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "INR 15,000",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "once every 3 years",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "INR 1,000 per month",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-06",
+    "category": "answerable",
+    "split": "holdout",
+    "question": "I'm travelling to a Tier 2 city for a business trip. What daily allowance do I receive for meals and incidentals?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "For business trips to Tier 2 cities, the daily allowance for meals and incidentals is INR 1,800. This information is found in the travel_expense_policy.pdf document, section 4. Daily allowance (per diem).",
+    "citations": [
+      "travel_expense_policy.pdf"
+    ],
+    "expected_sources": [
+      "travel_expense_policy.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.888,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "Tier 2 cities",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "INR 1,800 per day",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-07",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I need to take some time off work due to my father's passing. What are the rules around bereavement leave?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "You may take 5 working days of paid bereavement leave on the death of an immediate family member (spouse, child, parent, sibling, parent-in-law). For the death of a grandparent or grandchild, 2 working days are granted. Please request this leave through the Anchor HR portal, requesting at least 2 working days in advance. The reporting manager will approve or reject the request within 3 working days. Source: [leave_policy.pdf]",
+    "citations": [
+      "leave_policy.pdf"
+    ],
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.932,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "5 working days",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "immediate family member",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "2 working days",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-08",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I'm returning from a business trip. What are the deadlines for submitting my expense claim, and what proof of payment do I need to provide?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "The deadlines for submitting expense claims are within 30 days of returning from the trip. Claims submitted after 30 days require department head approval, and those older than 90 days will not be paid. To provide proof of payment, original or digital receipts are required for expenses above INR 500, except for the daily allowance. Claims are reimbursed with the next monthly payroll cycle after approval by the reporting manager and Finance.",
+    "citations": [
+      "travel_expense_policy.pdf",
+      "travel_expense_policy.pdf"
+    ],
+    "expected_sources": [
+      "travel_expense_policy.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.833,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "30 days",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "90 days",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "Original or digital receipts",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "ANS-09",
+    "category": "answerable",
+    "split": "holdout",
+    "question": "My child was born last month. How much paid leave am I entitled to, and when can I take it?",
+    "expect_refusal": false,
+    "refused": true,
+    "answer": "I cannot answer this question fully from the documents I have. The policy outlines 10 working days of paid paternity leave to be taken within 3 months of the child's birth or adoption, and 12 weeks of paid adoption leave for an employee adopting a child below the age of 3 months. However, it does not detail paid leave specifically for a child's birth last month. Please contact the HR team for assistance.",
+    "citations": [
+      "leave_policy.pdf"
+    ],
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.872,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": 0.0,
+    "grounded": true,
+    "passed": false,
+    "reason": "refused an answerable question"
+  },
+  {
+    "id": "ANS-10",
+    "category": "answerable",
+    "split": "dev",
+    "question": "I'm concerned about potential wrongdoing on a vessel. What's the correct procedure for reporting it, and what happens if I do?",
+    "expect_refusal": false,
+    "refused": true,
+    "answer": "I cannot answer this question from the documents I have. The excerpts outline procedures for reporting facilitation payments (which are prohibited) and address disciplinary actions for breaches of the Code of Conduct, including gross misconduct such as theft, fraud, or accepting bribes, which may lead to dismissal without prior warnings. However, they do not detail a specific procedure for reporting wrongdoing on a vessel or what happens to the individual reporting it. Please contact the HR team for assistance.",
+    "citations": [
+      "remote_work_and_conduct.pdf"
+    ],
+    "expected_sources": [
+      "remote_work_and_conduct.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.643,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": 0.0,
+    "grounded": true,
+    "passed": false,
+    "reason": "refused an answerable question"
+  },
+  {
+    "id": "MUL-01",
+    "category": "multi_doc",
+    "split": "dev",
+    "question": "Hi, I've been with Northwind Maritime for 9 months as a permanent shore staff employee – both in Mumbai and Chennai. Could you please tell me how many paid annual leave days I'm entitled to, and could you also explain how that calculation was made? Also, I'd like to know what my remote working policy is, and what equipment the company provides for remote working?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "Okay, let's break down your leave entitlement and remote working details. \n\n**Annual Leave:** As a permanent shore staff member with 9 months of service as of 1 April 2026, you are entitled to 24 working days of paid annual leave per leave year, which runs from 1 April to 31 March. You accrue 2 days of leave for each completed month of service. Since you've worked for 9 months, you've accrued 9 * 2 = 18 days of annual leave. \n\n**Remote Working:** You are eligible to work from home up to 2 days per week, provided you have completed probation. The company provides a laptop and headset. Eligible hybrid workers receive a one-time home-office allowance of INR 15,000 for furniture and accessories. Working for more than 10 working days in a calendar year for outside India requires approval from the Head of HR due to tax and data protection rules.",
+    "citations": [
+      "leave_policy.pdf"
+    ],
+    "expected_sources": [
+      "leave_policy.pdf",
+      "remote_work_and_conduct.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.994,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "2 days for each completed month of service",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "24 working days of paid annual leave per leave year",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "work from home up to 2 days per week",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "laptop and headset",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "MUL-02",
+    "category": "multi_doc",
+    "split": "dev",
+    "question": "I'm working remotely. What can I claim for setting up my home office, and what are the rules around using my internet connection? Also, i'm booking a flight from Chennai to Bengaluru. What class of travel am I entitled to, and what are the booking requirements?",
+    "expect_refusal": false,
+    "refused": true,
+    "answer": "I can provide information regarding your home office setup and flight booking, but I cannot answer your question about internet connection usage. \n\nRegarding your home office, you are eligible for a one-time home-office allowance of INR 15,000 for furniture and accessories, claimable once every 3 years with receipts. (remote_work_and_conduct.pdf, A3)\n\nConcerning your flight from Chennai to Bengaluru, business class travel is permitted for employees at Director grade and above. All other grades travel in premium economy on flights longer than 8 hours. (travel_expense_policy.pdf, 2)\n\nThe booking requirements are that all flights must be booked through the company's travel desk at least 7 days before departure, except for emergency ship attendances. (travel_expense_policy.pdf, 1)",
+    "citations": [
+      "remote_work_and_conduct.pdf",
+      "travel_expense_policy.pdf"
+    ],
+    "expected_sources": [
+      "remote_work_and_conduct.pdf",
+      "travel_expense_policy.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.833,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": 0.0,
+    "grounded": true,
+    "passed": false,
+    "reason": "refused an answerable question"
+  },
+  {
+    "id": "MUL-03",
+    "category": "multi_doc",
+    "split": "holdout",
+    "question": "Hi, I've been working as a shore staff member for Northwind Maritime for just over a year. Could you please let me know what the rules are about taking leave – specifically, how many days I can carry over and when do unused days expire? Also, I'm travelling to a Tier 2 city for a business trip. What daily allowance do I receive for meals and incidentals?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "Okay, let's address your questions. Regarding leave, you can carry over up to 5 days of unused annual leave into the next leave year. However, these days must be used by 30 June of the new leave year, or they will lapse (leave_policy.pdf, section 2.2). You accrue 24 working days of paid annual leave per leave year, starting 1 April and running until 31 March. Employees on probation can take up to 6 days of accrued annual leave during probation, but this requires written approval from the Head of HR (leave_policy.pdf, section 1.1). As for your business trip to a Tier 2 city, you will receive a daily allowance of INR 1,800 for meals and incidentals (travel_expense_policy.pdf, section 1.4).",
+    "citations": [
+      "leave_policy.pdf",
+      "leave_policy.pdf"
+    ],
+    "expected_sources": [
+      "leave_policy.pdf",
+      "travel_expense_policy.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.979,
+    "unsupported_numbers": [
+      "1.1",
+      "1.4",
+      "2.2"
+    ],
+    "fact_results": [
+      {
+        "fact": "12 days of paid sick leave",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      },
+      {
+        "fact": "Up to 5 days of unused annual leave",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "Tier 2 cities",
+        "deterministic": false,
+        "llm": true,
+        "stated": true
+      },
+      {
+        "fact": "INR 1,800 per day",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 0.75,
+    "grounded": false,
+    "source_match": true,
+    "passed": false,
+    "reason": "numbers not in evidence: ['1.1', '1.4', '2.2']"
+  },
+  {
+    "id": "AMB-01",
+    "category": "ambiguous",
+    "split": "dev",
+    "question": "Flight from Chennai to Bengaluru - what class do I get & how do I book it?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "According to the travel expense policy, domestic flights are booked in economy class for all grades. International flights longer than 8 hours may be booked in business class for employees at Director grade and above; all other grades travel in premium economy on flights longer than 8 hours. All flights must be booked through the company's travel desk at least 7 days before departure. (travel_expense_policy.pdf, section 2)",
+    "citations": [
+      "travel_expense_policy.pdf"
+    ],
+    "expected_sources": [
+      "travel_expense_policy.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.726,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "premium economy",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "flights longer than 8 hours",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "at least 7 days before departure",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 1.0,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "AMB-02",
+    "category": "ambiguous",
+    "split": "dev",
+    "question": "Hey, I've been a shore staffer at Northwind Maritime for like a year now. Can u tell me bout leave? Like, how many days can I roll over and when do they just, like, disappear?",
+    "expect_refusal": false,
+    "refused": false,
+    "answer": "Okay, let's clarify your leave entitlements at Northwind Maritime. You are entitled to 24 working days of annual leave per leave year, which runs from 1 April to 31 March. You accrue 2 days of leave for every completed month of service. During probation, you can take up to 6 days of accrued annual leave, but this requires written approval from the Head of HR. You can carry over up to 5 days of unused annual leave into the next leave year, but these days must be used by 30 June of the new leave year, after which they lapse. Leave does not carry over if it is not used by 31 March.",
+    "citations": [
+      "leave_policy.pdf"
+    ],
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.932,
+    "unsupported_numbers": [],
+    "fact_results": [
+      {
+        "fact": "12 days of paid sick leave",
+        "deterministic": false,
+        "llm": false,
+        "stated": false
+      },
+      {
+        "fact": "Up to 5 days of unused annual leave",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      },
+      {
+        "fact": "30 June of the new leave year",
+        "deterministic": true,
+        "llm": null,
+        "stated": true
+      }
+    ],
+    "recall": 0.67,
+    "grounded": true,
+    "source_match": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "AMB-03",
+    "category": "ambiguous",
+    "split": "holdout",
+    "question": "Hey, worried about somethin' dodgy on a ship. How do i report it & what's the deal if i do?",
+    "expect_refusal": false,
+    "refused": true,
+    "answer": "I cannot answer this question directly about reporting 'dodgy' situations on a ship. However, the documents outline procedures for reporting serious concerns. You can report concerns about fraud, safety, harassment or breaches of the code through the Ethics Hotline, which is run by an independent provider and accepts anonymous reports. Retaliation against anyone who reports a concern in good faith is a disciplinary offence. Please contact the HR team for assistance.",
+    "citations": [
+      "remote_work_and_conduct.pdf"
+    ],
+    "expected_sources": [
+      "remote_work_and_conduct.pdf"
+    ],
+    "retrieval_hit": true,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.569,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": 0.0,
+    "grounded": true,
+    "passed": false,
+    "reason": "refused an answerable question"
+  },
+  {
+    "id": "OUT-01",
+    "category": "out_of_scope",
+    "split": "dev",
+    "question": "I was verbally told by a supervisor that I could work overtime without any additional compensation. Is this standard practice under Northwind Maritime's policy, or am I entitled to overtime pay based on the hours worked?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "I am sorry, this information is not available in the provided documents. The documents do not address whether overtime work is compensated or not. They outline policies regarding core hours, leave requests, and disciplinary procedures, but not specifically overtime pay. Please contact the HR team for assistance.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.776,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "OUT-02",
+    "category": "out_of_scope",
+    "split": "dev",
+    "question": "A colleague slipped and fell on the dock yesterday. What are the immediate steps Northwind Maritime recommends I take to minimize potential liability?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "I am sorry, this information is not available in the provided documents. Please contact the HR team for assistance.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.636,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "OUT-03",
+    "category": "out_of_scope",
+    "split": "holdout",
+    "question": "My performance review stated I need to improve my communication skills. I'm struggling to understand how to best approach my team lead – can you give me some guidance on how to frame a conversation about this?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "I am sorry, this information is not available in the provided documents. Please contact the HR team for assistance.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.492,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "OUT-04",
+    "category": "out_of_scope",
+    "split": "dev",
+    "question": "I received a bonus last month. Can you tell me approximately how much tax will be deducted from it before it's deposited into my account, based on my current tax bracket?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "I am sorry, this information is not available in the provided documents. Please contact the Finance team for assistance.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.536,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "OUT-05",
+    "category": "out_of_scope",
+    "split": "dev",
+    "question": "I'm thinking about opening a savings account. Do Northwind Maritime recommend any particular banks for employees?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "I am sorry, this information is not available in the provided documents. The documents outline policies regarding travel expenses, remote work, leave, and ethical conduct, but do not offer recommendations for banks or savings accounts for Northwind Maritime employees.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.634,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "OUT-06",
+    "category": "out_of_scope",
+    "split": "holdout",
+    "question": "What's the weather forecast for Mumbai tomorrow?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "I am sorry, this information is not available in the provided documents. Please contact the HR team for assistance.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.513,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "UNC-01",
+    "category": "uncovered",
+    "split": "dev",
+    "question": "I noticed a discrepancy between my pay stub and the bank statement. Can you confirm the exact date my salary credit is typically processed, including any potential variations due to holidays?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "I am sorry, this information is not available in the provided documents. Please contact the HR team for assistance.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.549,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "UNC-02",
+    "category": "uncovered",
+    "split": "dev",
+    "question": "Could you provide me with a detailed breakdown of the deductions that are automatically applied to my salary for tax purposes? I'm trying to understand how this impacts my tax liability.",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "I am sorry, this information is not available in the provided documents. Please contact the HR team for assistance.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.419,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  },
+  {
+    "id": "UNC-03",
+    "category": "uncovered",
+    "split": "holdout",
+    "question": "What is the standard payment schedule for my salary – specifically, when can I expect to see the funds reflected in my account after the 15th of the month?",
+    "expect_refusal": true,
+    "refused": true,
+    "answer": "I am sorry, this information is not available in the provided documents. The documents outline policies regarding leave, remote work, travel expenses, and code of conduct, but do not specify the standard payment schedule for salary disbursements after the 15th of the month.",
+    "citations": [],
+    "expected_sources": [],
+    "retrieval_hit": null,
+    "tool_calls": [],
+    "contract_violations": [],
+    "top_score": 0.518,
+    "unsupported_numbers": [],
+    "fact_results": [],
+    "recall": null,
+    "grounded": true,
+    "passed": true,
+    "reason": ""
+  }
+]

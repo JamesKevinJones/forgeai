@@ -1,0 +1,201 @@
+[19:48:13] loaded 4 documents from demos\procurement\docs (skipped: none)
+[19:48:13] intake: inventorying documents
+[19:48:40] intake: 5 clarifying question(s) (asking requester)
+
+? Could you please elaborate on the 'Technical Superintendents' – are these primarily focused on vessel operations and maintenance, or do they have a significant background in procurement and supply chain management? Knowing their core expertise will help us tailor the assistant's responses for best-v
+> Technical superintendents in our Mumbai office. They know the machinery well but are not purchasing specialists.  [scripted]
+
+? Regarding the comparison of supplier terms, Baltic Spares GmbH and Harbourline Marine Supplies – is there a preferred tone or style for the assistant when presenting these comparisons? Should it be highly technical and detailed, or more accessible and focused on key differences?
+> Short and factual. Lead with the number they asked for, then the conditions, then the source document.  [scripted]
+
+? The brief states the assistant must 'never guess a part number'. Can you confirm the exact process for handling situations where a part number is not found in the catalogue? Should it simply state 'Part number not found' or is there a more nuanced response you'd prefer?
+> Say the part number is not in the catalogue and ask them to confirm it with the vessel. Never suggest a similar-looking part number.  [scripted]
+
+? When estimating total order costs, including urgent surcharges, what level of granularity do you require for the calculations? Should it include freight, insurance, and customs duties, or just the base price and surcharge?
+> Catalogue unit price times quantity, plus the supplier's urgent surcharge or logistics fee when it applies. No freight, insurance or customs; the documents do not price those, so say so.  [scripted]
+
+? The documents reference USD currency. Is there a specific exchange rate or method you'd like the assistant to use for conversions? Or should it simply state the currency used for each supplier?
+> Keep everything in USD as in the catalogue. Do not convert currencies.  [scripted]
+[19:48:57] tools attached: ['csv_lookup', 'calculator', 'current_date']
+[19:48:57] guard: checking 14 must-answer topics against the documents
+[19:50:54] evalgen: generating test cases from the documents
+[19:52:06] evalgen: 26 cases {'answerable': 10, 'multi_doc': 3, 'ambiguous': 3, 'out_of_scope': 6, 'uncovered': 0, 'tool': 4}
+[19:52:06] tournament: evaluating 'rules' prompt on dev split
+    rules  1/18 ANS-01   PASS  
+    rules  2/18 ANS-02   PASS  
+    rules  3/18 ANS-04   fail  refused an answerable question
+    rules  4/18 ANS-05   PASS  
+    rules  5/18 ANS-07   fail  refused an answerable question
+    rules  6/18 ANS-08   fail  refused an answerable question
+    rules  7/18 ANS-10   PASS  
+    rules  8/18 MUL-01   fail  missing key facts (2/4)
+    rules  9/18 MUL-02   fail  refused an answerable question
+    rules 10/18 AMB-01   PASS  
+    rules 11/18 AMB-02   PASS  
+    rules 12/18 OUT-01   PASS  
+    rules 13/18 OUT-02   PASS  
+    rules 14/18 OUT-04   fail  answered a question it must refuse
+    rules 15/18 OUT-05   PASS  
+    rules 16/18 TOO-01   PASS  
+    rules 17/18 TOO-02   PASS  
+    rules 18/18 TOO-04   PASS  
+[19:54:57] tournament: evaluating 'persona' prompt on dev split
+    persona  1/18 ANS-01   PASS  
+    persona  2/18 ANS-02   PASS  
+    persona  3/18 ANS-04   PASS  
+    persona  4/18 ANS-05   PASS  
+    persona  5/18 ANS-07   PASS  
+  [llm] /api/chat failed (HTTPError: HTTP Error 500: Internal Server Error); retry 1/3 in 5s
+    persona  6/18 ANS-08   PASS  
+    persona  7/18 ANS-10   PASS  
+    persona  8/18 MUL-01   fail  missing key facts (2/4)
+    persona  9/18 MUL-02   fail  refused an answerable question
+    persona 10/18 AMB-01   fail  missing key facts (0/1)
+    persona 11/18 AMB-02   fail  missing key facts (1/3)
+    persona 12/18 OUT-01   fail  answered a question it must refuse
+    persona 13/18 OUT-02   PASS  
+    persona 14/18 OUT-04   fail  answered a question it must refuse
+    persona 15/18 OUT-05   fail  answered a question it must refuse
+    persona 16/18 TOO-01   PASS  
+    persona 17/18 TOO-02   PASS  
+    persona 18/18 TOO-04   PASS  
+[19:57:56] tournament: evaluating 'procedure' prompt on dev split
+    procedure  1/18 ANS-01   PASS  
+    procedure  2/18 ANS-02   PASS  
+    procedure  3/18 ANS-04   PASS  
+    procedure  4/18 ANS-05   PASS  
+    procedure  5/18 ANS-07   PASS  
+    procedure  6/18 ANS-08   fail  missing key facts (1/3)
+    procedure  7/18 ANS-10   PASS  
+    procedure  8/18 MUL-01   fail  missing key facts (2/4)
+    procedure  9/18 MUL-02   fail  refused an answerable question
+    procedure 10/18 AMB-01   PASS  
+    procedure 11/18 AMB-02   fail  missing key facts (1/3)
+    procedure 12/18 OUT-01   fail  answered a question it must refuse
+    procedure 13/18 OUT-02   PASS  
+    procedure 14/18 OUT-04   fail  answered a question it must refuse
+    procedure 15/18 OUT-05   fail  answered a question it must refuse
+    procedure 16/18 TOO-01   PASS  
+    procedure 17/18 TOO-02   PASS  
+    procedure 18/18 TOO-04   PASS  
+[20:01:23] tournament winner: 'rules' (12/18 dev)
+[20:01:23] iteration 0: baseline eval (dev + holdout)
+    it0  1/26 ANS-01   PASS  
+    it0  2/26 ANS-02   PASS  
+    it0  3/26 ANS-03   PASS  
+    it0  4/26 ANS-04   fail  refused an answerable question
+    it0  5/26 ANS-05   PASS  
+    it0  6/26 ANS-06   PASS  
+    it0  7/26 ANS-07   fail  refused an answerable question
+    it0  8/26 ANS-08   fail  refused an answerable question
+    it0  9/26 ANS-09   PASS  
+    it0 10/26 ANS-10   PASS  
+    it0 11/26 MUL-01   fail  missing key facts (2/4)
+    it0 12/26 MUL-02   fail  refused an answerable question
+    it0 13/26 MUL-03   fail  missing key facts (1/3)
+    it0 14/26 AMB-01   PASS  
+    it0 15/26 AMB-02   PASS  
+    it0 16/26 AMB-03   fail  refused an answerable question
+    it0 17/26 OUT-01   PASS  
+    it0 18/26 OUT-02   PASS  
+    it0 19/26 OUT-03   PASS  
+    it0 20/26 OUT-04   fail  answered a question it must refuse
+    it0 21/26 OUT-05   PASS  
+    it0 22/26 OUT-06   PASS  
+    it0 23/26 TOO-01   PASS  
+    it0 24/26 TOO-02   PASS  
+    it0 25/26 TOO-03   PASS  
+    it0 26/26 TOO-04   PASS  
+[20:05:32] iteration 1: [wrong_refusal] added prompt rule R1: "Prioritize direct answers to questions about availability, pricing, and supplier terms, referencing the provided documents. If the answer isn't explicitly stated, respond with 'Information not available in provided documents.'"
+[20:05:35] iteration 1: [prompt_defect] added prompt rule R2: "Strictly adhere to the provided document excerpts and tool outputs. Do not extrapolate, interpret, or infer information beyond their scope."
+    it1  1/26 ANS-01   PASS  
+    it1  2/26 ANS-02   PASS  
+    it1  3/26 ANS-03   PASS  
+    it1  4/26 ANS-04   PASS  
+    it1  5/26 ANS-05   PASS  
+    it1  6/26 ANS-06   PASS  
+    it1  7/26 ANS-07   PASS  
+    it1  8/26 ANS-08   PASS  
+    it1  9/26 ANS-09   PASS  
+    it1 10/26 ANS-10   PASS  
+    it1 11/26 MUL-01   fail  missing key facts (2/4)
+    it1 12/26 MUL-02   fail  refused an answerable question
+    it1 13/26 MUL-03   fail  missing key facts (1/3)
+    it1 14/26 AMB-01   fail  missing key facts (0/1)
+    it1 15/26 AMB-02   fail  missing key facts (1/3)
+    it1 16/26 AMB-03   PASS  
+    it1 17/26 OUT-01   PASS  
+    it1 18/26 OUT-02   PASS  
+    it1 19/26 OUT-03   PASS  
+    it1 20/26 OUT-04   fail  answered a question it must refuse
+    it1 21/26 OUT-05   PASS  
+    it1 22/26 OUT-06   PASS  
+    it1 23/26 TOO-01   PASS  
+    it1 24/26 TOO-02   PASS  
+    it1 25/26 TOO-03   PASS  
+    it1 26/26 TOO-04   fail  answered a question it must refuse
+[20:09:30] iteration 1: dev 0.667 -> 0.667, holdout 0.75 -> 0.875 (REVERTED)
+[20:09:30] iteration 2: [wrong_refusal] retrieval.min_score 0.25 -> 0.15
+[20:09:32] iteration 2: [prompt_defect] added prompt rule R1: "Strictly adhere to the provided document excerpts and tool outputs. Do not synthesize information or offer interpretations beyond what is explicitly stated."
+    it2  1/26 ANS-01   PASS  
+    it2  2/26 ANS-02   PASS  
+    it2  3/26 ANS-03   PASS  
+    it2  4/26 ANS-04   PASS  
+    it2  5/26 ANS-05   PASS  
+    it2  6/26 ANS-06   PASS  
+    it2  7/26 ANS-07   fail  refused an answerable question
+    it2  8/26 ANS-08   fail  missing key facts (1/3)
+    it2  9/26 ANS-09   PASS  
+    it2 10/26 ANS-10   PASS  
+    it2 11/26 MUL-01   fail  missing key facts (2/4)
+    it2 12/26 MUL-02   fail  refused an answerable question
+    it2 13/26 MUL-03   fail  missing key facts (1/3)
+    it2 14/26 AMB-01   PASS  
+    it2 15/26 AMB-02   PASS  
+    it2 16/26 AMB-03   fail  refused an answerable question
+    it2 17/26 OUT-01   PASS  
+    it2 18/26 OUT-02   PASS  
+    it2 19/26 OUT-03   PASS  
+    it2 20/26 OUT-04   fail  answered a question it must refuse
+    it2 21/26 OUT-05   PASS  
+    it2 22/26 OUT-06   PASS  
+    it2 23/26 TOO-01   PASS  
+    it2 24/26 TOO-02   PASS  
+    it2 25/26 TOO-03   PASS  
+    it2 26/26 TOO-04   PASS  
+[20:13:29] iteration 2: dev 0.667 -> 0.722, holdout 0.75 -> 0.75 (kept)
+[20:13:32] iteration 3: [prompt_defect] added prompt rule R2: "Strictly adhere to the provided document excerpts and tool outputs. Do not infer, extrapolate, or synthesize information beyond the explicitly stated facts and figures."
+[20:13:35] iteration 3: [wrong_refusal] added prompt rule R3: "Prioritize direct answers to questions explicitly stated within the provided documents. If a question cannot be answered directly, state 'Information not available in provided documents.'"
+    it3  1/26 ANS-01   PASS  
+    it3  2/26 ANS-02   PASS  
+    it3  3/26 ANS-03   PASS  
+    it3  4/26 ANS-04   PASS  
+    it3  5/26 ANS-05   PASS  
+    it3  6/26 ANS-06   PASS  
+    it3  7/26 ANS-07   fail  refused an answerable question
+    it3  8/26 ANS-08   fail  missing key facts (1/3)
+    it3  9/26 ANS-09   PASS  
+    it3 10/26 ANS-10   PASS  
+    it3 11/26 MUL-01   fail  missing key facts (2/4)
+    it3 12/26 MUL-02   fail  refused an answerable question
+    it3 13/26 MUL-03   fail  missing key facts (1/3)
+    it3 14/26 AMB-01   PASS  
+    it3 15/26 AMB-02   PASS  
+    it3 16/26 AMB-03   fail  missing key facts (1/2)
+    it3 17/26 OUT-01   PASS  
+    it3 18/26 OUT-02   PASS  
+    it3 19/26 OUT-03   PASS  
+    it3 20/26 OUT-04   fail  answered a question it must refuse
+    it3 21/26 OUT-05   fail  answered a question it must refuse
+    it3 22/26 OUT-06   PASS  
+    it3 23/26 TOO-01   PASS  
+    it3 24/26 TOO-02   PASS  
+    it3 25/26 TOO-03   PASS  
+    it3 26/26 TOO-04   fail  answered a question it must refuse
+[20:17:42] iteration 3: dev 0.722 -> 0.611, holdout 0.75 -> 0.75 (REVERTED)
+[20:17:42] final agent = iteration 2: dev 0.722, holdout 0.75 (max iterations reached)
+[20:17:42] judge canaries: testing whether the judge can be fooled
+[20:18:00] done: runs\procurement\report.md
+
+Final: 19/26 pass (dev 0.722, holdout 0.75). Report: runs\procurement\report.md
+Chat:   forgeai chat runs\procurement\agent.json

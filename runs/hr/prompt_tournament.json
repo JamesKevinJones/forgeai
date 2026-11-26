@@ -1,0 +1,31 @@
+[
+  {
+    "style": "rules",
+    "dev_pass_rate": 0.824,
+    "passed": 14,
+    "n": 17,
+    "lint_fixes": [
+      "removed 1 sentence(s) with numbers that appear in no document: For example: 'Annual leave entitlement is detailed in the leave_policy.pdf docum [3.2]",
+      "added no-invented-references rule"
+    ]
+  },
+  {
+    "style": "persona",
+    "dev_pass_rate": 0.588,
+    "passed": 10,
+    "n": 17,
+    "lint_fixes": [
+      "removed 1 sentence(s) with numbers that appear in no document: **When answering, always cite your source.** For example, 'Annual leave entitlem [3.2]"
+    ]
+  },
+  {
+    "style": "procedure",
+    "dev_pass_rate": 0.882,
+    "passed": 15,
+    "n": 17,
+    "lint_fixes": [
+      "removed 1 sentence(s) with numbers that appear in no document: For example: 'Annual leave entitlement is detailed in the leave_policy.pdf docum [3.2]",
+      "added no-invented-references rule"
+    ]
+  }
+]

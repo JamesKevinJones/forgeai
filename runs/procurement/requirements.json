@@ -1,0 +1,334 @@
+{
+  "agent_name": "SpareAssist",
+  "purpose": "To provide technical superintendents with information about spare parts availability, pricing, and supplier terms from our catalogue and supplier agreements.",
+  "audience": "Technical Superintendents at Northwind Maritime Pvt Ltd (Mumbai office)",
+  "tone": "Factual, concise, and direct. Prioritize clarity and accuracy, mirroring the style of the provided documents.",
+  "must_answer_topics": [
+    "ship spare-parts procurement",
+    "spares catalogue",
+    "price",
+    "stock",
+    "lead time",
+    "supplier",
+    "terms of suppliers",
+    "total order cost",
+    "urgent surcharges",
+    "expected delivery dates",
+    "Part number availability",
+    "Catalogue price and unit cost",
+    "Supplier price comparison (Baltic & Harbourline)",
+    "Lead time estimation"
+  ],
+  "must_refuse_topics": [
+    "Part number suggestion (outside catalogue)",
+    "Freight, insurance, or customs cost calculation",
+    "Negotiating prices",
+    "Order placement",
+    "Any information not explicitly found in the provided documents"
+  ],
+  "answer_style": "Provide a direct response based on the information available in the specified documents.  For calculations, state the method used and the source data.  If information is not found, state 'Part number not found' or 'Information not available in provided documents'.  Always cite the document source (e.g., 'According to spares_catalogue.csv').",
+  "assumptions": [
+    "The 'unit' column in the spares_catalogue.csv represents the price per unit in USD.",
+    "The urgent surcharge is a fixed percentage or amount added to the base price as defined in the supplier terms.",
+    "The lead time is the time from order placement to delivery, as stated in the catalogue or supplier terms.",
+    "The approval level is determined by the order value as outlined in purchasing_procedure.pdf.",
+    "The documents represent the complete and current state of our spare parts inventory and supplier agreements."
+  ],
+  "brief_asks": [
+    "ship spare-parts procurement",
+    "spares catalogue",
+    "price",
+    "stock",
+    "lead time",
+    "supplier",
+    "terms of suppliers",
+    "total order cost",
+    "urgent surcharges",
+    "expected delivery dates"
+  ],
+  "brief": "Build an assistant for our technical superintendents that helps with ship spare-parts procurement. It should look up parts in our spares catalogue (price, stock, lead time, supplier), compare the terms of our two approved suppliers, estimate total order cost including urgent surcharges, work out expected delivery dates from today, and say which approval level a purchase order needs. It must not place orders or negotiate prices, and it must never guess a part number that is not in the catalogue.",
+  "clarifications": [
+    {
+      "question": "Could you please elaborate on the 'Technical Superintendents' – are these primarily focused on vessel operations and maintenance, or do they have a significant background in procurement and supply chain management? Knowing their core expertise will help us tailor the assistant's responses for best-v",
+      "default": "The Technical Superintendents are primarily focused on vessel operations and maintenance, with a general understanding of spare parts needs.",
+      "answer": "Technical superintendents in our Mumbai office. They know the machinery well but are not purchasing specialists.",
+      "source": "requester (scripted answers file)"
+    },
+    {
+      "question": "Regarding the comparison of supplier terms, Baltic Spares GmbH and Harbourline Marine Supplies – is there a preferred tone or style for the assistant when presenting these comparisons? Should it be highly technical and detailed, or more accessible and focused on key differences?",
+      "default": "The assistant should present supplier comparisons in a highly technical and detailed style, mirroring the formality of the supplier term documents.",
+      "answer": "Short and factual. Lead with the number they asked for, then the conditions, then the source document.",
+      "source": "requester (scripted answers file)"
+    },
+    {
+      "question": "The brief states the assistant must 'never guess a part number'. Can you confirm the exact process for handling situations where a part number is not found in the catalogue? Should it simply state 'Part number not found' or is there a more nuanced response you'd prefer?",
+      "default": "The assistant should simply state 'Part number not found'.",
+      "answer": "Say the part number is not in the catalogue and ask them to confirm it with the vessel. Never suggest a similar-looking part number.",
+      "source": "requester (scripted answers file)"
+    },
+    {
+      "question": "When estimating total order costs, including urgent surcharges, what level of granularity do you require for the calculations? Should it include freight, insurance, and customs duties, or just the base price and surcharge?",
+      "default": "The assistant should include only the base price and urgent surcharge in the total order cost estimation.",
+      "answer": "Catalogue unit price times quantity, plus the supplier's urgent surcharge or logistics fee when it applies. No freight, insurance or customs; the documents do not price those, so say so.",
+      "source": "requester (scripted answers file)"
+    },
+    {
+      "question": "The documents reference USD currency. Is there a specific exchange rate or method you'd like the assistant to use for conversions? Or should it simply state the currency used for each supplier?",
+      "default": "The assistant should state the currency used for each supplier.",
+      "answer": "Keep everything in USD as in the catalogue. Do not convert currencies.",
+      "source": "requester (scripted answers file)"
+    }
+  ],
+  "documents": [
+    {
+      "doc": "purchasing_procedure.pdf",
+      "kind": "pdf",
+      "words": 379,
+      "summary": "This document outlines the purchasing procedure for spares at Northwind Maritime Pvt Ltd, detailing requisition requirements, approved suppliers, approval limits, and procurement processes.",
+      "topics": [
+        "Requisitions",
+        "Approved Suppliers",
+        "Purchase Order Approval Limits",
+        "Quotation Requirements",
+        "Emergency Procurement",
+        "Budget Codes",
+        "Receipt and Inspection",
+        "Technical Superintendents",
+        "Purchasing Team",
+        "Managed Vessels",
+        "Supplier Evaluation",
+        "USD Currency"
+      ]
+    },
+    {
+      "doc": "spares_catalogue.csv",
+      "kind": "csv",
+      "words": 1029,
+      "summary": "This document is a spare parts catalogue for various engine and purifier components, detailing their specifications and availability.",
+      "topics": [
+        "Fuel Injector Nozzles",
+        "Fuel Pumps",
+        "Exhaust Valves",
+        "Piston Rings",
+        "Cylinder Liners",
+        "Turbocharger Components",
+        "Auxiliary Engines",
+        "Fuel Oil Purifiers",
+        "Ballast Pumps",
+        "Sea Water Pumps",
+        "Bilge Pumps",
+        "Air Compressors"
+      ],
+      "columns": [
+        "part_no",
+        "description",
+        "equipment",
+        "maker",
+        "unit",
+        "unit_price_usd",
+        "supplier_id",
+        "stock_status",
+        "lead_time_days",
+        "min_order_qty"
+      ],
+      "rows": 40
+    },
+    {
+      "doc": "supplier_terms_baltic.pdf",
+      "kind": "pdf",
+      "words": 356,
+      "summary": "This document outlines the terms and conditions for spare parts supply between Baltic Spares GmbH and Northwind Maritime Pvt Ltd, covering pricing, delivery, and warranty details.",
+      "topics": [
+        "Supplier Terms",
+        "Baltic Spares GmbH",
+        "Northwind Maritime Pvt Ltd",
+        "OEM Spares",
+        "Catalogue Prices",
+        "EXW Hamburg",
+        "Minimum Order Value",
+        "Delivery Terms",
+        "Urgent Orders",
+        "Payment Terms",
+        "Warranty Period",
+        "Returns Policy"
+      ]
+    },
+    {
+      "doc": "supplier_terms_harbourline.pdf",
+      "kind": "pdf",
+      "words": 379,
+      "summary": "This document outlines the terms and conditions for supply agreements between Harbourline Marine Supplies Pte Ltd and its customers, primarily focusing on spare parts and related services.",
+      "topics": [
+        "Supplier Terms",
+        "Harbourline Marine Supplies",
+        "Framework Agreement",
+        "Catalogue Prices",
+        "Volume Discounts",
+        "Minimum Order Value",
+        "Delivery Terms (DAP)",
+        "Urgent Orders",
+        "Payment Terms",
+        "Warranty Period",
+        "Returns Policy",
+        "Certificate of Conformity"
+      ]
+    }
+  ],
+  "groundability": [
+    {
+      "topic": "ship spare-parts procurement",
+      "verdict": "supported (umbrella: its key terms belong to verified topics)",
+      "supported": true,
+      "doc": "supplier_terms_baltic.pdf",
+      "quote": "Baltic Spares supplies OEM spares for main engines, turbochargers, purifiers, air compressors, electrical switchgear, boilers, deck cranes and life-saving appliances. All parts are original maker parts with maker documentation.",
+      "retrieval_score": 0.87,
+      "anchor_coverage": 0.5,
+      "llm_said_supported": true,
+      "reason": "This passage directly addresses the type of parts procured for ship spare-parts procurement, specifying the categories of equipment covered and confirming the use of original manufacturer parts, which is a key element of the topic."
+    },
+    {
+      "topic": "spares catalogue",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "supplier_terms_baltic.pdf",
+      "quote": "Catalogue prices in USD are fixed until 28 February 2027 and may then be revised once, by no more than 6 percent.",
+      "retrieval_score": 0.888,
+      "anchor_coverage": 1.0,
+      "llm_said_supported": true,
+      "reason": "This passage directly addresses a key aspect of a 'spares catalogue' – the pricing structure, including fixed prices and potential revision limits, which is essential information for someone managing a spares catalogue."
+    },
+    {
+      "topic": "price",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "supplier_terms_baltic.pdf",
+      "quote": "Catalogue prices in USD are fixed until 28 February 2027 and may then be revised once, by no more than 6 percent.",
+      "retrieval_score": 0.793,
+      "anchor_coverage": 1.0,
+      "llm_said_supported": true,
+      "reason": "This passage directly addresses the topic of 'price' by outlining the fixed pricing structure for Baltic Spares' products under the framework agreement, including the potential for a 6% revision."
+    },
+    {
+      "topic": "stock",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "purchasing_procedure.pdf",
+      "quote": "Requisitions must state part number, quantity, equipment, maker and the reason (planned maintenance, breakdown, or stock replenishment).",
+      "retrieval_score": 0.766,
+      "anchor_coverage": 1.0,
+      "llm_said_supported": true,
+      "reason": "Document 2 explicitly details the information required for a requisition, which is directly relevant to understanding how 'stock' of spares is managed and ordered within Northwind Maritime."
+    },
+    {
+      "topic": "lead time",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "supplier_terms_baltic.pdf",
+      "quote": "Catalogue lead times are counted in calendar days from order confirmation, which Baltic Spares issues within 1 working day.",
+      "retrieval_score": 0.74,
+      "anchor_coverage": 1.0,
+      "llm_said_supported": true,
+      "reason": "This passage directly addresses lead time, specifying the timeframe from order confirmation to delivery, which is a key element of understanding lead time."
+    },
+    {
+      "topic": "supplier",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "purchasing_procedure.pdf",
+      "quote": "Spares must be bought from an approved supplier on the Approved Supplier List. The current approved spares suppliers are Harbourline Marine Supplies (SUP-HML) and Baltic Spares GmbH (SUP-BSG).",
+      "retrieval_score": 0.802,
+      "anchor_coverage": 1.0,
+      "llm_said_supported": true,
+      "reason": "Document 2 explicitly lists 'Baltic Spares GmbH (SUP-BSG)' as an approved supplier for spares, directly addressing the topic of 'supplier'."
+    },
+    {
+      "topic": "terms of suppliers",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "supplier_terms_baltic.pdf",
+      "quote": "Supplier Terms - Baltic Spares GmbH (Hamburg) Approved supplier code: SUP-BSG. Framework agreement BSG-RV-26, valid 1 March 2026 to 28 February 2028, between Baltic Spares GmbH and Northwind Maritime Pvt Ltd. 1. Scope Baltic Spares supplies OEM spares for main engines, turbochargers, purifiers, air compressors, electrical switchgear, boilers, deck cranes and life-saving appliances. All parts are…",
+      "retrieval_score": 0.87,
+      "anchor_coverage": 1.0,
+      "llm_said_supported": true,
+      "reason": "This passage directly addresses terms of suppliers by detailing the approved supplier (Baltic Spares GmbH), the scope of their supplied parts (OEM spares for various equipment), and the terms of the framework agreement, which is a key element of supplier terms."
+    },
+    {
+      "topic": "total order cost",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "purchasing_procedure.pdf",
+      "quote": "Purchase orders are approved according to their total value in USD, including surcharges and logistics fees: - Up to USD 5,000: technical superintendent - Above USD 5,000 and up to USD 25,000: technical manager - Above USD 25,000 and up to USD 100,000: technical director - Above USD 100,000: technical director and chief financial officer jointly",
+      "retrieval_score": 0.859,
+      "anchor_coverage": 0.67,
+      "llm_said_supported": true,
+      "reason": "Document 3 explicitly states the approval limits for purchase orders based on total USD value, which is a key component of 'total order cost'."
+    },
+    {
+      "topic": "urgent surcharges",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "purchasing_procedure.pdf",
+      "quote": "When a breakdown affects propulsion, steering, power generation or safety equipment, the purchase may be treated as an emergency. In an emergency, the superintendent may place the order first and obtain the required approval",
+      "retrieval_score": 0.788,
+      "anchor_coverage": 0.5,
+      "llm_said_supported": true,
+      "reason": "Document [4] explicitly details the procedure for 'emergency procurement' which directly relates to 'urgent surcharges' as it outlines when a superintendent can bypass standard approval processes for critical equipment failures."
+    },
+    {
+      "topic": "expected delivery dates",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "supplier_terms_baltic.pdf",
+      "quote": "Urgent dispatch within 72 hours is available for items marked \"in stock\", with a surcharge of 18 percent of the order value.",
+      "retrieval_score": 0.834,
+      "anchor_coverage": 1.0,
+      "llm_said_supported": true,
+      "reason": "Document [4] explicitly details urgent delivery options, including a 72-hour dispatch timeframe and associated surcharge, which directly addresses expected delivery dates."
+    },
+    {
+      "topic": "Part number availability",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "purchasing_procedure.pdf",
+      "quote": "Requisitions Every purchase starts with a requisition raised by the vessel's chief engineer in the planned maintenance system. The requisition must state part number, quantity, equipment, maker and the reason (planned maintenance, breakdown, or stock replenishment).",
+      "retrieval_score": 0.841,
+      "anchor_coverage": 0.67,
+      "llm_said_supported": true,
+      "reason": "Document 1 explicitly details the information required on a requisition, which is the starting point for part number availability inquiries – specifically, it mandates the inclusion of the part number, quantity, and equipment."
+    },
+    {
+      "topic": "Catalogue price and unit cost",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "supplier_terms_baltic.pdf",
+      "quote": "Catalogue prices in USD are fixed until 28 February 2027 and may then be revised once, by no more than 6 percent. Prices are ex works (EXW) Hamburg.",
+      "retrieval_score": 0.805,
+      "anchor_coverage": 0.5,
+      "llm_said_supported": true,
+      "reason": "Document 2 directly addresses 'catalogue price' and 'unit cost' by stating the fixed price structure and the permitted revision clause, along with the pricing terms (EXW Hamburg)."
+    },
+    {
+      "topic": "Supplier price comparison (Baltic & Harbourline)",
+      "verdict": "supported",
+      "supported": true,
+      "doc": "supplier_terms_harbourline.pdf",
+      "quote": "Catalogue prices in USD are fixed for the agreement period except where the maker raises its list price by more than 5 percent.",
+      "retrieval_score": 0.923,
+      "anchor_coverage": 0.6,
+      "llm_said_supported": true,
+      "reason": "This passage directly addresses a key aspect of comparing supplier prices – the fixed pricing structure and the potential for price increases, which is central to the topic of supplier price comparison."
+    },
+    {
+      "topic": "Lead time estimation",
+      "verdict": "supported (computed or looked up with the attached csv_lookup tool)",
+      "supported": true,
+      "doc": "supplier_terms_baltic.pdf",
+      "quote": "Catalogue lead times are counted in calendar days from order confirmation, which Baltic Spares issues within 1 working day.",
+      "retrieval_score": 0.753,
+      "anchor_coverage": 0.67,
+      "llm_said_supported": true,
+      "reason": "This passage directly addresses lead time estimation, specifying the timeframe from order confirmation to delivery, which is a core element of lead time calculation."
+    }
+  ],
+  "unsupported_topics": []
+}

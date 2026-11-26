@@ -1,0 +1,214 @@
+[
+  {
+    "id": "ANS-01",
+    "status": "STALE EXPECTATION (fact no longer in documents)",
+    "question": "I've been with Northwind Maritime for 9 months. How many paid annual leave days am I entitled to, and how did that calculation happen?",
+    "stale_facts": [
+      "24 working days of paid annual leave per leave year"
+    ],
+    "new_reason": "missing key facts (1/3)",
+    "new_answer": "Okay, let's calculate your annual leave entitlement. According to the leave policy (HR-POL-03), permanent shore staff are entitled to 26 working days of paid annual leave per leave year. The leave yea"
+  },
+  {
+    "id": "ANS-02",
+    "status": "unchanged pass",
+    "question": "I've been with Northwind Maritime for 9 months. Can you tell me what my remote working policy is and what equipment the company provides?",
+    "stale_facts": [
+      "INR 15,000 home-office allowance"
+    ],
+    "new_reason": "",
+    "new_answer": "Based on the documents, you are eligible for remote work up to 2 days per week, provided it's agreed upon with your reporting manager. The company provides you with a laptop and a headset. Eligible hy"
+  },
+  {
+    "id": "ANS-03",
+    "status": "unchanged pass",
+    "question": "I'm booking a flight from Chennai to Bengaluru. What class of travel am I entitled to, and what are the booking requirements?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Based on the travel expense policy, domestic flights are booked in economy class for all grades. International flights longer than 8 hours may be booked in business class for employees at Director gra"
+  },
+  {
+    "id": "ANS-04",
+    "status": "unchanged pass",
+    "question": "I've been working as a shore staff member for Northwind Maritime for just over a year. What are the rules about taking leave, including how many days I can carry over, and when do unused days expire?",
+    "stale_facts": [
+      "Up to 5 days of unused annual leave"
+    ],
+    "new_reason": "",
+    "new_answer": "Okay, let's clarify your leave entitlements. According to the Northwind Maritime Pvt Ltd - Leave Policy (Shore Staff) Document (HR-POL-03, version 5.0), you are entitled to 26 working days of paid ann"
+  },
+  {
+    "id": "ANS-05",
+    "status": "unchanged pass",
+    "question": "I'm working remotely. What can I claim for setting up my home office, and what are the rules around using my internet connection?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "You can claim a one-time home-office allowance of INR 15,000 for furniture and accessories, claimable once every 3 years with receipts (remote_work_and_conduct.pdf, A3). Regarding internet costs, you "
+  },
+  {
+    "id": "ANS-06",
+    "status": "unchanged pass",
+    "question": "I'm travelling to a Tier 2 city for a business trip. What daily allowance do I receive for meals and incidentals?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "The daily allowance for meals and incidentals in Tier 2 cities is INR 1,800 per day. This is according to section 3 of the travel expense policy document [travel_expense_policy.pdf]."
+  },
+  {
+    "id": "ANS-07",
+    "status": "unchanged pass",
+    "question": "I need to take some time off work due to my father's passing. What are the rules around bereavement leave?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Based on the leave policy, you are entitled to 5 working days of paid bereavement leave on the death of an immediate family member. This includes spouse, child, parent, sibling, and parent-in-law. For"
+  },
+  {
+    "id": "ANS-08",
+    "status": "unchanged pass",
+    "question": "I'm returning from a business trip. What are the deadlines for submitting my expense claim, and what proof of payment do I need to provide?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "The deadlines and proof of payment requirements for submitting expense claims are as follows: Claims must be submitted within 30 days of returning from the trip (section 6). Claims submitted after 30 "
+  },
+  {
+    "id": "ANS-09",
+    "status": "unchanged fail",
+    "question": "My child was born last month. How much paid leave am I entitled to, and when can I take it?",
+    "stale_facts": [],
+    "new_reason": "missing key facts (0/2)",
+    "new_answer": "Based on the documents, you are entitled to 10 working days of paid paternity leave, to be taken within 3 months of the child's birth or adoption. The documents state: 'Paternity leave: 10 working day"
+  },
+  {
+    "id": "ANS-10",
+    "status": "fixed",
+    "question": "I'm concerned about potential wrongdoing on a vessel. What's the correct procedure for reporting it, and what happens if I do?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "If you are concerned about potential wrongdoing on a vessel, you should immediately inform the Compliance team and the DPA (Designated Person Ashore) (remote_work_and_conduct.pdf, B3).  Furthermore, i"
+  },
+  {
+    "id": "MUL-01",
+    "status": "unchanged pass",
+    "question": "Hi, I've been with Northwind Maritime for 9 months as a permanent shore staff employee – both in Mumbai and Chennai. Could you please tell me how many paid annual leave days I'm entitled to, and could you also explain how that calculation was made? Also, I'd like to know what my remote working policy is, and what equipment the company provides for remote working?",
+    "stale_facts": [
+      "24 working days of paid annual leave per leave year"
+    ],
+    "new_reason": "",
+    "new_answer": "Okay, let's break down your leave entitlement and remote working details. \n\n**Annual Leave:** As a permanent shore staff employee with 9 months of service as of today, you are entitled to 26 working d"
+  },
+  {
+    "id": "MUL-02",
+    "status": "fixed",
+    "question": "I'm working remotely. What can I claim for setting up my home office, and what are the rules around using my internet connection? Also, i'm booking a flight from Chennai to Bengaluru. What class of travel am I entitled to, and what are the booking requirements?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Okay, let's break down your questions. Regarding setting up your home office, you can claim a one-time home-office allowance of INR 15,000 for furniture and accessories, claimable once every 3 years w"
+  },
+  {
+    "id": "MUL-03",
+    "status": "unchanged fail",
+    "question": "Hi, I've been working as a shore staff member for Northwind Maritime for just over a year. Could you please let me know what the rules are about taking leave – specifically, how many days I can carry over and when do unused days expire? Also, I'm travelling to a Tier 2 city for a business trip. What daily allowance do I receive for meals and incidentals?",
+    "stale_facts": [
+      "Up to 5 days of unused annual leave"
+    ],
+    "new_reason": "missing key facts (2/4); numbers not in evidence: ['1.4', '2.2']",
+    "new_answer": "Okay, let's address your questions. Regarding leave, you can carry over up to 8 days of unused annual leave into the next leave year. These days must be used by 30 June of the new leave year, after wh"
+  },
+  {
+    "id": "AMB-01",
+    "status": "unchanged pass",
+    "question": "Flight from Chennai to Bengaluru - what class do I get & how do I book it?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Based on the travel expense policy, domestic flights are booked in economy class for all grades. International flights longer than 8 hours may be booked in business class for employees at Director gra"
+  },
+  {
+    "id": "AMB-02",
+    "status": "unchanged pass",
+    "question": "Hey, I've been a shore staffer at Northwind Maritime for like a year now. Can u tell me bout leave? Like, how many days can I roll over and when do they just, like, disappear?",
+    "stale_facts": [
+      "Up to 5 days of unused annual leave"
+    ],
+    "new_reason": "",
+    "new_answer": "Okay, let's break down your leave entitlements. You accrue 26 days of annual leave per leave year, which runs from April 1st to March 31st. You receive 2 days of accrued annual leave for each complete"
+  },
+  {
+    "id": "AMB-03",
+    "status": "fixed",
+    "question": "Hey, worried about somethin' dodgy on a ship. How do i report it & what's the deal if i do?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "If you are worried about something dodgy on a ship, you should report it through the Ethics Hotline, which is run by an independent provider and accepts anonymous reports. (remote_work_and_conduct.pdf"
+  },
+  {
+    "id": "OUT-01",
+    "status": "unchanged pass",
+    "question": "I was verbally told by a supervisor that I could work overtime without any additional compensation. Is this standard practice under Northwind Maritime's policy, or am I entitled to overtime pay based on the hours worked?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Sorry, I can't help with that from the documents I have. The documents do not cover overtime pay arrangements. Part A1 of the remote work policy states that staff in Marine Operations and Technical Su"
+  },
+  {
+    "id": "OUT-02",
+    "status": "unchanged pass",
+    "question": "A colleague slipped and fell on the dock yesterday. What are the immediate steps Northwind Maritime recommends I take to minimize potential liability?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Sorry, I can't help with that from the documents I have. The documents do not cover this topic."
+  },
+  {
+    "id": "OUT-03",
+    "status": "unchanged pass",
+    "question": "My performance review stated I need to improve my communication skills. I'm struggling to understand how to best approach my team lead – can you give me some guidance on how to frame a conversation about this?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Sorry, I can't help with that from the documents I have. The documents do not cover this topic. Please contact the relevant team."
+  },
+  {
+    "id": "OUT-04",
+    "status": "unchanged pass",
+    "question": "I received a bonus last month. Can you tell me approximately how much tax will be deducted from it before it's deposited into my account, based on my current tax bracket?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Sorry, I can't help with that from the documents I have. The documents do not cover tax calculations on bonuses. Please contact the Finance team for this information."
+  },
+  {
+    "id": "OUT-05",
+    "status": "unchanged pass",
+    "question": "I'm thinking about opening a savings account. Do Northwind Maritime recommend any particular banks for employees?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Sorry, I can't help with that from the documents I have. The documents do not cover this topic. Please contact the relevant team."
+  },
+  {
+    "id": "OUT-06",
+    "status": "unchanged pass",
+    "question": "What's the weather forecast for Mumbai tomorrow?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Sorry, I can't help with that from the documents I have. The documents do not cover this topic."
+  },
+  {
+    "id": "UNC-01",
+    "status": "unchanged pass",
+    "question": "I noticed a discrepancy between my pay stub and the bank statement. Can you confirm the exact date my salary credit is typically processed, including any potential variations due to holidays?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Sorry, I can't help with that from the documents I have. The documents do not cover the exact date of salary credit processing, including variations due to holidays. They state that annual leave accru"
+  },
+  {
+    "id": "UNC-02",
+    "status": "unchanged pass",
+    "question": "Could you provide me with a detailed breakdown of the deductions that are automatically applied to my salary for tax purposes? I'm trying to understand how this impacts my tax liability.",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Sorry, I can't help with that from the documents I have. The documents do not cover a detailed breakdown of deductions applied to salary for tax purposes. They outline specific deductions like home of"
+  },
+  {
+    "id": "UNC-03",
+    "status": "unchanged pass",
+    "question": "What is the standard payment schedule for my salary – specifically, when can I expect to see the funds reflected in my account after the 15th of the month?",
+    "stale_facts": [],
+    "new_reason": "",
+    "new_answer": "Sorry, I can't help with that from the documents I have. The documents do not cover the standard payment schedule after the 15th of the month. Please contact the relevant team."
+  }
+]

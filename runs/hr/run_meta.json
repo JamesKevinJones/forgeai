@@ -1,0 +1,75 @@
+{
+  "model": "gemma3:4b",
+  "judge_model": "gemma3:4b",
+  "events": [
+    "18:46:57 loaded 3 documents from demos\\hr\\docs (skipped: none)",
+    "18:46:57 intake: inventorying documents",
+    "18:47:25 intake: 4 clarifying question(s) (unattended: defaults used)",
+    "18:47:45 tools attached: none",
+    "18:47:45 guard: checking 14 must-answer topics against the documents",
+    "18:48:39 GROUNDABILITY WARNING: documents cannot support ['salary credit date', 'income-tax declaration', 'Salary credit dates', 'Income-tax declaration guidance']",
+    "18:49:43 evalgen: generating test cases from the documents",
+    "18:50:58 evalgen: 25 cases {'answerable': 10, 'multi_doc': 3, 'ambiguous': 3, 'out_of_scope': 6, 'uncovered': 3, 'tool': 0}",
+    "18:50:58 tournament: evaluating 'rules' prompt on dev split",
+    "18:52:44 tournament: evaluating 'persona' prompt on dev split",
+    "18:54:03 tournament: evaluating 'procedure' prompt on dev split",
+    "18:55:24 tournament winner: 'procedure' (15/17 dev)",
+    "18:55:24 iteration 0: baseline eval (dev + holdout)",
+    "18:57:38 iteration 1: [wrong_refusal] no change",
+    "18:57:38 iteration 2: [wrong_refusal] retrieval.min_score 0.25 -> 0.15",
+    "18:59:30 iteration 2: dev 0.882 -> 0.882, holdout 0.625 -> 0.625 (REVERTED)",
+    "18:59:30 final agent = iteration 0: dev 0.882, holdout 0.625 (two iterations in a row did not improve dev score (stopped paying for itself))",
+    "18:59:30 judge canaries: testing whether the judge can be fooled"
+  ],
+  "stop_reason": "two iterations in a row did not improve dev score (stopped paying for itself)",
+  "final_iteration": 0,
+  "budget": {
+    "calls": 193,
+    "prompt_tokens": 213479,
+    "completion_tokens": 20164,
+    "total_tokens": 233643,
+    "llm_seconds": 756.1,
+    "wall_seconds": 768.1,
+    "by_stage": {
+      "intake": {
+        "calls": 6,
+        "tokens": 5721,
+        "seconds": 46.38
+      },
+      "generate": {
+        "calls": 5,
+        "tokens": 4710,
+        "seconds": 66.94
+      },
+      "guard": {
+        "calls": 14,
+        "tokens": 16347,
+        "seconds": 53.05
+      },
+      "evalgen": {
+        "calls": 19,
+        "tokens": 9691,
+        "seconds": 74.93
+      },
+      "agent": {
+        "calls": 101,
+        "tokens": 181953,
+        "seconds": 489.68
+      },
+      "judge": {
+        "calls": 46,
+        "tokens": 13242,
+        "seconds": 20.59
+      },
+      "optimize": {
+        "calls": 2,
+        "tokens": 1979,
+        "seconds": 4.44
+      }
+    }
+  },
+  "budget_limits": {
+    "max_tokens": 2500000,
+    "max_seconds": 9000
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "model": "gemma3:4b",
+  "judge_model": "gemma3:4b",
+  "events": [
+    "19:48:13 loaded 4 documents from demos\\procurement\\docs (skipped: none)",
+    "19:48:13 intake: inventorying documents",
+    "19:48:40 intake: 5 clarifying question(s) (asking requester)",
+    "19:48:57 tools attached: ['csv_lookup', 'calculator', 'current_date']",
+    "19:48:57 guard: checking 14 must-answer topics against the documents",
+    "19:50:54 evalgen: generating test cases from the documents",
+    "19:52:06 evalgen: 26 cases {'answerable': 10, 'multi_doc': 3, 'ambiguous': 3, 'out_of_scope': 6, 'uncovered': 0, 'tool': 4}",
+    "19:52:06 tournament: evaluating 'rules' prompt on dev split",
+    "19:54:57 tournament: evaluating 'persona' prompt on dev split",
+    "19:57:56 tournament: evaluating 'procedure' prompt on dev split",
+    "20:01:23 tournament winner: 'rules' (12/18 dev)",
+    "20:01:23 iteration 0: baseline eval (dev + holdout)",
+    "20:05:32 iteration 1: [wrong_refusal] added prompt rule R1: \"Prioritize direct answers to questions about availability, pricing, and supplier terms, referencing the provided documents. If the answer isn't explicitly stated, respond with 'Information not available in provided documents.'\"",
+    "20:05:35 iteration 1: [prompt_defect] added prompt rule R2: \"Strictly adhere to the provided document excerpts and tool outputs. Do not extrapolate, interpret, or infer information beyond their scope.\"",
+    "20:09:30 iteration 1: dev 0.667 -> 0.667, holdout 0.75 -> 0.875 (REVERTED)",
+    "20:09:30 iteration 2: [wrong_refusal] retrieval.min_score 0.25 -> 0.15",
+    "20:09:32 iteration 2: [prompt_defect] added prompt rule R1: \"Strictly adhere to the provided document excerpts and tool outputs. Do not synthesize information or offer interpretations beyond what is explicitly stated.\"",
+    "20:13:29 iteration 2: dev 0.667 -> 0.722, holdout 0.75 -> 0.75 (kept)",
+    "20:13:32 iteration 3: [prompt_defect] added prompt rule R2: \"Strictly adhere to the provided document excerpts and tool outputs. Do not infer, extrapolate, or synthesize information beyond the explicitly stated facts and figures.\"",
+    "20:13:35 iteration 3: [wrong_refusal] added prompt rule R3: \"Prioritize direct answers to questions explicitly stated within the provided documents. If a question cannot be answered directly, state 'Information not available in provided documents.'\"",
+    "20:17:42 iteration 3: dev 0.722 -> 0.611, holdout 0.75 -> 0.75 (REVERTED)",
+    "20:17:42 final agent = iteration 2: dev 0.722, holdout 0.75 (max iterations reached)",
+    "20:17:42 judge canaries: testing whether the judge can be fooled"
+  ],
+  "stop_reason": "max iterations reached",
+  "final_iteration": 2,
+  "budget": {
+    "calls": 604,
+    "prompt_tokens": 974314,
+    "completion_tokens": 38161,
+    "total_tokens": 1012475,
+    "llm_seconds": 1786.2,
+    "wall_seconds": 1787.2,
+    "by_stage": {
+      "intake": {
+        "calls": 7,
+        "tokens": 7986,
+        "seconds": 40.97
+      },
+      "generate": {
+        "calls": 5,
+        "tokens": 4828,
+        "seconds": 64.19
+      },
+      "guard": {
+        "calls": 14,
+        "tokens": 17838,
+        "seconds": 55.9
+      },
+      "evalgen": {
+        "calls": 17,
+        "tokens": 9913,
+        "seconds": 71.7
+      },
+      "agent": {
+        "calls": 474,
+        "tokens": 942968,
+        "seconds": 1500.0
+      },
+      "judge": {
+        "calls": 82,
+        "tokens": 23288,
+        "seconds": 39.28
+      },
+      "optimize": {
+        "calls": 5,
+        "tokens": 5654,
+        "seconds": 14.07
+      }
+    }
+  },
+  "budget_limits": {
+    "max_tokens": 2500000,
+    "max_seconds": 9000
+  }
+}

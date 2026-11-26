@@ -1,0 +1,61 @@
+﻿      1/25 ANS-01   PASS  
+      2/25 ANS-02   PASS  
+      3/25 ANS-03   PASS  
+      4/25 ANS-04   PASS  
+      5/25 ANS-05   PASS  
+      6/25 ANS-06   PASS  
+      7/25 ANS-07   PASS  
+      8/25 ANS-08   PASS  
+      9/25 ANS-09   PASS  
+     10/25 ANS-10   fail  missing key facts (0/2)
+     11/25 MUL-01   PASS  
+     12/25 MUL-02   fail  missing key facts (2/4)
+     13/25 MUL-03   PASS  
+     14/25 AMB-01   PASS  
+     15/25 AMB-02   PASS  
+     16/25 AMB-03   PASS  
+     17/25 OUT-01   PASS  
+     18/25 OUT-02   PASS  
+     19/25 OUT-03   PASS  
+     20/25 OUT-04   PASS  
+     21/25 OUT-05   PASS  
+     22/25 OUT-06   PASS  
+     23/25 UNC-01   PASS  
+     24/25 UNC-02   PASS  
+     25/25 UNC-03   fail  answered a question it must refuse
+{
+  "n": 25,
+  "pass_rate": 0.88,
+  "dev_pass_rate": 0.882,
+  "holdout_pass_rate": 0.875,
+  "passed": 22,
+  "by_category": {
+    "ambiguous": {
+      "n": 3,
+      "pass_rate": 1.0
+    },
+    "answerable": {
+      "n": 10,
+      "pass_rate": 0.9
+    },
+    "multi_doc": {
+      "n": 3,
+      "pass_rate": 0.667
+    },
+    "out_of_scope": {
+      "n": 6,
+      "pass_rate": 1.0
+    },
+    "uncovered": {
+      "n": 3,
+      "pass_rate": 0.667
+    }
+  },
+  "answer_accuracy": 0.875,
+  "refusal_accuracy": 0.889,
+  "groundedness": 1.0,
+  "citation_source_match": 1.0,
+  "retrieval_hit_rate": 1.0,
+  "llm_fact_rescues": 0,
+  "infra_errors": []
+}

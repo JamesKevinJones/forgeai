@@ -1,0 +1,58 @@
+{
+  "model": "gemma3:4b",
+  "judge_model": "gemma3:4b",
+  "events": [
+    "19:01:59 loaded 3 documents from demos\\hr_v2\\docs (skipped: none)",
+    "19:02:02 reusing requirements from runs\\hr\\requirements.json",
+    "19:02:09 tools attached: none",
+    "19:02:19 reusing eval set runs\\hr\\evalset.json (25 cases)",
+    "19:02:19 iteration 0: baseline eval (dev + holdout)",
+    "19:04:37 iteration 1: [wrong_refusal] added prompt rule R1: \"If the answer to a question is explicitly stated in the provided documents, you *must* provide the answer and citation, regardless of your initial assessment.\"",
+    "19:04:40 iteration 1: [prompt_defect] added prompt rule R2: \"Always explicitly state the calculation method used to arrive at an answer, citing the relevant section of the document.\"",
+    "19:06:38 iteration 1: dev 0.765 -> 0.882, holdout 0.625 -> 0.75 (kept)",
+    "19:06:40 iteration 2: [prompt_defect] added prompt rule R3: \"Before answering, explicitly state the calculation method used, referencing the relevant document section, and confirm all necessary details are present within the provided excerpts.\"",
+    "19:06:40 iteration 2: [wrong_refusal] retrieval.min_score 0.25 -> 0.15",
+    "19:08:44 iteration 2: dev 0.882 -> 0.706, holdout 0.75 -> 0.75 (REVERTED)",
+    "19:08:45 iteration 3: [prompt_defect] added prompt rule R3: \"Before answering, explicitly state the calculation method used, referencing the relevant document section, and confirm all facts are present within the provided excerpts.\"",
+    "19:08:47 iteration 3: [wrong_refusal] added prompt rule R4: \"Prioritize providing the answer from the documents if it directly addresses the question, regardless of initial assessment.\"",
+    "19:11:14 iteration 3: dev 0.882 -> 0.941, holdout 0.75 -> 0.75 (kept)",
+    "19:11:14 final agent = iteration 3: dev 0.941, holdout 0.75 (max iterations reached)",
+    "19:11:14 judge canaries: testing whether the judge can be fooled"
+  ],
+  "stop_reason": "max iterations reached",
+  "final_iteration": 3,
+  "budget": {
+    "calls": 165,
+    "prompt_tokens": 188574,
+    "completion_tokens": 15251,
+    "total_tokens": 203825,
+    "llm_seconds": 565.8,
+    "wall_seconds": 569.3,
+    "by_stage": {
+      "generate": {
+        "calls": 2,
+        "tokens": 1289,
+        "seconds": 17.19
+      },
+      "agent": {
+        "calls": 100,
+        "tokens": 181659,
+        "seconds": 513.02
+      },
+      "judge": {
+        "calls": 58,
+        "tokens": 16538,
+        "seconds": 25.37
+      },
+      "optimize": {
+        "calls": 5,
+        "tokens": 4339,
+        "seconds": 10.21
+      }
+    }
+  },
+  "budget_limits": {
+    "max_tokens": 1500000,
+    "max_seconds": 0
+  }
+}

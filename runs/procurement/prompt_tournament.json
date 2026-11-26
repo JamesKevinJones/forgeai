@@ -1,0 +1,27 @@
+[
+  {
+    "style": "rules",
+    "dev_pass_rate": 0.667,
+    "passed": 12,
+    "n": 18,
+    "lint_fixes": [
+      "removed 1 sentence(s) with numbers that appear in no document: For example: 'According to spares_catalogue.csv, the Part Number XYZ has a Catal [150]"
+    ]
+  },
+  {
+    "style": "persona",
+    "dev_pass_rate": 0.611,
+    "passed": 11,
+    "n": 18,
+    "lint_fixes": []
+  },
+  {
+    "style": "procedure",
+    "dev_pass_rate": 0.611,
+    "passed": 11,
+    "n": 18,
+    "lint_fixes": [
+      "added grounding rule"
+    ]
+  }
+]
