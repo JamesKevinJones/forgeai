@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+*.egg-info/
+.env
+# embedding caches are rebuildable; run artifacts under runs/ ARE committed
+runs/**/.index_cache/
+# scratch: live logs are copied into each run folder as factory.log once a run finishes
+/runs_*.log
+/baseline.log
+/regress.log
+/runs_hr_attempt1/
+/runs_procurement_attempt1/

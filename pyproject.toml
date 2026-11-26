@@ -1,0 +1,30 @@
+[project]
+name = "forgeai"
+version = "0.1.0"
+description = "ForgeAI: the agent that builds, tests and repairs document-grounded agents on a small local model"
+authors = [
+    { name = "Kevin Jones", email = "kj6384647@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "pypdf>=7.1.1",
+]
+
+[project.scripts]
+forgeai = "forgeai.cli:main"
+
+[project.optional-dependencies]
+ui = [
+    "streamlit>=1.40",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "fpdf2>=2.9.0",
+    "pytest>=9.2.0",
+]

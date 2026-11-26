@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "forgeai-ui",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", ".claude\\ui-test.cmd"],
+      "port": 8501
+    }
+  ]
+}
