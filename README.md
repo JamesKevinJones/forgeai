@@ -11,6 +11,13 @@ matters is checked by code before the factory acts on it.
 
 Built for the OceanAI Jr. GenAI Engineer assignment ("The Agent That Builds Agents").
 
+## Demo video
+
+A 5 min 27 s captioned walkthrough with synthesised narration: the HR brief going in, the guard
+flagging what the documents can't support, live chat calls, and the recorded iteration scores.
+
+https://github.com/user-attachments/assets/c864536f-dfff-4aae-aacb-bdf1c362872f
+
 ## Review the submission
 
 - [Project website](https://jameskevinjones.github.io/forgeai/). Five times the code overruled the model, the seven stages, both runs and every eval case with the agent's real answer, all read from `runs/` at build time (source in `site/`).

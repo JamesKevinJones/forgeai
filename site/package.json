@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node -e \"require('fs').mkdirSync('public',{recursive:true})\" && node -e \"require('fs').copyFileSync('../demo/forgeai-walkthrough.mp4','public/forgeai-walkthrough.mp4')\"",
+    "prebuild": "node -e \"require('fs').mkdirSync('public',{recursive:true})\" && node -e \"require('fs').copyFileSync('../demo/forgeai-walkthrough.mp4','public/forgeai-walkthrough.mp4')\"",
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",

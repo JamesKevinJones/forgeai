@@ -2,3 +2,5 @@ node_modules/
 .next/
 out/
 *.tsbuildinfo
+# copied from ../demo at dev/build time (prebuild script), not committed twice
+public/forgeai-walkthrough.mp4

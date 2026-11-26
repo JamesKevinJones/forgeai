@@ -16,8 +16,11 @@ Open items found by hand on 26 Nov: the procurement prompt names a "Logistics Te
 document mentions (the linter checks numbers, not names). The quote routing in `agent.py`
 (`request_prompt`) is narrow and was fitted to one demo question. Neither has a measured fix.
 
-Next: Kevin decides whether to submit Codex's synthesised-narration video or record his own from
-`docs/DEMO_SCRIPT.md`, then fills the form with the repo, video and website links.
+Video: Kevin chose Codex's 5:27 synthesised-narration walkthrough (`demo/forgeai-walkthrough.mp4`).
+The README embeds it as a GitHub attachment (inline player); the website serves its own copy from
+Pages (`site` prebuild copies it into `public/`, git-ignored there so it isn't committed twice).
+
+Next: Kevin fills the submission form with the repo, the video and the website link.
 
 ## Local submission review, 26 November 2026
 

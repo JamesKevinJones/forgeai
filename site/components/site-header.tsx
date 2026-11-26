@@ -2,6 +2,7 @@ import { GithubMark } from "@/components/brand-icons";
 import { REPO } from "@/lib/site";
 
 const LINKS = [
+  ["#demo", "Demo"],
   ["#stages", "Pipeline"],
   ["#results", "Results"],
   ["#evals", "Evals"],

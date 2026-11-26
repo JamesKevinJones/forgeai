@@ -9,6 +9,7 @@ on:
       - "site/**"
       - "runs/**"
       - "baselines/**"
+      - "demo/*.mp4"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

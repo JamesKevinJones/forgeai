@@ -140,6 +140,27 @@ export default function Page() {
           </div>
         </section>
 
+        <section id="demo" aria-labelledby="demo-title" className="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
+          <h2 id="demo-title" className="font-display text-3xl font-semibold tracking-tight text-bone sm:text-4xl">
+            The five-minute walkthrough
+          </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-mute">
+            A captioned terminal replay: the HR brief going in, the guard flagging what the documents can&apos;t
+            support, live chat calls against the built agents, and the recorded iteration scores. The narration is
+            synthesised and printed on screen.
+          </p>
+          {/* preload="metadata": 6 MB file, fetched only when someone presses play. */}
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? "/forgeai"}/forgeai-walkthrough.mp4`}
+            className="mt-8 aspect-[16/10] w-full rounded-3xl border border-line bg-ink-2"
+          >
+            <a href={`${REPO}/raw/main/demo/forgeai-walkthrough.mp4`}>Download the walkthrough (MP4)</a>
+          </video>
+        </section>
+
         <Stages stages={stages} />
         <Refusals items={d.refusals} />
         <Results runs={[hr, procurement]} model={d.model} />
