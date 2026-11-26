@@ -117,8 +117,13 @@ uv run forgeai chat runs\hr\agent.json
 Web UI (run browser, chat, new builds):
 
 ```powershell
-uv run --extra ui streamlit run app.py
+uv run --extra ui streamlit run app.py --server.address 127.0.0.1
 ```
+
+The hosted copy on Streamlit Community Cloud is read-only: it shows both demo runs, their reports
+and eval results, but has no model server, so chat and build are off there.
+`deploy/hf-space/` holds a Docker Space that runs Ollama + gemma3:4b on CPU for live chat; Hugging
+Face now requires a PRO plan for Docker Spaces, so it is not deployed.
 
 Other commands: `forgeai eval <agent.json> --evalset <evalset.json>` re-scores a saved agent, and
 `forgeai regress --run runs\hr --docs <changed docs> --out runs\hr-v2` rebuilds the agent from the

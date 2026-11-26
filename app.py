@@ -94,7 +94,7 @@ else:
             df = pd.DataFrame([{"id": r["id"], "kind": r["category"], "split": r["split"], "pass": r["passed"],
                                 "why": r["reason"], "question": r["question"], "answer": r["answer"]} for r in final])
             only_fail = st.toggle("Failures only")
-            st.dataframe(df[~df["pass"]] if only_fail else df, use_container_width=True, hide_index=True,
+            st.dataframe(df[~df["pass"]] if only_fail else df, width="stretch", hide_index=True,
                          column_config={"why": st.column_config.TextColumn(width="medium"),
                                         "question": st.column_config.TextColumn(width="large"),
                                         "answer": st.column_config.TextColumn(width="large")})
@@ -117,11 +117,13 @@ else:
         if ts:
             st.markdown("**Tool selection (LLM proposes, deterministic gate decides)**")
             st.dataframe(pd.DataFrame(ts)[["tool", "llm_proposed", "gate", "decision", "gate_evidence"]],
-                         use_container_width=True, hide_index=True)
+                         width="stretch", hide_index=True)
 
     with t_chat:
         if not has_llm:
-            st.info("Chat needs a running Ollama server with the agent's model.")
+            st.info("Chat needs an Ollama server with the agent's model, and this hosted copy has none. "
+                    "To chat, clone the repo and run `uv run forgeai chat runs/<run>/agent.json` locally. "
+                    "The Eval cases tab shows every question the agent was tested on and what it answered.")
         else:
             from forgeai.agent import Agent
 

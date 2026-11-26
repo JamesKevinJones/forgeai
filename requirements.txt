@@ -1,0 +1,5 @@
+# For Streamlit Community Cloud (the hosted, read-only UI). Local development uses uv + pyproject.toml.
+streamlit>=1.40
+pandas
+numpy>=2.0
+pypdf>=5.0
