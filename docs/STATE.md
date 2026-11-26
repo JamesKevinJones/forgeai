@@ -20,9 +20,11 @@ _Last updated: 2026-11-26 20:00_
 - The critic's direction check is a keyword match and rejected one good rule in the final HR run.
 
 ## Next step
-1. Push to github.com/JamesKevinJones/forgeai (public, Kevin approved).
-2. Deploy HF Space JamesKevinjones/forgeai from a `git archive` export (LF endings), with
-   `deploy/hf-space/Dockerfile` and `README.md` at the Space root.
+1. DONE: pushed to https://github.com/JamesKevinJones/forgeai (public).
+2. Hosting: HF Docker Spaces now need PRO, so the hosted UI goes on Streamlit Community Cloud
+   (read-only, no model server). Kevin: share.streamlit.io, sign in with GitHub, Create app, repo
+   JamesKevinJones/forgeai, branch main, file app.py, Python 3.12, Deploy. Then add the URL to
+   README.md. Verified offline with Streamlit AppTest: all three runs render, 0 exceptions.
 3. Kevin records the demo video from `docs/DEMO_SCRIPT.md` and fills the submission form.
 4. Possible improvements: imperative-only direction check, a different-family judge model
    (`--judge-model qwen3:4b`), deterministic date-tool trigger, saving raw agent outputs so a
