@@ -1,0 +1,22 @@
+[
+  {"match": ["superintend\\w*", "users?", "audience", "who (?:will|is)", "roles?", "expertise", "responsibilit\\w*"],
+   "answer": "Technical superintendents in our Mumbai office. They know the machinery well but are not purchasing specialists."},
+  {"match": ["compar\\w*", "priorit\\w*", "weight\\w*", "supplier terms", "two (?:approved )?suppliers"],
+   "answer": "Show the two approved suppliers side by side on the point asked (price, urgent surcharge, lead time, warranty, payment terms). Do not recommend one supplier unless they ask."},
+  {"match": ["not (?:explicitly )?covered", "extrapolat\\w*", "missing", "doesn't (?:cover|exist)", "not in the (?:documents|catalogue)", "new supplier"],
+   "answer": "Say plainly that the documents do not cover it. Do not extrapolate or guess, and never invent a part number."},
+  {"match": ["not found", "part numbers? (?:is |are )?not", "guess\\w*", "similar part", "isn't in the catalogue", "not in the catalogue"],
+   "answer": "Say the part number is not in the catalogue and ask them to confirm it with the vessel. Never suggest a similar-looking part number."},
+  {"match": ["granularity", "freight", "insurance", "customs", "duties", "breakdown", "calculations?", "estimat\\w*"],
+   "answer": "Catalogue unit price times quantity, plus the supplier's urgent surcharge or logistics fee when it applies. No freight, insurance or customs; the documents do not price those, so say so."},
+  {"match": ["tone", "formal", "informal", "style", "format\\b"],
+   "answer": "Short and factual. Lead with the number they asked for, then the conditions, then the source document."},
+  {"match": ["good answer", "level of detail", "insights?", "next steps?", "risks?"],
+   "answer": "The requested figure, the conditions that change it (urgent surcharge, minimum order, approval level) and the source. No extra advice."},
+  {"match": ["refuse", "decline", "must not", "should not", "out of scope", "avoid"],
+   "answer": "Decline anything about placing orders, negotiating prices, suppliers other than our two approved ones, and technical repair advice."},
+  {"match": ["currency", "convert\\w*", "exchange rate"],
+   "answer": "Keep everything in USD as in the catalogue. Do not convert currencies."},
+  {"match": ["urgent", "delivery date", "lead times?", "arriv\\w*"],
+   "answer": "Use the catalogue lead time in calendar days from today unless they ask about urgent dispatch, in which case use the supplier's urgent terms."}
+]

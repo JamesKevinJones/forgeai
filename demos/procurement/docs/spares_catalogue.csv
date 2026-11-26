@@ -1,0 +1,41 @@
+part_no,description,equipment,maker,unit,unit_price_usd,supplier_id,stock_status,lead_time_days,min_order_qty
+ME-1101,Fuel injector nozzle,Main engine,MAN B&W,pc,412.50,SUP-HML,in stock,5,2
+ME-1102,Fuel pump plunger and barrel,Main engine,MAN B&W,set,2850.00,SUP-BSG,on order,21,1
+ME-1103,Exhaust valve spindle,Main engine,MAN B&W,pc,6420.00,SUP-BSG,in stock,14,1
+ME-1104,Piston ring set,Main engine,MAN B&W,set,1980.00,SUP-HML,in stock,7,1
+ME-1105,Cylinder liner O-ring kit,Main engine,MAN B&W,kit,265.00,SUP-HML,in stock,5,4
+ME-1106,Starting air valve overhaul kit,Main engine,MAN B&W,kit,1145.00,SUP-BSG,in stock,10,1
+ME-1107,Turbocharger nozzle ring,Main engine turbocharger,ABB,pc,8900.00,SUP-BSG,on order,35,1
+ME-1108,Turbocharger bearing set,Main engine turbocharger,ABB,set,3150.00,SUP-BSG,in stock,12,1
+AE-2101,Aux engine fuel injector,Auxiliary engine,Yanmar,pc,288.00,SUP-HML,in stock,4,2
+AE-2102,Aux engine cylinder head gasket,Auxiliary engine,Yanmar,pc,96.00,SUP-HML,in stock,4,4
+AE-2103,Aux engine connecting rod bearing,Auxiliary engine,Yanmar,pc,174.00,SUP-HML,in stock,6,2
+AE-2104,Aux engine water pump impeller,Auxiliary engine,Yanmar,pc,138.50,SUP-HML,in stock,4,2
+AE-2105,Aux engine governor actuator,Auxiliary engine,Woodward,pc,2460.00,SUP-BSG,on order,28,1
+AE-2106,Aux engine lube oil filter element,Auxiliary engine,Yanmar,pc,22.40,SUP-HML,in stock,3,12
+PU-3101,Fuel oil purifier bowl disc set,Fuel oil purifier,Alfa Laval,set,1720.00,SUP-BSG,in stock,9,1
+PU-3102,Purifier gravity disc,Fuel oil purifier,Alfa Laval,pc,84.00,SUP-BSG,in stock,9,2
+PU-3103,Purifier major service kit,Fuel oil purifier,Alfa Laval,kit,960.00,SUP-BSG,in stock,9,1
+PU-3104,Purifier vertical shaft bearing,Fuel oil purifier,Alfa Laval,pc,415.00,SUP-HML,in stock,6,1
+PU-3105,Purifier operating water solenoid valve,Fuel oil purifier,Alfa Laval,pc,236.00,SUP-HML,in stock,5,1
+PP-4101,Ballast pump mechanical seal,Ballast pump,Shinko,pc,642.00,SUP-HML,in stock,6,1
+PP-4102,Ballast pump impeller,Ballast pump,Shinko,pc,1385.00,SUP-HML,on order,18,1
+PP-4103,Fire pump mechanical seal,Fire pump,Shinko,pc,598.00,SUP-HML,in stock,6,1
+PP-4104,Main sea water pump wear ring,Sea water pump,Shinko,pc,212.00,SUP-HML,in stock,6,2
+PP-4105,Bilge pump diaphragm,Bilge pump,Wilden,pc,74.50,SUP-HML,in stock,3,2
+CP-5101,Air compressor valve plate kit,Main air compressor,Sperre,kit,486.00,SUP-BSG,in stock,8,1
+CP-5102,Air compressor piston ring set,Main air compressor,Sperre,set,312.00,SUP-BSG,in stock,8,1
+CP-5103,Air compressor unloader valve,Main air compressor,Sperre,pc,268.00,SUP-BSG,in stock,8,1
+BO-6101,Boiler burner nozzle,Auxiliary boiler,Aalborg,pc,156.00,SUP-HML,in stock,5,2
+BO-6102,Boiler flame scanner,Auxiliary boiler,Aalborg,pc,1290.00,SUP-BSG,in stock,11,1
+BO-6103,Boiler gauge glass kit,Auxiliary boiler,Aalborg,kit,118.00,SUP-HML,in stock,4,2
+DK-7101,Mooring winch brake lining set,Deck machinery,Kawasaki,set,2240.00,SUP-HML,on order,24,1
+DK-7102,Windlass hydraulic motor seal kit,Deck machinery,Kawasaki,kit,388.00,SUP-HML,in stock,7,1
+DK-7103,Crane slewing bearing grease cartridge,Deck crane,Liebherr,pc,46.00,SUP-BSG,in stock,5,10
+DK-7104,Crane hoist wire rope 26mm x 220m,Deck crane,Liebherr,pc,5780.00,SUP-BSG,on order,30,1
+EL-8101,Main switchboard air circuit breaker,Electrical,ABB,pc,7350.00,SUP-BSG,on order,42,1
+EL-8102,Generator AVR card,Electrical,ABB,pc,1840.00,SUP-BSG,in stock,10,1
+EL-8103,Navigation light LED module,Electrical,Hella,pc,92.00,SUP-HML,in stock,3,4
+SF-9101,Lifeboat release hook overhaul kit,Life-saving appliances,Schat-Harding,kit,1660.00,SUP-BSG,in stock,12,1
+SF-9102,Fire detector smoke head,Fire detection,Consilium,pc,148.00,SUP-HML,in stock,4,6
+SF-9103,SCBA cylinder 6.8 litre,Firefighting,Drager,pc,690.00,SUP-BSG,in stock,9,2
