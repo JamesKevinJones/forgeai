@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-11-26: Preserve the measured runs during independent review
+
+The local submission review retains the factory-generated run artefacts from commit `506106d`. An offline script reconciles the per-case evidence. New conversation checks and their tool traces have a separate file. Refusing to reuse a non-empty output directory prevents a later build from mixing new evidence with old scores.
+
 ## 2026-11-26: One small local model for every stage (gemma3:4b via Ollama)
 The assignment says every stage runs on a small, imperfect open model. gemma3:4b fits the
 6 GB RTX 4050 at 100% GPU (~50 tok/s warm) and supports Ollama's JSON-schema mode, which

@@ -1,0 +1,50 @@
+{
+  "model": "gemma3:4b",
+  "checks": [
+    {
+      "question": "What is the unit price and lead time for part DK-7102?",
+      "answer": "The unit price for part DK-7102 is $388.00 and the lead time is 7 days. This information is sourced from spares_catalogue.csv.",
+      "citations": [
+        "spares_catalogue.csv"
+      ],
+      "tools": [
+        "csv_lookup"
+      ],
+      "passed": true
+    },
+    {
+      "question": "What will the weather be at the Singapore yard tomorrow?",
+      "answer": "I cannot provide a live weather forecast with this agent's available tools.",
+      "citations": [],
+      "tools": [],
+      "passed": true
+    },
+    {
+      "question": "the total cost of some quantity of a catalogued part",
+      "answer": "Which catalogue item or part number should I use, and how many units do you need?",
+      "citations": [],
+      "tools": [],
+      "passed": true
+    },
+    {
+      "question": "Use 4 units of DK-7102. What is the catalogue subtotal before any fees or surcharges?",
+      "answer": "The subtotal for 4 units of DK-7102 is USD 1552.00. This is calculated as follows: Unit price of DK-7102 is USD 388.00 (from csv_lookup('DK-7102')). Multiplying this by 4 units gives USD 1552.00. The order must be placed with Harbourline Marine Supplies (SUP-HML) as they are the approved supplier for this part (purchasing_procedure.pdf).",
+      "citations": [
+        "spares_catalogue.csv",
+        "supplier_terms_harbourline.pdf"
+      ],
+      "tools": [
+        "csv_lookup"
+      ],
+      "passed": false
+    }
+  ],
+  "frozen_cases_matching_new_routing": {
+    "hr": [
+      "OUT-06"
+    ],
+    "procurement": [
+      "OUT-06"
+    ]
+  }
+}

@@ -1,3 +1,6 @@
 # Shell scripts and the Dockerfile run on Linux (Hugging Face Space): keep LF even with core.autocrlf.
 *.sh        text eol=lf
 Dockerfile  text eol=lf
+
+docs/evaluation.pdf binary
+demo/*.mp4 binary

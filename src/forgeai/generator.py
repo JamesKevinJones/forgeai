@@ -155,7 +155,7 @@ def definition(req: dict, docs: list[Document], docs_dir: Path, out_dir: Path, t
             "schema": OUTPUT_CONTRACT,
             "rules": ["citations must be document file names that were shown to the model",
                       "refused=true whenever the assistant declines",
-                      "every non-refused answer must carry at least one valid citation"],
+                      "every substantive non-refused answer must carry at least one valid citation; a request for missing inputs makes no factual claim"],
         },
         "refusal_message": "Sorry, I can't help with that from the documents I have.",
         "refuse_topics": req["must_refuse_topics"],

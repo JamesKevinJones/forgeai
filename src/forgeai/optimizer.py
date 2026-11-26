@@ -94,8 +94,12 @@ def _critic_rule(llm: LLM, defn: dict, category: str, failures: list[tuple[dict,
 def wrong_direction(category: str, rule: str) -> bool:
     """A fix for over-refusal must not tell the agent to decline more (gemma wrote exactly that once:
     'If the answer is not explicitly stated, decline the question' as a wrong_refusal fix)."""
-    low = rule.lower()
+    low = rule.lower().replace("’", "'")
     if category == "wrong_refusal":
+        # Remove only the locally qualified phrase. A later instruction to decline
+        # still matters, even if the first sentence encouraged answering.
+        low = re.sub(r"\bbefore (?:considering|resorting to) (?:a )?(?:refusal|refusing|declining)\b", "", low)
+        low = re.sub(r"\b(?:never|do not|don't) (?:refuse|decline)\b", "", low)
         return bool(re.search(r"\b(declin\w*|refus\w*|do not answer|don't answer)\b", low))
     return False
 

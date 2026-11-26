@@ -11,6 +11,13 @@ matters is checked by code before the factory acts on it.
 
 Built for the OceanAI Jr. GenAI Engineer assignment ("The Agent That Builds Agents").
 
+## Review the submission
+
+- [Recorded walkthrough, 5 min 27 sec](demo/forgeai-walkthrough.mp4). A captioned terminal replay with synthesised narration, two fresh local chat calls and the recorded iteration scores. Download the MP4 if the repository viewer offers a raw-file link.
+- [Evaluation report (PDF)](docs/evaluation.pdf). Results by split and iteration, all 51 final case decisions, limitations and reproduction instructions.
+- Run `python scripts/verify_submission.py` from the repository root to reconcile the two final definitions, frozen questions, selected iterations and scores offline.
+- [Post-review conversation checks](docs/review-smoke.json). The part lookup, weather refusal and quote clarification passed. The four-unit subtotal was correct at USD 1,552, but the agent skipped the calculator. These later checks are separate from the original benchmark.
+
 ## Results
 
 Two unattended end-to-end runs on very different briefs, all artifacts committed in `runs/`:
@@ -120,8 +127,7 @@ Web UI (run browser, chat, new builds):
 uv run --extra ui streamlit run app.py --server.address 127.0.0.1
 ```
 
-The hosted copy on Streamlit Community Cloud is read-only: it shows both demo runs, their reports
-and eval results, but has no model server, so chat and build are off there.
+The Streamlit read-only configuration shows the demo reports and evaluation results without a model server.
 `deploy/hf-space/` holds a Docker Space that runs Ollama + gemma3:4b on CPU for live chat; Hugging
 Face now requires a PRO plan for Docker Spaces, so it is not deployed.
 
@@ -199,9 +205,9 @@ Every check in the table above exists because a real run failed without it:
 - "Grounded" is checked on numbers and citations. A wrong claim that contains no number can pass.
 - Retrieval scores alone can't separate off-topic questions from on-topic ones (measured 0.46 vs
   0.5), so refusals depend on the prompt and are checked by the judge.
-- The critic's direction check is a keyword match. In the final HR run it rejected a rule that
-  pointed the right way ("...before considering refusal") because it contains "refusal". The next
-  step is to flag only imperative decline instructions.
+- The measured HR run rejected a useful rule containing "before considering refusal". After evaluation,
+  a targeted fix allowed this phrase and negated decline instructions while still checking the rest of
+  the rule. A regression test replays the recorded proposal. Its effect on a new agent's pass rate is unmeasured.
 - Hand-testing found errors the generated eval sets missed: the HR agent answered "how many days
   of sick leave" with the annual-leave figures, and the procurement agent named the technical
   manager instead of the technical director for a USD 30,000 order. Follow-up questions ("6 of

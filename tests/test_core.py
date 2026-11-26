@@ -154,6 +154,15 @@ def test_wrong_refusal_fix_may_not_tell_agent_to_decline_more():
     assert not wrong_direction("hallucination", "Decline questions the excerpts do not answer.")
 
 
+def test_critic_accepts_recorded_hr_rule_but_still_checks_its_next_sentence():
+    from forgeai.optimizer import wrong_direction
+    rule = ("Prioritize extracting the *most direct* answer from the excerpts before considering refusal. "
+            "If multiple answers are present, select the most relevant one.")
+    assert not wrong_direction("wrong_refusal", rule)
+    assert wrong_direction("wrong_refusal", rule + " If any detail is missing, decline the question.")
+    assert not wrong_direction("wrong_refusal", "Do not refuse an answer supported by the quoted passage.")
+
+
 def test_optimizer_rejects_rules_that_leak_eval_answers():
     assert _leaks("Always say employees get 24 days of annual leave.", [CASE])
     assert not _leaks("State the exact number of days from the excerpt and cite it.", [CASE])

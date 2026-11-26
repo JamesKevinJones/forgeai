@@ -1,5 +1,13 @@
 # State
 
+## Local submission review, 26 November 2026
+
+The `submission-review` branch builds on Claude's measured commit `506106d`. The final results audit reproduces HR 20/25 (holdout 5/8) and procurement 19/26 (holdout 6/8). The reviewer package contains `docs/evaluation.pdf`, the captioned 5:27 recording in `demo/forgeai-walkthrough.mp4`, and `scripts/verify_submission.py`.
+
+Post-run changes protect existing scorecards, narrow the critic's rejection of useful rules, and handle direct unavailable forecasts and underspecified catalogue totals before tool lookup. The full Python suite passes 46 tests. The subsequent four-turn local smoke check passed three criteria. Its fourth answer computed 4 x USD 388 correctly, but omitted the calculator call. See `docs/review-smoke.json`.
+
+Next engineering step: test calculator invocation on a fresh set of explicit catalogue subtotals, including fees, discounts and a missing quantity. Keep the recorded factory scores tied to their original run. Next submission step: Kevin reviews the local branch and publishes its media when ready.
+
 _Last updated: 2026-11-26 20:00_
 
 ## Done

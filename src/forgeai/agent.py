@@ -18,6 +18,25 @@ TOOL_INPUT = {"csv_lookup": "query", "calculator": "expression", "current_date":
               "weather": "location"}
 
 
+def request_prompt(question: str, tools) -> tuple[str, bool] | None:
+    """Resolve simple capability and missing-input questions before retrieval suggests an unrelated item."""
+    q = question.casefold().strip()
+    # Route direct requests for live conditions only. Documented weather policies
+    # and compound requests still go through normal retrieval.
+    forecast = re.search(r"\b(?:what(?:'s| is| will| is going to be) (?:the )?weather|will it (?:rain|snow)|(?:give|show) me (?:the |a )?weather forecast)\b", q)
+    if (forecast and "weather" not in tools and not re.search(
+            r"\b(?:policy|procedure|agreement|document|report|surcharge|and|also)\b", q)):
+        return "I cannot provide a live weather forecast with this agent's available tools.", True
+    quote = re.search(r"\b(?:total (?:cost|price)|subtotal|quote)\b", q)
+    generic_item = re.search(r"\b(?:a|an|some|unspecified) (?:catalog(?:ue)?d? )?(?:part|item|product)[?.!\s]*$", q)
+    asks_method = re.search(r"\b(?:formula|method|how (?:do|can|should) (?:i|we|you) calculate)\b", q)
+    if quote and generic_item and not asks_method and {"csv_lookup", "calculator"} <= tools.keys():
+        if re.search(r"\b\d+\s+(?:units?|pieces?|items?|of)\b", q):
+            return "Which catalogue item or part number should I use for that quantity?", False
+        return "Which catalogue item or part number should I use, and how many units do you need?", False
+    return None
+
+
 def ungrounded_operands(expression: str, evidence: str) -> set[str]:
     """Numbers in a calculator expression that appear nowhere in the question, excerpts or earlier
     tool results. 1.12 is accepted when 12 (a percentage) is in evidence; 100 and 1 are structural.
@@ -122,6 +141,12 @@ class Agent:
         return calls_done
 
     def answer(self, question: str, history: list[tuple[str, str]] | None = None, stage: str = "agent") -> dict:
+        prompt = request_prompt(question, self.tools)
+        if prompt:
+            message, refused = prompt
+            return {"answer": message, "refused": refused, "needs_clarification": not refused,
+                    "citations": [], "tool_calls": [], "retrieved": [], "context_used": [],
+                    "evidence_text": "", "contract_violations": []}
         r = self.defn["retrieval"]
         query = question if not history else f"{history[-1][0]} {question}"
         hits = self.index.search(query, top_k=r["top_k"])

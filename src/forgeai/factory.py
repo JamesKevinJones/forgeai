@@ -94,7 +94,13 @@ class Factory:
     # ---------------------------------------------------------------
     def build(self) -> dict:
         self.out.mkdir(parents=True, exist_ok=True)
-        write(self.out / "brief.txt", self.brief + "\n")
+        if any(self.out.iterdir()):
+            raise SystemExit(f"Output directory is not empty: {self.out}. Choose a fresh run directory.")
+        try:
+            with (self.out / "brief.txt").open("x", encoding="utf-8") as brief_file:
+                brief_file.write(self.brief + "\n")
+        except FileExistsError as exc:
+            raise SystemExit(f"Another build already started in {self.out}. Choose a fresh directory.") from exc
         docs, skipped = load_folder(self.docs_dir)
         if not docs:
             raise SystemExit(f"No readable documents in {self.docs_dir} (skipped: {skipped})")

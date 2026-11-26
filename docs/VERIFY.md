@@ -1,5 +1,11 @@
 # Verify
 
+Offline submission audit from the repository root:
+
+```powershell
+python scripts/verify_submission.py
+```
+
 Prerequisites: Ollama running with `gemma3:4b` and `nomic-embed-text` pulled; `uv sync`.
 
 ```powershell
@@ -10,9 +16,9 @@ judge without an LLM, failure classifier, leak guard, prompt linter, CSV tool ca
 Expected: all pass, under 2 s, no Ollama needed.
 
 ```powershell
-uv run forgeai build --brief demos/hr/brief.txt --docs demos/hr/docs --out runs/hr --unattended
+uv run forgeai build --brief demos/hr/brief.txt --docs demos/hr/docs --out runs/review-hr --unattended
 ```
-Full factory run. Expected: `runs/hr/` holds requirements.{json,md}, tool_selection.json,
+Full factory run. Expected: `runs/review-hr/` holds requirements.{json,md}, tool_selection.json,
 prompt_candidates.json, prompt_tournament.json, evalset.json (20+ cases), iterations/,
 iteration_log.json, scorecard.json, judge_canaries.json, agent.json, report.md. The HR
 requirements must flag salary credit date and income-tax topics as unsupported, and
