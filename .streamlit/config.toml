@@ -1,0 +1,9 @@
+[client]
+toolbarMode = "viewer"
+
+[server]
+# local default; the HF Space start script passes --server.address 0.0.0.0 explicitly
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false
