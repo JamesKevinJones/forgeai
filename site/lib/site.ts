@@ -7,7 +7,7 @@ export const SITE_URL = "https://jameskevinjones.github.io/forgeai/";
  * all. Cookie-free, aggregate counts only. The script is pinned to count.v5.js and checked
  * with SRI, so a changed file on gc.zgo.at is refused by the browser instead of run.
  */
-export const GOATCOUNTER = "";
+export const GOATCOUNTER = "forgeai-kevin";
 export const GOATCOUNTER_SCRIPT = {
   src: "https://gc.zgo.at/count.v5.js",
   integrity: "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ",

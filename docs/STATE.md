@@ -20,6 +20,13 @@ Video: Kevin chose Codex's 5:27 synthesised-narration walkthrough (`demo/forgeai
 The README embeds it as a GitHub attachment (inline player); the website serves its own copy from
 Pages (`site` prebuild copies it into `public/`, git-ignored there so it isn't committed twice).
 
+## Analytics, 27 November 2026
+
+The website counts page views and first video plays with GoatCounter (account
+`forgeai-kevin`, dashboard https://forgeai-kevin.goatcounter.com, Kevin's login). Cookie-free,
+aggregate only. The script is pinned to `count.v5.js` with an SRI hash in `site/lib/site.ts`;
+setting `GOATCOUNTER` to "" removes it entirely. Repo views stay in GitHub Insights -> Traffic.
+
 ## Submitted, 26 November 2026
 
 Kevin submitted the OceanAI assignment form with the repository link
