@@ -1,3 +1,4 @@
+import { DemoVideo } from "@/components/demo-video";
 import { EvalExplorer, type EvalRow } from "@/components/eval-explorer";
 import { OverruleStepper } from "@/components/overrule";
 import { Results } from "@/components/results";
@@ -149,16 +150,7 @@ export default function Page() {
             support, live chat calls against the built agents, and the recorded iteration scores. The narration is
             synthesised and printed on screen.
           </p>
-          {/* preload="metadata": 6 MB file, fetched only when someone presses play. */}
-          <video
-            controls
-            playsInline
-            preload="metadata"
-            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? "/forgeai"}/forgeai-walkthrough.mp4`}
-            className="mt-8 aspect-[16/10] w-full rounded-3xl border border-line bg-ink-2"
-          >
-            <a href={`${REPO}/raw/main/demo/forgeai-walkthrough.mp4`}>Download the walkthrough (MP4)</a>
-          </video>
+          <DemoVideo src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? "/forgeai"}/forgeai-walkthrough.mp4`} />
         </section>
 
         <Stages stages={stages} />

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { LenisProvider } from "@/components/lenis-provider";
-import { SITE_URL } from "@/lib/site";
+import { GOATCOUNTER, GOATCOUNTER_SCRIPT, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space", display: "swap" });
@@ -35,6 +35,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Static grain, painted once (house style: never animated). */}
         <div aria-hidden className="grain pointer-events-none fixed inset-0 z-50 opacity-[0.07] mix-blend-overlay" />
         <LenisProvider>{children}</LenisProvider>
+        {/* Cookie-free page and video-play counts. Absent until a GoatCounter code is set. */}
+        {GOATCOUNTER && (
+          <script
+            async
+            src={GOATCOUNTER_SCRIPT.src}
+            integrity={GOATCOUNTER_SCRIPT.integrity}
+            crossOrigin="anonymous"
+            data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`}
+          />
+        )}
       </body>
     </html>
   );
